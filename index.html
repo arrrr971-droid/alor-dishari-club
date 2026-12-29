@@ -321,6 +321,9 @@
   /* ---------- gallery ---------- */
   .gallery-sec{background:var(--surface)}
   .gallery{display:grid; grid-template-columns:repeat(3,1fr); gap:20px}
+  [hidden]{display:none !important}
+  .g-item,.folder-card{touch-action:manipulation; -webkit-tap-highlight-color:transparent; cursor:pointer}
+  .g-item img,.folder-card img,.g-item .g-cap,.folder-card .g-cap{pointer-events:none}
   .g-item{
     position:relative; border:none; padding:0; border-radius:20px; overflow:hidden;
     aspect-ratio:4/3; background:var(--green-deep); text-align:left; width:100%;
@@ -1735,19 +1738,27 @@
     var thumbs = document.getElementById("lbThumbs");
     var idx = 0, lastFocus = null;
 
-    items.forEach(function (item, i) {
-      var b = document.createElement("button");
-      b.type = "button";
-      b.setAttribute("aria-label", item.getAttribute("data-title"));
-      var t = document.createElement("img");
-      t.src = item.querySelector("img").src;
-      t.alt = "";
-      b.appendChild(t);
-      b.addEventListener("click", function () { show(i); });
-      thumbs.appendChild(b);
-      item.addEventListener("click", function () { open(i); });
+    var thumbBtns = [];
+    function buildThumbs() {
+      thumbs.innerHTML = "";
+      items.forEach(function (item, i) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.setAttribute("aria-label", item.getAttribute("data-title") || "ছবি");
+        var t = document.createElement("img");
+        var im = item.querySelector("img");
+        t.src = im.src || (window.CLUB_PHOTOS || {})[im.getAttribute("data-photo")] || "";
+        t.alt = ""; t.loading = "lazy";
+        b.appendChild(t);
+        b.addEventListener("click", function () { show(i); });
+        thumbs.appendChild(b);
+      });
+      thumbBtns = Array.prototype.slice.call(thumbs.querySelectorAll("button"));
+    }
+    document.getElementById("galleryGrid").addEventListener("click", function (e) {
+      var item = e.target.closest ? e.target.closest(".g-item") : null;
+      if (item) open(item);
     });
-    var thumbBtns = thumbs.querySelectorAll("button");
 
     function show(i) {
       idx = (i + items.length) % items.length;
@@ -1760,14 +1771,16 @@
       count.textContent = toBn(idx + 1) + " / " + toBn(items.length);
       thumbBtns.forEach(function (b, j) { b.classList.toggle("active", j === idx); });
     }
-    function open(i) {
+    function open(item) {
+      allItems = Array.prototype.slice.call(document.querySelectorAll(".g-item"));
       items = allItems.filter(function (it) { return !it.hidden; });
-      i = items.indexOf(allItems[i]); if (i < 0) i = 0;
+      var i = items.indexOf(item); if (i < 0) { items = [item]; i = 0; }
       lastFocus = document.activeElement;
+      buildThumbs();
       show(i);
       lb.classList.add("open");
       document.body.style.overflow = "hidden";
-      document.getElementById("lbClose").focus();
+      try { document.getElementById("lbClose").focus({ preventScroll: true }); } catch (e) {}
     }
     function close() {
       lb.classList.remove("open");
@@ -1979,20 +1992,37 @@ fetch('/api/stats').then(r=>r.json()).then(d=>{
 <script>
 (function(){var grid=document.getElementById('galleryGrid'),fg=document.getElementById('folderGrid'),back=document.getElementById('folderBack');
  if(!grid||!fg)return;var bn=function(n){return String(n).replace(/\d/g,function(d){return '০১২৩৪৫৬৭৮৯'[d]})};
- function build(){var items=[].slice.call(grid.querySelectorAll('.g-item'));var map={},order=[];
-  items.forEach(function(it){var f=it.dataset.folder||'অন্যান্য ছবি';if(!map[f]){map[f]=[];order.push(f)}map[f].push(it)});
+ var currentFolder=null;
+ function items(){return [].slice.call(grid.querySelectorAll('.g-item'))}
+ function applyFilter(){items().forEach(function(it){
+   it.hidden=currentFolder!==null&&(it.dataset.folder||'অন্যান্য ছবি')!==currentFolder;
+   if(!it.hidden)it.classList.add('in');});}
+ function build(){var map={},order=[];
+  items().forEach(function(it){var f=it.dataset.folder||'অন্যান্য ছবি';if(!map[f]){map[f]=[];order.push(f)}map[f].push(it)});
   fg.innerHTML='';order.forEach(function(f){var first=map[f][0],im=first.querySelector('img');
-   var c=document.createElement('button');c.type='button';c.className='folder-card';
+   var c=document.createElement('button');c.type='button';c.className='folder-card';c.dataset.folder=f;
+   c.setAttribute('aria-label',f+' — '+bn(map[f].length)+'টি ছবি দেখুন');
    c.innerHTML='<img loading="lazy" decoding="async" alt=""><span class="g-cap"><b></b><span></span></span>';
-   var ci=c.querySelector('img');if(im.getAttribute('data-photo'))ci.setAttribute('data-photo',im.getAttribute('data-photo'));else ci.src=im.src;
+   var ci=c.querySelector('img'),key=im.getAttribute('data-photo');
+   if(key){ci.setAttribute('data-photo',key);var u=(window.CLUB_PHOTOS||{})[key];if(u)ci.src=u;}
+   else ci.src=im.src;
    c.querySelector('b').textContent='📁 '+f;c.querySelector('.g-cap span').textContent=bn(map[f].length)+'টি ছবি — দেখতে চাপ দিন';
-   c.addEventListener('click',function(){fg.hidden=true;grid.hidden=false;back.style.display='inline-block';
-    items.forEach(function(it){it.hidden=(it.dataset.folder||'অন্যান্য ছবি')!==f});
-    document.getElementById('gallery').scrollIntoView({behavior:'smooth'});});
    fg.appendChild(c);});}
- back.addEventListener('click',function(){grid.hidden=true;fg.hidden=false;back.style.display='none';
-  grid.querySelectorAll('.g-item').forEach(function(it){it.hidden=false});});
- build();setTimeout(build,2500);})();
+ fg.addEventListener('click',function(e){
+  var card=e.target.closest?e.target.closest('.folder-card'):null;if(!card)return;
+  currentFolder=card.dataset.folder;
+  fg.hidden=true;grid.hidden=false;back.style.display='inline-block';
+  applyFilter();
+  var y=document.getElementById('gallery').getBoundingClientRect().top+window.scrollY-64;
+  window.scrollTo({top:Math.max(0,y),behavior:'smooth'});});
+ back.addEventListener('click',function(){currentFolder=null;
+  grid.hidden=true;fg.hidden=false;back.style.display='none';applyFilter();});
+ build();
+ if('MutationObserver' in window){var pending=false;
+  new MutationObserver(function(){if(pending)return;pending=true;
+   setTimeout(function(){pending=false;if(currentFolder===null)build();else applyFilter();},60);
+  }).observe(grid,{childList:true});}
+})();
 </script>
 </body>
 </html>
