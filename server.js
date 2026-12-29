@@ -11,27 +11,60 @@ const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || '';
 const SECRET = process.env.SESSION_SECRET || (ADMIN_PASSWORD ? crypto.createHash('sha256').update('adc:' + ADMIN_PASSWORD).digest('hex') : 'unset');
 const GH_TOKEN = process.env.DATA_GITHUB_TOKEN || '', GH_REPO = process.env.DATA_GITHUB_REPO || '', GH_PATH = process.env.DATA_GITHUB_PATH || 'club-data.json';
 
-let db = { members: [], notices: [], gallery: [], settings: { phone: '', facebook: 'https://www.facebook.com/share/1CQmRtoWJP/' } };
+let db = { members: [], notices: [], gallery: [], events: [], videos: [], settings: { phone: '', facebook: 'https://www.facebook.com/share/1CQmRtoWJP/' } };
+function normalizeDb(){ for(const k of ['members','notices','gallery','events','videos']) if(!Array.isArray(db[k])) db[k]=[];
+  if(!db.settings||typeof db.settings!=='object') db.settings={phone:'',facebook:'https://www.facebook.com/share/1CQmRtoWJP/'}; }
+const GH_BACKUP_PATH = process.env.DATA_GITHUB_BACKUP_PATH || 'club-data-backup.json';
+let lastBackupDay='';
 let ghSha = null;
-async function gh(method, body) {
-  const r = await fetch(`https://api.github.com/repos/${GH_REPO}/contents/${GH_PATH}`, {
+async function gh(method, body, filePath) {
+  const r = await fetch(`https://api.github.com/repos/${GH_REPO}/contents/${filePath || GH_PATH}`, {
     method, headers: { Authorization: 'Bearer ' + GH_TOKEN, Accept: 'application/vnd.github+json', 'User-Agent': 'alor-dishari-club' },
     body: body ? JSON.stringify(body) : undefined });
   return r;
 }
+async function ghLoad(filePath){ const r=await gh('GET',null,filePath); if(!r.ok) return null;
+  const j=await r.json(); return { sha:j.sha, data:JSON.parse(Buffer.from(j.content,'base64').toString()) }; }
 async function loadData() {
   if (GH_TOKEN && GH_REPO) {
-    try { const r = await gh('GET'); if (r.ok) { const j = await r.json(); ghSha = j.sha; db = JSON.parse(Buffer.from(j.content, 'base64').toString()); console.log('data loaded from GitHub'); return; } } catch (e) { console.error('gh load', e.message); }
+    try { const main=await ghLoad(GH_PATH);
+      if(main){ ghSha=main.sha; db=main.data; normalizeDb(); console.log('data loaded from GitHub (durable)'); return; }
+      const bak=await ghLoad(GH_BACKUP_PATH);
+      if(bak){ db=bak.data; normalizeDb(); console.log('data restored from GitHub backup'); saveData(); return; }
+    } catch (e) { console.error('gh load', e.message); }
   }
   try { db = JSON.parse(fs.readFileSync(DATA_FILE, 'utf8')); } catch {}
+  normalizeDb();
 }
-let saveTimer = null;
+let saveTimer = null, saving=false, saveAgain=false, lastSaveOk=null, lastSaveAt='';
+async function ghPut(filePath, sha, message){
+  const body={ message, content: Buffer.from(JSON.stringify(db)).toString('base64') }; if(sha) body.sha=sha;
+  const r=await gh('PUT', body, filePath);
+  if(r.status===409||r.status===422){ const cur=await ghLoad(filePath).catch(()=>null);
+    if(cur){ const b2={ message, content: body.content, sha: cur.sha }; const r2=await gh('PUT', b2, filePath);
+      if(r2.ok) return (await r2.json()).content.sha; } }
+  if(!r.ok) throw new Error('gh save '+r.status);
+  return (await r.json()).content.sha;
+}
+async function persist(){
+  if(!(GH_TOKEN&&GH_REPO)) return;
+  if(saving){ saveAgain=true; return; }
+  saving=true;
+  try{ ghSha=await ghPut(GH_PATH, ghSha, 'club data update');
+    lastSaveOk=true; lastSaveAt=new Date().toISOString();
+    const today=new Date().toISOString().slice(0,10);
+    if(lastBackupDay!==today){ lastBackupDay=today;
+      const bak=await ghLoad(GH_BACKUP_PATH).catch(()=>null);
+      await ghPut(GH_BACKUP_PATH, bak?bak.sha:null, 'club data daily backup '+today).catch(e=>console.error('gh backup',e.message)); }
+  }catch(e){ lastSaveOk=false; console.error('gh save',e.message);
+    setTimeout(()=>{ persist().catch(()=>{}); }, 30000); }
+  saving=false;
+  if(saveAgain){ saveAgain=false; persist().catch(()=>{}); }
+}
 function saveData() {
+  normalizeDb();
   try { fs.writeFileSync(DATA_FILE, JSON.stringify(db, null, 1)); } catch {}
-  if (GH_TOKEN && GH_REPO) { clearTimeout(saveTimer); saveTimer = setTimeout(async () => {
-    try { const body = { message: 'club data update', content: Buffer.from(JSON.stringify(db)).toString('base64') }; if (ghSha) body.sha = ghSha;
-      const r = await gh('PUT', body); if (r.ok) { ghSha = (await r.json()).content.sha; } else console.error('gh save', r.status); } catch (e) { console.error('gh save', e.message); }
-  }, 800); }
+  if (GH_TOKEN && GH_REPO) { clearTimeout(saveTimer); saveTimer=setTimeout(()=>persist().catch(()=>{}), 800); }
 }
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const id = () => crypto.randomBytes(8).toString('hex');
@@ -56,6 +89,12 @@ const validMobile = v => /^[+0-9][0-9\s\-()]*$/.test(v) && (v.match(/\d/g) || []
 const publicMember = m => ({ id: m.id, name: m.name, position: m.position, blood: m.blood, photo: m.photo || '',
   contact: (m.publicContact === true && validMobile(cleanMobile(m.mobile))) ? cleanMobile(m.mobile) : '' });
 const isAdvisor = m => String(m.position || '').includes('উপদেষ্টা');
+const isDateStr = v => /^\d{4}-\d{2}-\d{2}$/.test(String(v||'')) && !isNaN(Date.parse(v));
+const publicEvent = e => ({ id:e.id, title:e.title, date:e.date, time:e.time||'', place:e.place||'', desc:e.desc||'' });
+const sortedEvents = () => [...db.events].sort((a,b)=>String(a.date).localeCompare(String(b.date)));
+const noticeView = n => ({ id:n.id, title:n.title, body:n.body, date:n.date||'', createdAt:n.createdAt||'', expiry:n.expiry||'', archived:!!n.archived });
+const ytId = url => { const m=/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{6,20})/.exec(String(url||'')); return m?m[1]:''; };
+const publicVideo = v => ({ id:v.id, title:v.title, url:v.url, youtube:ytId(v.url) });
 
 const page = (title, inner) => `<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${title} — আলোর দিশারী ক্লাব</title><link rel="icon" href="/assets/img-a942ca12f581.png">
@@ -106,12 +145,14 @@ const j=await api('/api/admin/member','POST',{id,action:'updateContact',mobile,p
 if(!j.ok){alert('❌ '+(j.error||'সেভ হয়নি'));return}load()}
 function render(){const p=data.members.filter(m=>m.status=='pending'),a=data.members.filter(m=>m.status=='approved');
 let h='<h1>অ্যাডমিন ড্যাশবোর্ড</h1><span class="stat">মোট সদস্য: '+a.filter(m=>!(m.position||'').includes('উপদেষ্টা')).length+'</span><span class="stat">উপদেষ্টা: '+a.filter(m=>(m.position||'').includes('উপদেষ্টা')).length+'</span><span class="stat">অপেক্ষমাণ আবেদন: '+p.length+'</span><button class="grey" onclick="logout()">লগআউট</button>';
-h+='<p class="tabs">'+[['pending','আবেদন ('+p.length+')'],['members','সদস্য তালিকা'],['notices','নোটিশ'],['gallery','গ্যালারি'],['settings','সেটিংস']].map(t=>'<button class="'+(tab==t[0]?'on':'')+'" onclick="tab=\\''+t[0]+'\\';render()">'+t[1]+'</button>').join('')+'</p><div class="card">';
+h+='<p class="tabs">'+[['pending','আবেদন ('+p.length+')'],['members','সদস্য তালিকা'],['events','অনুষ্ঠান'],['notices','নোটিশ'],['gallery','গ্যালারি'],['videos','ভিডিও'],['settings','সেটিংস']].map(t=>'<button class="'+(tab==t[0]?'on':'')+'" onclick="tab=\\''+t[0]+'\\';render()">'+t[1]+'</button>').join('')+'</p><div class="card">';
 if(tab=='pending')h+=p.length?p.map(m=>memberRow(m,'<button onclick="act(\\''+m.id+'\\',\\'approve\\')">✅ অনুমোদন</button><button class="red" onclick="act(\\''+m.id+'\\',\\'reject\\')">বাতিল</button>')).join(''):'<p>কোনো অপেক্ষমাণ আবেদন নেই।</p>';
 if(tab=='members')h+='<input placeholder="নাম / পদ / ব্লাড গ্রুপ দিয়ে খুঁজুন (উপদেষ্টা লিখলেও পাবেন)" oninput="q=this.value;render2()"><div id="mlist"></div>'+addForm();
-if(tab=='notices')h+='<label>নোটিশের শিরোনাম</label><input id="nt"><label>বিস্তারিত</label><textarea id="nb" rows="3"></textarea><button onclick="addNotice()">নোটিশ যোগ করুন</button>'+data.notices.map(n=>'<div class="row"><div style="flex:1"><b>'+n.title+'</b><br>'+n.body+'<br><small>'+n.date+'</small></div><button class="red" onclick="delNotice(\\''+n.id+'\\')">মুছুন</button></div>').join('');
-if(tab=='gallery')h+='<label>ছবির লিংক (URL)</label><input id="gu"><label>ক্যাপশন</label><input id="gc"><button onclick="addGallery()">ছবি যোগ করুন</button>'+data.gallery.map(g=>'<div class="row"><img src="'+g.url+'"><div style="flex:1">'+g.caption+'</div><button class="red" onclick="delGallery(\\''+g.id+'\\')">মুছুন</button></div>').join('');
-if(tab=='settings')h+='<label>যোগাযোগের মোবাইল</label><input id="sp" value="'+(data.settings.phone||'')+'"><label>ফেসবুক লিংক</label><input id="sf" value="'+(data.settings.facebook||'')+'"><button onclick="saveSettings()">সেভ করুন</button><p>সদস্য ফর্মের লিংক: <b>'+location.origin+'/register</b></p>';
+if(tab=='events')h+='<h3>নতুন অনুষ্ঠান তৈরি করুন</h3><label>অনুষ্ঠানের নাম *</label><input id="et" placeholder="যেমন: ফুটবল টুর্নামেন্ট / সভা / মিলনমেলা"><label>তারিখ *</label><input id="ed" type="date"><label>সময়</label><input id="etime" placeholder="যেমন: বিকাল ৪টা"><label>স্থান</label><input id="eplace" placeholder="যেমন: বাকখাইন ব্রিজ সংলগ্ন মাঠ"><label>বিস্তারিত</label><textarea id="edesc" rows="3"></textarea><button onclick="addEvent()">অনুষ্ঠান যোগ করুন</button><hr>'+((data.events||[]).slice().sort((a,b)=>String(a.date).localeCompare(String(b.date))).map(e=>'<div class="row"><div style="flex:1"><b>'+escH(e.title)+'</b><br>📅 '+escH(e.date)+(e.time?' • '+escH(e.time):'')+(e.place?'<br>📍 '+escH(e.place):'')+(e.desc?'<br>'+escH(e.desc):'')+'</div><button class="red" onclick="delEvent(\\''+e.id+'\\')">মুছুন</button></div>').join('')||'<p>কোনো অনুষ্ঠান নেই।</p>');
+if(tab=='notices')h+='<label>নোটিশের শিরোনাম</label><input id="nt"><label>বিস্তারিত</label><textarea id="nb" rows="3"></textarea><label>মেয়াদ শেষের তারিখ (ঐচ্ছিক)</label><input id="nexp" type="date"><button onclick="addNotice()">নোটিশ যোগ করুন</button><p>মেয়াদ শেষ হলে নোটিশ নিজে নিজে আর্কাইভে চলে যাবে।</p>'+data.notices.map(n=>'<div class="row"><div style="flex:1"><b>'+escH(n.title)+'</b>'+(n.archived?' <span class="badge">আর্কাইভ</span>':'')+'<br>'+escH(n.body)+'<br><small>প্রকাশ: '+escH(n.date||'')+(n.expiry?' • মেয়াদ: '+escH(n.expiry):'')+'</small></div><button class="grey" onclick="archNotice(\\''+n.id+'\\','+(n.archived?'false':'true')+')">'+(n.archived?'আর্কাইভ থেকে ফেরান':'আর্কাইভ করুন')+'</button><button class="red" onclick="delNotice(\\''+n.id+'\\')">মুছুন</button></div>').join('');
+if(tab=='gallery')h+='<label>ছবির লিংক (URL)</label><input id="gu"><label>ক্যাপশন</label><input id="gc"><button onclick="addGallery()">ছবি যোগ করুন</button>'+data.gallery.map(g=>'<div class="row"><img src="'+escH(g.url)+'"><div style="flex:1">'+escH(g.caption)+'</div><button class="red" onclick="delGallery(\\''+g.id+'\\')">মুছুন</button></div>').join('');
+if(tab=='videos')h+='<h3>ভিডিও যোগ করুন</h3><label>ভিডিওর শিরোনাম</label><input id="vt" placeholder="যেমন: টুর্নামেন্ট ফাইনালের ভিডিও"><label>YouTube / Facebook ভিডিও লিংক</label><input id="vu" placeholder="https://www.youtube.com/watch?v=..."><button onclick="addVideo()">ভিডিও যোগ করুন</button><p>YouTube লিংক হলে ওয়েবসাইটেই ভিডিও চলবে; Facebook লিংক হলে চাপ দিলে Facebook-এ খুলবে।</p>'+((data.videos||[]).map(v=>'<div class="row"><div style="flex:1"><b>'+escH(v.title)+'</b><br><small>'+escH(v.url)+'</small></div><button class="red" onclick="delVideo(\\''+v.id+'\\')">মুছুন</button></div>').join('')||'<p>কোনো ভিডিও নেই।</p>');
+if(tab=='settings')h+='<label>যোগাযোগের মোবাইল</label><input id="sp" value="'+escH(data.settings.phone||'')+'"><label>ফেসবুক লিংক</label><input id="sf" value="'+escH(data.settings.facebook||'')+'"><button onclick="saveSettings()">সেভ করুন</button><p>সদস্য ফর্মের লিংক: <b>'+location.origin+'/register</b></p><hr><h3>ডেটা সংরক্ষণ ও ব্যাকআপ</h3>'+(data.durable?'<p class="msg">✅ স্থায়ী ডেটা সংরক্ষণ চালু আছে — সদস্য/নোটিশ/অনুষ্ঠান private GitHub repo-তে সেভ হয়, প্রতিদিন ব্যাকআপ কপিও থাকে। Redeploy/restart-এ ডেটা হারাবে না।</p>':'<p class="msg">⚠️ স্থায়ী ডেটা সংরক্ষণ এখনো চালু নেই — ফ্রি হোস্টিং restart/redeploy হলে সদস্য/নোটিশের ডেটা হারাতে পারে। চালু করতে Render → Environment-এ DATA_GITHUB_TOKEN ও DATA_GITHUB_REPO (private repo) বসাতে হবে।</p>')+'<button onclick="downloadBackup()">⬇ ব্যাকআপ ডাউনলোড করুন</button><label>ব্যাকআপ ফাইল থেকে ফিরিয়ে আনুন</label><input type="file" accept="application/json" onchange="restoreBackup(event)">';
 app.innerHTML=h+'</div>';if(tab=='members')render2()}
 let q='';function render2(){const a=data.members.filter(m=>m.status=='approved'&&(!q||(m.name+m.blood+m.position+(m.mobile||'')).toLowerCase().includes(q.toLowerCase())));
 document.getElementById('mlist').innerHTML=a.length?a.map(m=>memberRow(m,'<button class="red" onclick="act(\\''+m.id+'\\',\\'delete\\')">মুছুন</button>')).join(''):'<p>সদস্য নেই।</p>'}
@@ -121,7 +162,14 @@ async function act(id,a){if(a=='delete'&&!confirm('মুছে ফেলবে�
 async function addMember(){if(apub.checked&&!am.value.trim()){alert('public করতে আগে মোবাইল নম্বর দিন');return}
 const j=await api('/api/admin/member','POST',{action:'add',name:an.value,mobile:am.value,position:ap.value,blood:ab.value,address:aa.value,photo:aphoto,publicContact:apub.checked});
 if(!j.ok){alert('❌ '+(j.error||'যোগ হয়নি'));return}aphoto='';load()}
-async function addNotice(){await api('/api/admin/notice','POST',{title:nt.value,body:nb.value});load()}
+async function addEvent(){const j=await api('/api/admin/event','POST',{title:et.value,date:ed.value,time:etime.value,place:eplace.value,desc:edesc.value});if(!j.ok){alert('❌ '+(j.error||'যোগ হয়নি'));return}load()}
+async function delEvent(id){if(!confirm('অনুষ্ঠান মুছে ফেলবেন?'))return;await api('/api/admin/event','POST',{id,action:'delete'});load()}
+async function addVideo(){const j=await api('/api/admin/video','POST',{title:vt.value,url:vu.value});if(!j.ok){alert('❌ '+(j.error||'যোগ হয়নি'));return}load()}
+async function delVideo(id){if(!confirm('ভিডিও মুছে ফেলবেন?'))return;await api('/api/admin/video','POST',{id,action:'delete'});load()}
+async function addNotice(){const j=await api('/api/admin/notice','POST',{title:nt.value,body:nb.value,expiry:nexp.value});if(!j.ok){alert('❌ '+(j.error||'যোগ হয়নি'));return}load()}
+async function archNotice(id,archived){await api('/api/admin/notice','POST',{id,action:archived?'archive':'unarchive'});load()}
+async function downloadBackup(){const j=await api('/api/admin/backup');const blob=new Blob([JSON.stringify(j.data,null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='alor-dishari-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click()}
+async function restoreBackup(e){const f=e.target.files[0];if(!f)return;if(!confirm('ব্যাকআপ থেকে সব ডেটা ফিরিয়ে আনবেন? বর্তমান ডেটা বদলে যাবে।'))return;try{const data=JSON.parse(await f.text());const j=await api('/api/admin/restore','POST',{data});if(!j.ok){alert('❌ '+(j.error||'হয়নি'));return}alert('✅ ব্যাকআপ ফিরিয়ে আনা হয়েছে');load()}catch(err){alert('❌ ফাইলটি সঠিক ব্যাকআপ নয়')}}
 async function delNotice(id){await api('/api/admin/notice','POST',{id,action:'delete'});load()}
 async function addGallery(){await api('/api/admin/gallery','POST',{url:gu.value,caption:gc.value});load()}
 async function delGallery(id){await api('/api/admin/gallery','POST',{id,action:'delete'});load()}
@@ -135,11 +183,17 @@ const server = http.createServer(async (req, res) => {
   try {
     if (p === '/api/health') return json(res, 200, { ok: true, adminConfigured: !!(ADMIN_EMAIL && ADMIN_PASSWORD), durableData: !!(GH_TOKEN && GH_REPO),
       members: db.members.filter(m => m.status === 'approved' && !isAdvisor(m)).length,
-      advisors: db.members.filter(m => m.status === 'approved' && isAdvisor(m)).length });
+      advisors: db.members.filter(m => m.status === 'approved' && isAdvisor(m)).length,
+      events: db.events.length, videos: db.videos.length, notices: db.notices.filter(n=>!n.archived).length,
+      lastSaveOk, lastSaveAt });
     if (p === '/api/stats') { const approved = db.members.filter(m => m.status === 'approved');
       return json(res, 200, { ok: true, memberCount: approved.filter(m => !isAdvisor(m)).length,
         advisorCount: approved.filter(isAdvisor).length, advisors: approved.filter(isAdvisor).map(publicMember),
-        members: approved.map(publicMember), notices: db.notices, gallery: db.gallery, settings: db.settings }); }
+        members: approved.map(publicMember),
+        notices: db.notices.filter(n=>!n.archived && !(n.expiry && n.expiry < new Date().toISOString().slice(0,10))).map(noticeView),
+        archivedNotices: db.notices.filter(n=>n.archived || (n.expiry && n.expiry < new Date().toISOString().slice(0,10))).map(noticeView),
+        events: sortedEvents().map(publicEvent), videos: db.videos.map(publicVideo),
+        gallery: db.gallery, settings: db.settings }); }
     if (p === '/api/register' && req.method === 'POST') {
       if (!rate(req, 'reg', 10, 60)) return json(res, 429, { error: 'অনেকবার চেষ্টা হয়েছে, পরে আবার করুন' });
       const b = await body(req);
@@ -166,8 +220,9 @@ const server = http.createServer(async (req, res) => {
     if (p.startsWith('/api/admin/')) {
       if (!isAdmin(req)) return json(res, 401, { error: 'লগইন করুন' });
       if (p === '/api/admin/logout') { res.writeHead(200, { 'Content-Type': 'application/json', 'Set-Cookie': 'adc_admin=; HttpOnly; Path=/; Max-Age=0' }); return res.end('{"ok":true}'); }
-      if (p === '/api/admin/data') return json(res, 200, { ok: true, members: db.members, notices: db.notices, gallery: db.gallery, settings: db.settings });
-      const b = await body(req);
+      if (p === '/api/admin/data') return json(res, 200, { ok: true, members: db.members, notices: db.notices, gallery: db.gallery, events: db.events, videos: db.videos, settings: db.settings, durable: !!(GH_TOKEN && GH_REPO) });
+      if (p === '/api/admin/backup') return json(res, 200, { ok: true, data: db });
+      const b = await body(req, p === '/api/admin/restore' ? 20000000 : 900000);
       if (p === '/api/admin/member') {
         if (b.action === 'add') { if (!String(b.name || '').trim()) return json(res, 400, { error: 'নাম দিতে হবে' });
           const mob = cleanMobile(b.mobile);
@@ -190,9 +245,37 @@ const server = http.createServer(async (req, res) => {
       }
       if (p === '/api/admin/notice') {
         if (b.action === 'delete') db.notices = db.notices.filter(n => n.id !== b.id);
+        else if (b.action === 'archive' || b.action === 'unarchive') { const n = db.notices.find(x => x.id === b.id);
+          if (!n) return json(res, 404, { error: 'পাওয়া যায়নি' }); n.archived = b.action === 'archive'; }
         else { if (!String(b.title || '').trim()) return json(res, 400, { error: 'শিরোনাম দিতে হবে' });
-          db.notices.unshift({ id: id(), title: String(b.title).trim().slice(0, 160), body: String(b.body || '').trim().slice(0, 1000), date: new Date().toLocaleDateString('bn-BD') }); }
+          if (b.expiry && !isDateStr(b.expiry)) return json(res, 400, { error: 'মেয়াদের তারিখ সঠিক নয়' });
+          db.notices.unshift({ id: id(), title: String(b.title).trim().slice(0, 160), body: String(b.body || '').trim().slice(0, 1000),
+            date: new Date().toLocaleDateString('bn-BD'), createdAt: new Date().toISOString(), expiry: b.expiry || '', archived: false }); }
         saveData(); return json(res, 200, { ok: true });
+      }
+      if (p === '/api/admin/event') {
+        if (b.action === 'delete') db.events = db.events.filter(e => e.id !== b.id);
+        else { if (!String(b.title || '').trim()) return json(res, 400, { error: 'অনুষ্ঠানের নাম দিতে হবে' });
+          if (!isDateStr(b.date)) return json(res, 400, { error: 'অনুষ্ঠানের তারিখ দিতে হবে' });
+          db.events.push({ id: id(), title: String(b.title).trim().slice(0, 160), date: b.date,
+            time: String(b.time || '').trim().slice(0, 60), place: String(b.place || '').trim().slice(0, 160),
+            desc: String(b.desc || '').trim().slice(0, 1000), createdAt: new Date().toISOString() }); }
+        saveData(); return json(res, 200, { ok: true });
+      }
+      if (p === '/api/admin/video') {
+        if (b.action === 'delete') db.videos = db.videos.filter(v => v.id !== b.id);
+        else { const url = String(b.url || '').trim().slice(0, 500);
+          if (!/^https:\/\/(www\.)?(youtube\.com|youtu\.be|facebook\.com|fb\.watch)\//.test(url)) return json(res, 400, { error: 'YouTube বা Facebook ভিডিওর সঠিক লিংক দিন' });
+          db.videos.unshift({ id: id(), title: String(b.title || 'ক্লাবের ভিডিও').trim().slice(0, 160), url, createdAt: new Date().toISOString() }); }
+        saveData(); return json(res, 200, { ok: true });
+      }
+      if (p === '/api/admin/restore') {
+        const d = b.data;
+        if (!d || typeof d !== 'object' || !Array.isArray(d.members)) return json(res, 400, { error: 'সঠিক ব্যাকআপ ফাইল নয়' });
+        db = { members: d.members, notices: Array.isArray(d.notices) ? d.notices : [], gallery: Array.isArray(d.gallery) ? d.gallery : [],
+          events: Array.isArray(d.events) ? d.events : [], videos: Array.isArray(d.videos) ? d.videos : [],
+          settings: d.settings && typeof d.settings === 'object' ? d.settings : db.settings };
+        normalizeDb(); saveData(); return json(res, 200, { ok: true });
       }
       if (p === '/api/admin/gallery') {
         if (b.action === 'delete') db.gallery = db.gallery.filter(g => g.id !== b.id);
@@ -205,7 +288,7 @@ const server = http.createServer(async (req, res) => {
     if (p === '/register') { res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' }); return res.end(registerPage); }
     if (p === '/admin') { res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' }); return res.end(adminPage); }
     // static
-    if (['/server.js', '/data.json', '/package.json', '/render.yaml'].includes(p)) { res.writeHead(404); return res.end('Not found'); }
+    if (['/server.js', '/data.json', '/package.json', '/render.yaml', '/club-website-research-report-2026-12-29.md'].includes(p)) { res.writeHead(404); return res.end('Not found'); }
     let fp = path.join(PUB, p === '/' ? 'index.html' : p);
     if (!fp.startsWith(PUB)) { res.writeHead(403); return res.end('Forbidden'); }
     fs.readFile(fp, (e, data) => { if (e) { res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' }); return res.end(page('পাওয়া যায়নি', '<div class="card"><h1>পেজটি পাওয়া যায়নি</h1></div>')); }
