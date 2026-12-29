@@ -386,6 +386,15 @@
   }
   .lb-thumbs button.active{border-color:var(--gold); opacity:1}
   .lb-thumbs img{width:100%; height:100%; object-fit:cover}
+  .lb-thumbs{flex-wrap:nowrap; overflow-x:auto; justify-content:flex-start; max-width:100%; scrollbar-width:none; padding-inline:2px}
+  .lb-thumbs::-webkit-scrollbar{display:none}
+  .lb-thumbs button{flex:none}
+  .lb-stage figure{width:100%}
+  .lb-stage img{display:block}
+  .lb-loading{display:flex; flex-direction:column; align-items:center; gap:14px; padding:48px 0; color:#cfe3d7; font-weight:700}
+  .lb-spin{width:44px; height:44px; border-radius:50%; border:4px solid rgba(255,255,255,.25); border-top-color:var(--gold); animation:lbSpin .8s linear infinite}
+  @keyframes lbSpin{to{transform:rotate(360deg)}}
+  .g-item img,.folder-card img{color:transparent}
 
   /* ---------- members ---------- */
   .members-sec{background:var(--green-deep); color:#eaf4ee; position:relative; overflow:hidden}
@@ -1015,502 +1024,502 @@
       <button type="button" class="folder-back" id="folderBack">← সব ফোল্ডার</button>
       <div class="gallery" id="galleryGrid" hidden>
         <button type="button" class="g-item reveal" data-cat="milon" data-title="Enjoy Time" data-sub="২০ ফেব্রুয়ারি ২০২৪ • সদস্যদের মিলন" data-folder="Enjoy Time — ২০ ফেব্রুয়ারি ২০২৪">
-          <img data-photo="event-01" src="" alt="Enjoy Time — ২০ ফেব্রুয়ারি ২০২৪ • সদস্যদের মিলন" loading="lazy" decoding="async" />
+          <img data-photo="event-01" alt="Enjoy Time — ২০ ফেব্রুয়ারি ২০২৪ • সদস্যদের মিলন" loading="lazy" decoding="async" />
           <span class="g-cap"><span><b>Enjoy Time</b><span>২০ ফেব্রুয়ারি ২০২৪ • সদস্যদের মিলন</span></span>
           <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
         </button>
         <button type="button" class="g-item reveal" data-cat="milon" data-title="Enjoy Time" data-sub="২০ ফেব্রুয়ারি ২০২৪ • সদস্যদের মিলন" data-folder="Enjoy Time — ২০ ফেব্রুয়ারি ২০২৪">
-          <img data-photo="event-02" src="" alt="Enjoy Time — ২০ ফেব্রুয়ারি ২০২৪ • সদস্যদের মিলন" loading="lazy" decoding="async" />
+          <img data-photo="event-02" alt="Enjoy Time — ২০ ফেব্রুয়ারি ২০২৪ • সদস্যদের মিলন" loading="lazy" decoding="async" />
           <span class="g-cap"><span><b>Enjoy Time</b><span>২০ ফেব্রুয়ারি ২০২৪ • সদস্যদের মিলন</span></span>
           <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
         </button>
         <button type="button" class="g-item reveal" data-cat="barshiki" data-title="১২তম প্রতিষ্ঠাবার্ষিকী" data-sub="জানুয়ারি ২০২৪ • কেক কাটা ও আলোচনা সভা" data-folder="১২তম প্রতিষ্ঠাবার্ষিকী — জানুয়ারি ২০২৪">
-          <img data-photo="event-03" src="" alt="১২তম প্রতিষ্ঠাবার্ষিকী — জানুয়ারি ২০২৪ • কেক কাটা ও আলোচনা সভা" loading="lazy" decoding="async" />
+          <img data-photo="event-03" alt="১২তম প্রতিষ্ঠাবার্ষিকী — জানুয়ারি ২০২৪ • কেক কাটা ও আলোচনা সভা" loading="lazy" decoding="async" />
           <span class="g-cap"><span><b>১২তম প্রতিষ্ঠাবার্ষিকী</b><span>জানুয়ারি ২০২৪ • কেক কাটা ও আলোচনা সভা</span></span>
           <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
         </button>
         <button type="button" class="g-item reveal" data-cat="milon" data-title="বিয়ের অনুষ্ঠানে সদস্যরা" data-sub="১৯ আগস্ট ২০২৩ • ক্রেস্ট প্রদান ও গ্রুপ ছবি" data-folder="বিয়ের অনুষ্ঠান — ১৯ আগস্ট ২০২৩">
-          <img data-photo="event-04" src="" alt="বিয়ের অনুষ্ঠানে সদস্যরা — ১৯ আগস্ট ২০২৩ • ক্রেস্ট প্রদান ও গ্রুপ ছবি" loading="lazy" decoding="async" />
+          <img data-photo="event-04" alt="বিয়ের অনুষ্ঠানে সদস্যরা — ১৯ আগস্ট ২০২৩ • ক্রেস্ট প্রদান ও গ্রুপ ছবি" loading="lazy" decoding="async" />
           <span class="g-cap"><span><b>বিয়ের অনুষ্ঠানে সদস্যরা</b><span>১৯ আগস্ট ২০২৩ • ক্রেস্ট প্রদান ও গ্রুপ ছবি</span></span>
           <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
         </button>
         <button type="button" class="g-item reveal" data-cat="football" data-title="টুর্নামেন্টের অতিথি ও ট্রফি" data-sub="মার্চ ২০২৩ • ফুটবল টুর্নামেন্টের আয়োজন" data-folder="দিবারাত্রি অলিম্পিক ফুটবল টুর্নামেন্ট — মার্চ ২০২৩">
-          <img data-photo="event-05" src="" alt="টুর্নামেন্টের অতিথি ও ট্রফি — মার্চ ২০২৩ • ফুটবল টুর্নামেন্টের আয়োজন" loading="lazy" decoding="async" />
+          <img data-photo="event-05" alt="টুর্নামেন্টের অতিথি ও ট্রফি — মার্চ ২০২৩ • ফুটবল টুর্নামেন্টের আয়োজন" loading="lazy" decoding="async" />
           <span class="g-cap"><span><b>টুর্নামেন্টের অতিথি ও ট্রফি</b><span>মার্চ ২০২৩ • ফুটবল টুর্নামেন্টের আয়োজন</span></span>
           <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
         </button>
         <button type="button" class="g-item reveal" data-cat="milon" data-title="বিয়ের অনুষ্ঠানে গ্রুপ ছবি" data-sub="১৯ আগস্ট ২০২৩ • সদস্যদের একসাথে" data-folder="বিয়ের অনুষ্ঠান — ১৯ আগস্ট ২০২৩">
-          <img data-photo="event-06" src="" alt="বিয়ের অনুষ্ঠানে গ্রুপ ছবি — ১৯ আগস্ট ২০২৩ • সদস্যদের একসাথে" loading="lazy" decoding="async" />
+          <img data-photo="event-06" alt="বিয়ের অনুষ্ঠানে গ্রুপ ছবি — ১৯ আগস্ট ২০২৩ • সদস্যদের একসাথে" loading="lazy" decoding="async" />
           <span class="g-cap"><span><b>বিয়ের অনুষ্ঠানে গ্রুপ ছবি</b><span>১৯ আগস্ট ২০২৩ • সদস্যদের একসাথে</span></span>
           <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
         </button>
         <button type="button" class="g-item reveal" data-cat="football" data-title="ফুটবল টুর্নামেন্টে পুরস্কার" data-sub="১৫ ডিসেম্বর ২০২৩ • রাতে পুরস্কার বিতরণী" data-folder="ফুটবল টুর্নামেন্ট — ১৫ ডিসেম্বর ২০২৩">
-          <img data-photo="event-07" src="" alt="ফুটবল টুর্নামেন্টে পুরস্কার — ১৫ ডিসেম্বর ২০২৩ • রাতে পুরস্কার বিতরণী" loading="lazy" decoding="async" />
+          <img data-photo="event-07" alt="ফুটবল টুর্নামেন্টে পুরস্কার — ১৫ ডিসেম্বর ২০২৩ • রাতে পুরস্কার বিতরণী" loading="lazy" decoding="async" />
           <span class="g-cap"><span><b>ফুটবল টুর্নামেন্টে পুরস্কার</b><span>১৫ ডিসেম্বর ২০২৩ • রাতে পুরস্কার বিতরণী</span></span>
           <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
         </button>
         <button type="button" class="g-item reveal" data-cat="football" data-title="আমাদের ফুটবল দল" data-sub="১৫ ডিসেম্বর ২০২৩ • মাঠে দলের ছবি" data-folder="ফুটবল টুর্নামেন্ট — ১৫ ডিসেম্বর ২০২৩">
-          <img data-photo="event-08" src="" alt="আমাদের ফুটবল দল — ১৫ ডিসেম্বর ২০২৩ • মাঠে দলের ছবি" loading="lazy" decoding="async" />
+          <img data-photo="event-08" alt="আমাদের ফুটবল দল — ১৫ ডিসেম্বর ২০২৩ • মাঠে দলের ছবি" loading="lazy" decoding="async" />
           <span class="g-cap"><span><b>আমাদের ফুটবল দল</b><span>১৫ ডিসেম্বর ২০২৩ • মাঠে দলের ছবি</span></span>
           <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
         </button>
         <button type="button" class="g-item reveal" data-cat="football" data-title="ফুটবল মাঠে খেলোয়াড়রা" data-sub="১৫ ডিসেম্বর ২০২৩ • রাতের ম্যাচের দল" data-folder="ফুটবল টুর্নামেন্ট — ১৫ ডিসেম্বর ২০২৩">
-          <img data-photo="event-09" src="" alt="আমাদের ফুটবল দল — ১৫ ডিসেম্বর ২০২৩ • মাঠে দলের ছবি" loading="lazy" decoding="async" />
+          <img data-photo="event-09" alt="আমাদের ফুটবল দল — ১৫ ডিসেম্বর ২০২৩ • মাঠে দলের ছবি" loading="lazy" decoding="async" />
           <span class="g-cap"><span><b>আমাদের ফুটবল দল</b><span>১৫ ডিসেম্বর ২০২৩ • মাঠে দলের ছবি</span></span>
           <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
         </button>
         <button type="button" class="g-item reveal" data-cat="milon" data-title="ঈদ মিলন" data-sub="২২ এপ্রিল ২০২৩ • ঈদের শুভেচ্ছা বিনিময়" data-folder="ঈদ মিলন — এপ্রিল ২০২৩">
-          <img data-photo="event-10" src="" alt="ঈদ মিলন — ২২ এপ্রিল ২০২৩ • ঈদের শুভেচ্ছা বিনিময়" loading="lazy" decoding="async" />
+          <img data-photo="event-10" alt="ঈদ মিলন — ২২ এপ্রিল ২০২৩ • ঈদের শুভেচ্ছা বিনিময়" loading="lazy" decoding="async" />
           <span class="g-cap"><span><b>ঈদ মিলন</b><span>২২ এপ্রিল ২০২৩ • ঈদের শুভেচ্ছা বিনিময়</span></span>
           <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
         </button>
         <button type="button" class="g-item reveal" data-cat="football" data-title="দিবারাত্রি অলিম্পিক ফুটবল টুর্নামেন্ট ২০২৩" data-sub="ফাইনাল: ১০ মার্চ ২০২৩ • বাকখাইন ব্রিজ সংলগ্ন মাঠ" data-folder="দিবারাত্রি অলিম্পিক ফুটবল টুর্নামেন্ট — মার্চ ২০২৩">
-          <img data-photo="event-11" src="" alt="দিবারাত্রি অলিম্পিক ফুটবল টুর্নামেন্ট ২০২৩ — ফাইনাল: ১০ মার্চ ২০২৩ • বাকখাইন ব্রিজ সংলগ্ন মাঠ" loading="lazy" decoding="async" />
+          <img data-photo="event-11" alt="দিবারাত্রি অলিম্পিক ফুটবল টুর্নামেন্ট ২০২৩ — ফাইনাল: ১০ মার্চ ২০২৩ • বাকখাইন ব্রিজ সংলগ্ন মাঠ" loading="lazy" decoding="async" />
           <span class="g-cap"><span><b>দিবারাত্রি অলিম্পিক ফুটবল টুর্নামেন্ট ২০২৩</b><span>ফাইনাল: ১০ মার্চ ২০২৩ • বাকখাইন ব্রিজ সংলগ্ন মাঠ</span></span>
           <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
         </button>
         <button type="button" class="g-item reveal" data-cat="milon" data-title="ঈদের শুভেচ্ছা বিনিময়" data-sub="এপ্রিল ২০২৩ • ঈদ উপলক্ষে সদস্যরা" data-folder="ঈদ মিলন — এপ্রিল ২০২৩">
-          <img data-photo="event-12" src="" alt="ঈদের শুভেচ্ছা বিনিময় — এপ্রিল ২০২৩ • ঈদ উপলক্ষে সদস্যরা" loading="lazy" decoding="async" />
+          <img data-photo="event-12" alt="ঈদের শুভেচ্ছা বিনিময় — এপ্রিল ২০২৩ • ঈদ উপলক্ষে সদস্যরা" loading="lazy" decoding="async" />
           <span class="g-cap"><span><b>ঈদের শুভেচ্ছা বিনিময়</b><span>এপ্রিল ২০২৩ • ঈদ উপলক্ষে সদস্যরা</span></span>
           <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
         </button>
         <button type="button" class="g-item reveal" data-cat="football" data-title="দিবারাত্রি অলিম্পিক ফুটবল টুর্নামেন্ট ২০২৩ উদ্বোধন" data-sub="জমকালো উদ্বোধন অনুষ্ঠান • ৭ জানুয়ারি ২০২৩" data-folder="দিবারাত্রি অলিম্পিক ফুটবল টুর্নামেন্ট ২০২৩ উদ্বোধন">
-          <img data-photo="event-13" src="" alt="দিবারাত্রি অলিম্পিক ফুটবল টুর্নামেন্ট ২০২৩ উদ্বোধন — উদ্বোধন অনুষ্ঠান" loading="lazy" decoding="async" />
+          <img data-photo="event-13" alt="দিবারাত্রি অলিম্পিক ফুটবল টুর্নামেন্ট ২০২৩ উদ্বোধন — উদ্বোধন অনুষ্ঠান" loading="lazy" decoding="async" />
           <span class="g-cap"><span><b>দিবারাত্রি অলিম্পিক ফুটবল টুর্নামেন্ট ২০২৩ উদ্বোধন</b><span>জমকালো উদ্বোধন অনুষ্ঠান • ৭ জানুয়ারি ২০২৩</span></span>
           <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
         </button>
         <button type="button" class="g-item reveal" data-cat="football" data-title="দিবারাত্রি অলিম্পিক ফুটবল টুর্নামেন্ট ২০২৩ উদ্বোধন" data-sub="জমকালো উদ্বোধন অনুষ্ঠান • ৭ জানুয়ারি ২০২৩" data-folder="দিবারাত্রি অলিম্পিক ফুটবল টুর্নামেন্ট ২০২৩ উদ্বোধন">
-          <img data-photo="event-14" src="" alt="দিবারাত্রি অলিম্পিক ফুটবল টুর্নামেন্ট ২০২৩ উদ্বোধন — উদ্বোধন অনুষ্ঠান" loading="lazy" decoding="async" />
+          <img data-photo="event-14" alt="দিবারাত্রি অলিম্পিক ফুটবল টুর্নামেন্ট ২০২৩ উদ্বোধন — উদ্বোধন অনুষ্ঠান" loading="lazy" decoding="async" />
           <span class="g-cap"><span><b>দিবারাত্রি অলিম্পিক ফুটবল টুর্নামেন্ট ২০২৩ উদ্বোধন</b><span>জমকালো উদ্বোধন অনুষ্ঠান • ৭ জানুয়ারি ২০২৩</span></span>
           <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
         </button>
         <button type="button" class="g-item reveal" data-cat="football" data-title="দিবারাত্রি অলিম্পিক ফুটবল টুর্নামেন্ট ২০২৩ উদ্বোধন" data-sub="জমকালো উদ্বোধন অনুষ্ঠান • ৭ জানুয়ারি ২০২৩" data-folder="দিবারাত্রি অলিম্পিক ফুটবল টুর্নামেন্ট ২০২৩ উদ্বোধন">
-          <img data-photo="event-15" src="" alt="দিবারাত্রি অলিম্পিক ফুটবল টুর্নামেন্ট ২০২৩ উদ্বোধন — উদ্বোধন অনুষ্ঠান" loading="lazy" decoding="async" />
+          <img data-photo="event-15" alt="দিবারাত্রি অলিম্পিক ফুটবল টুর্নামেন্ট ২০২৩ উদ্বোধন — উদ্বোধন অনুষ্ঠান" loading="lazy" decoding="async" />
           <span class="g-cap"><span><b>দিবারাত্রি অলিম্পিক ফুটবল টুর্নামেন্ট ২০২৩ উদ্বোধন</b><span>জমকালো উদ্বোধন অনুষ্ঠান • ৭ জানুয়ারি ২০২৩</span></span>
           <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
         </button>
         <button type="button" class="g-item reveal" data-cat="football" data-title="দিবারাত্রি অলিম্পিক ফুটবল টুর্নামেন্ট ২০২৩ উদ্বোধন" data-sub="জমকালো উদ্বোধন অনুষ্ঠান • ৭ জানুয়ারি ২০২৩" data-folder="দিবারাত্রি অলিম্পিক ফুটবল টুর্নামেন্ট ২০২৩ উদ্বোধন">
-          <img data-photo="event-16" src="" alt="দিবারাত্রি অলিম্পিক ফুটবল টুর্নামেন্ট ২০২৩ উদ্বোধন — উদ্বোধন অনুষ্ঠান" loading="lazy" decoding="async" />
+          <img data-photo="event-16" alt="দিবারাত্রি অলিম্পিক ফুটবল টুর্নামেন্ট ২০২৩ উদ্বোধন — উদ্বোধন অনুষ্ঠান" loading="lazy" decoding="async" />
           <span class="g-cap"><span><b>দিবারাত্রি অলিম্পিক ফুটবল টুর্নামেন্ট ২০২৩ উদ্বোধন</b><span>জমকালো উদ্বোধন অনুষ্ঠান • ৭ জানুয়ারি ২০২৩</span></span>
           <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
         </button>
         <button type="button" class="g-item reveal" data-cat="football" data-title="দিবারাত্রি অলিম্পিক ফুটবল টুর্নামেন্ট ২০২৩ উদ্বোধন" data-sub="জমকালো উদ্বোধন অনুষ্ঠান • ৭ জানুয়ারি ২০২৩" data-folder="দিবারাত্রি অলিম্পিক ফুটবল টুর্নামেন্ট ২০২৩ উদ্বোধন">
-          <img data-photo="event-17" src="" alt="দিবারাত্রি অলিম্পিক ফুটবল টুর্নামেন্ট ২০২৩ উদ্বোধন — উদ্বোধন অনুষ্ঠান" loading="lazy" decoding="async" />
+          <img data-photo="event-17" alt="দিবারাত্রি অলিম্পিক ফুটবল টুর্নামেন্ট ২০২৩ উদ্বোধন — উদ্বোধন অনুষ্ঠান" loading="lazy" decoding="async" />
           <span class="g-cap"><span><b>দিবারাত্রি অলিম্পিক ফুটবল টুর্নামেন্ট ২০২৩ উদ্বোধন</b><span>জমকালো উদ্বোধন অনুষ্ঠান • ৭ জানুয়ারি ২০২৩</span></span>
           <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
         </button>
         <button type="button" class="g-item reveal" data-cat="football" data-title="দিবারাত্রি অলিম্পিক ফুটবল টুর্নামেন্ট ২০২৩ উদ্বোধন" data-sub="জমকালো উদ্বোধন অনুষ্ঠান • ৭ জানুয়ারি ২০২৩" data-folder="দিবারাত্রি অলিম্পিক ফুটবল টুর্নামেন্ট ২০২৩ উদ্বোধন">
-          <img data-photo="event-18" src="" alt="দিবারাত্রি অলিম্পিক ফুটবল টুর্নামেন্ট ২০২৩ উদ্বোধন — উদ্বোধন অনুষ্ঠান" loading="lazy" decoding="async" />
+          <img data-photo="event-18" alt="দিবারাত্রি অলিম্পিক ফুটবল টুর্নামেন্ট ২০২৩ উদ্বোধন — উদ্বোধন অনুষ্ঠান" loading="lazy" decoding="async" />
           <span class="g-cap"><span><b>দিবারাত্রি অলিম্পিক ফুটবল টুর্নামেন্ট ২০২৩ উদ্বোধন</b><span>জমকালো উদ্বোধন অনুষ্ঠান • ৭ জানুয়ারি ২০২৩</span></span>
           <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
         </button>
         <button type="button" class="g-item reveal" data-cat="football" data-title="দিবারাত্রি অলিম্পিক ফুটবল টুর্নামেন্ট ২০২৩ উদ্বোধন" data-sub="জমকালো উদ্বোধন অনুষ্ঠান • ৭ জানুয়ারি ২০২৩" data-folder="দিবারাত্রি অলিম্পিক ফুটবল টুর্নামেন্ট ২০২৩ উদ্বোধন">
-          <img data-photo="event-19" src="" alt="দিবারাত্রি অলিম্পিক ফুটবল টুর্নামেন্ট ২০২৩ উদ্বোধন — উদ্বোধন অনুষ্ঠান" loading="lazy" decoding="async" />
+          <img data-photo="event-19" alt="দিবারাত্রি অলিম্পিক ফুটবল টুর্নামেন্ট ২০২৩ উদ্বোধন — উদ্বোধন অনুষ্ঠান" loading="lazy" decoding="async" />
           <span class="g-cap"><span><b>দিবারাত্রি অলিম্পিক ফুটবল টুর্নামেন্ট ২০২৩ উদ্বোধন</b><span>জমকালো উদ্বোধন অনুষ্ঠান • ৭ জানুয়ারি ২০২৩</span></span>
           <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
         </button>
         <button type="button" class="g-item reveal" data-cat="football" data-title="দিবারাত্রি অলিম্পিক ফুটবল টুর্নামেন্ট ২০২৩ উদ্বোধন" data-sub="জমকালো উদ্বোধন অনুষ্ঠান • ৭ জানুয়ারি ২০২৩" data-folder="দিবারাত্রি অলিম্পিক ফুটবল টুর্নামেন্ট ২০২৩ উদ্বোধন">
-          <img data-photo="event-20" src="" alt="দিবারাত্রি অলিম্পিক ফুটবল টুর্নামেন্ট ২০২৩ উদ্বোধন — উদ্বোধন অনুষ্ঠান" loading="lazy" decoding="async" />
+          <img data-photo="event-20" alt="দিবারাত্রি অলিম্পিক ফুটবল টুর্নামেন্ট ২০২৩ উদ্বোধন — উদ্বোধন অনুষ্ঠান" loading="lazy" decoding="async" />
           <span class="g-cap"><span><b>দিবারাত্রি অলিম্পিক ফুটবল টুর্নামেন্ট ২০২৩ উদ্বোধন</b><span>জমকালো উদ্বোধন অনুষ্ঠান • ৭ জানুয়ারি ২০২৩</span></span>
           <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
         </button>
         <button type="button" class="g-item reveal" data-cat="football" data-title="দিবারাত্রি অলিম্পিক ফুটবল টুর্নামেন্ট ২০২৩ উদ্বোধন" data-sub="জমকালো উদ্বোধন অনুষ্ঠান • ৭ জানুয়ারি ২০২৩" data-folder="দিবারাত্রি অলিম্পিক ফুটবল টুর্নামেন্ট ২০২৩ উদ্বোধন">
-          <img data-photo="event-21" src="" alt="দিবারাত্রি অলিম্পিক ফুটবল টুর্নামেন্ট ২০২৩ উদ্বোধন — উদ্বোধন অনুষ্ঠান" loading="lazy" decoding="async" />
+          <img data-photo="event-21" alt="দিবারাত্রি অলিম্পিক ফুটবল টুর্নামেন্ট ২০২৩ উদ্বোধন — উদ্বোধন অনুষ্ঠান" loading="lazy" decoding="async" />
           <span class="g-cap"><span><b>দিবারাত্রি অলিম্পিক ফুটবল টুর্নামেন্ট ২০২৩ উদ্বোধন</b><span>জমকালো উদ্বোধন অনুষ্ঠান • ৭ জানুয়ারি ২০২৩</span></span>
           <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
         </button>
         <button type="button" class="g-item reveal" data-cat="football" data-title="দিবারাত্রি অলিম্পিক ফুটবল টুর্নামেন্ট ২০২৩ উদ্বোধন" data-sub="জমকালো উদ্বোধন অনুষ্ঠান • ৭ জানুয়ারি ২০২৩" data-folder="দিবারাত্রি অলিম্পিক ফুটবল টুর্নামেন্ট ২০২৩ উদ্বোধন">
-          <img data-photo="event-22" src="" alt="দিবারাত্রি অলিম্পিক ফুটবল টুর্নামেন্ট ২০২৩ উদ্বোধন — উদ্বোধন অনুষ্ঠান" loading="lazy" decoding="async" />
+          <img data-photo="event-22" alt="দিবারাত্রি অলিম্পিক ফুটবল টুর্নামেন্ট ২০২৩ উদ্বোধন — উদ্বোধন অনুষ্ঠান" loading="lazy" decoding="async" />
           <span class="g-cap"><span><b>দিবারাত্রি অলিম্পিক ফুটবল টুর্নামেন্ট ২০২৩ উদ্বোধন</b><span>জমকালো উদ্বোধন অনুষ্ঠান • ৭ জানুয়ারি ২০২৩</span></span>
           <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
         </button>
         <button type="button" class="g-item reveal" data-cat="football" data-title="দিবারাত্রি অলিম্পিক ফুটবল টুর্নামেন্ট ২০২৩ উদ্বোধন" data-sub="জমকালো উদ্বোধন অনুষ্ঠান • ৭ জানুয়ারি ২০২৩" data-folder="দিবারাত্রি অলিম্পিক ফুটবল টুর্নামেন্ট ২০২৩ উদ্বোধন">
-          <img data-photo="event-23" src="" alt="দিবারাত্রি অলিম্পিক ফুটবল টুর্নামেন্ট ২০২৩ উদ্বোধন — উদ্বোধন অনুষ্ঠান" loading="lazy" decoding="async" />
+          <img data-photo="event-23" alt="দিবারাত্রি অলিম্পিক ফুটবল টুর্নামেন্ট ২০২৩ উদ্বোধন — উদ্বোধন অনুষ্ঠান" loading="lazy" decoding="async" />
           <span class="g-cap"><span><b>দিবারাত্রি অলিম্পিক ফুটবল টুর্নামেন্ট ২০২৩ উদ্বোধন</b><span>জমকালো উদ্বোধন অনুষ্ঠান • ৭ জানুয়ারি ২০২৩</span></span>
           <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
         </button>
         <button type="button" class="g-item reveal" data-cat="football" data-title="দিবারাত্রি অলিম্পিক ফুটবল টুর্নামেন্ট ২০২৩ উদ্বোধন" data-sub="জমকালো উদ্বোধন অনুষ্ঠান • ৭ জানুয়ারি ২০২৩" data-folder="দিবারাত্রি অলিম্পিক ফুটবল টুর্নামেন্ট ২০২৩ উদ্বোধন">
-          <img data-photo="event-24" src="" alt="দিবারাত্রি অলিম্পিক ফুটবল টুর্নামেন্ট ২০২৩ উদ্বোধন — উদ্বোধন অনুষ্ঠান" loading="lazy" decoding="async" />
+          <img data-photo="event-24" alt="দিবারাত্রি অলিম্পিক ফুটবল টুর্নামেন্ট ২০২৩ উদ্বোধন — উদ্বোধন অনুষ্ঠান" loading="lazy" decoding="async" />
           <span class="g-cap"><span><b>দিবারাত্রি অলিম্পিক ফুটবল টুর্নামেন্ট ২০২৩ উদ্বোধন</b><span>জমকালো উদ্বোধন অনুষ্ঠান • ৭ জানুয়ারি ২০২৩</span></span>
           <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
         </button>
         <button type="button" class="g-item reveal" data-cat="football" data-title="দিবারাত্রি অলিম্পিক ফুটবল টুর্নামেন্ট ২০২৩ উদ্বোধন" data-sub="জমকালো উদ্বোধন অনুষ্ঠান • ৭ জানুয়ারি ২০২৩" data-folder="দিবারাত্রি অলিম্পিক ফুটবল টুর্নামেন্ট ২০২৩ উদ্বোধন">
-          <img data-photo="event-25" src="" alt="দিবারাত্রি অলিম্পিক ফুটবল টুর্নামেন্ট ২০২৩ উদ্বোধন — উদ্বোধন অনুষ্ঠান" loading="lazy" decoding="async" />
+          <img data-photo="event-25" alt="দিবারাত্রি অলিম্পিক ফুটবল টুর্নামেন্ট ২০২৩ উদ্বোধন — উদ্বোধন অনুষ্ঠান" loading="lazy" decoding="async" />
           <span class="g-cap"><span><b>দিবারাত্রি অলিম্পিক ফুটবল টুর্নামেন্ট ২০২৩ উদ্বোধন</b><span>জমকালো উদ্বোধন অনুষ্ঠান • ৭ জানুয়ারি ২০২৩</span></span>
           <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
         </button>
         <button type="button" class="g-item reveal" data-cat="football" data-title="দিবারাত্রি অলিম্পিক ফুটবল টুর্নামেন্ট ২০২৩ উদ্বোধন" data-sub="জমকালো উদ্বোধন অনুষ্ঠান • ৭ জানুয়ারি ২০২৩" data-folder="দিবারাত্রি অলিম্পিক ফুটবল টুর্নামেন্ট ২০২৩ উদ্বোধন">
-          <img data-photo="event-26" src="" alt="দিবারাত্রি অলিম্পিক ফুটবল টুর্নামেন্ট ২০২৩ উদ্বোধন — উদ্বোধন অনুষ্ঠান" loading="lazy" decoding="async" />
+          <img data-photo="event-26" alt="দিবারাত্রি অলিম্পিক ফুটবল টুর্নামেন্ট ২০২৩ উদ্বোধন — উদ্বোধন অনুষ্ঠান" loading="lazy" decoding="async" />
           <span class="g-cap"><span><b>দিবারাত্রি অলিম্পিক ফুটবল টুর্নামেন্ট ২০২৩ উদ্বোধন</b><span>জমকালো উদ্বোধন অনুষ্ঠান • ৭ জানুয়ারি ২০২৩</span></span>
           <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
         </button>
         <button type="button" class="g-item reveal" data-cat="football" data-title="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী" data-sub="উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১" data-folder="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী">
-          <img data-photo="event-27" src="" alt="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী — উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১" loading="lazy" decoding="async" />
+          <img data-photo="event-27" alt="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী — উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১" loading="lazy" decoding="async" />
           <span class="g-cap"><span><b>মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী</b><span>উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১</span></span>
           <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
         </button>
         <button type="button" class="g-item reveal" data-cat="football" data-title="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী" data-sub="উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১" data-folder="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী">
-          <img data-photo="event-28" src="" alt="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী — উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১" loading="lazy" decoding="async" />
+          <img data-photo="event-28" alt="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী — উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১" loading="lazy" decoding="async" />
           <span class="g-cap"><span><b>মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী</b><span>উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১</span></span>
           <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
         </button>
         <button type="button" class="g-item reveal" data-cat="football" data-title="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী" data-sub="উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১" data-folder="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী">
-          <img data-photo="event-29" src="" alt="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী — উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১" loading="lazy" decoding="async" />
+          <img data-photo="event-29" alt="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী — উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১" loading="lazy" decoding="async" />
           <span class="g-cap"><span><b>মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী</b><span>উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১</span></span>
           <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
         </button>
         <button type="button" class="g-item reveal" data-cat="football" data-title="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী" data-sub="উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১" data-folder="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী">
-          <img data-photo="event-30" src="" alt="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী — উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১" loading="lazy" decoding="async" />
+          <img data-photo="event-30" alt="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী — উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১" loading="lazy" decoding="async" />
           <span class="g-cap"><span><b>মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী</b><span>উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১</span></span>
           <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
         </button>
         <button type="button" class="g-item reveal" data-cat="football" data-title="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী" data-sub="উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১" data-folder="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী">
-          <img data-photo="event-31" src="" alt="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী — উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১" loading="lazy" decoding="async" />
+          <img data-photo="event-31" alt="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী — উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১" loading="lazy" decoding="async" />
           <span class="g-cap"><span><b>মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী</b><span>উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১</span></span>
           <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
         </button>
         <button type="button" class="g-item reveal" data-cat="football" data-title="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী" data-sub="উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১" data-folder="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী">
-          <img data-photo="event-32" src="" alt="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী — উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১" loading="lazy" decoding="async" />
+          <img data-photo="event-32" alt="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী — উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১" loading="lazy" decoding="async" />
           <span class="g-cap"><span><b>মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী</b><span>উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১</span></span>
           <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
         </button>
         <button type="button" class="g-item reveal" data-cat="football" data-title="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী" data-sub="উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১" data-folder="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী">
-          <img data-photo="event-33" src="" alt="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী — উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১" loading="lazy" decoding="async" />
+          <img data-photo="event-33" alt="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী — উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১" loading="lazy" decoding="async" />
           <span class="g-cap"><span><b>মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী</b><span>উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১</span></span>
           <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
         </button>
         <button type="button" class="g-item reveal" data-cat="football" data-title="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী" data-sub="উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১" data-folder="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী">
-          <img data-photo="event-34" src="" alt="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী — উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১" loading="lazy" decoding="async" />
+          <img data-photo="event-34" alt="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী — উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১" loading="lazy" decoding="async" />
           <span class="g-cap"><span><b>মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী</b><span>উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১</span></span>
           <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
         </button>
         <button type="button" class="g-item reveal" data-cat="football" data-title="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী" data-sub="উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১" data-folder="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী">
-          <img data-photo="event-35" src="" alt="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী — উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১" loading="lazy" decoding="async" />
+          <img data-photo="event-35" alt="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী — উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১" loading="lazy" decoding="async" />
           <span class="g-cap"><span><b>মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী</b><span>উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১</span></span>
           <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
         </button>
         <button type="button" class="g-item reveal" data-cat="football" data-title="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী" data-sub="উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১" data-folder="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী">
-          <img data-photo="event-36" src="" alt="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী — উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১" loading="lazy" decoding="async" />
+          <img data-photo="event-36" alt="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী — উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১" loading="lazy" decoding="async" />
           <span class="g-cap"><span><b>মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী</b><span>উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১</span></span>
           <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
         </button>
         <button type="button" class="g-item reveal" data-cat="football" data-title="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী" data-sub="উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১" data-folder="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী">
-          <img data-photo="event-37" src="" alt="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী — উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১" loading="lazy" decoding="async" />
+          <img data-photo="event-37" alt="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী — উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১" loading="lazy" decoding="async" />
           <span class="g-cap"><span><b>মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী</b><span>উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১</span></span>
           <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
         </button>
         <button type="button" class="g-item reveal" data-cat="football" data-title="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী" data-sub="উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১" data-folder="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী">
-          <img data-photo="event-38" src="" alt="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী — উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১" loading="lazy" decoding="async" />
+          <img data-photo="event-38" alt="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী — উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১" loading="lazy" decoding="async" />
           <span class="g-cap"><span><b>মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী</b><span>উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১</span></span>
           <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
         </button>
         <button type="button" class="g-item reveal" data-cat="football" data-title="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী" data-sub="উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১" data-folder="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী">
-          <img data-photo="event-39" src="" alt="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী — উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১" loading="lazy" decoding="async" />
+          <img data-photo="event-39" alt="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী — উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১" loading="lazy" decoding="async" />
           <span class="g-cap"><span><b>মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী</b><span>উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১</span></span>
           <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
         </button>
         <button type="button" class="g-item reveal" data-cat="football" data-title="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী" data-sub="উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১" data-folder="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী">
-          <img data-photo="event-40" src="" alt="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী — উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১" loading="lazy" decoding="async" />
+          <img data-photo="event-40" alt="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী — উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১" loading="lazy" decoding="async" />
           <span class="g-cap"><span><b>মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী</b><span>উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১</span></span>
           <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
         </button>
         <button type="button" class="g-item reveal" data-cat="football" data-title="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী" data-sub="উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১" data-folder="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী">
-          <img data-photo="event-41" src="" alt="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী — উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১" loading="lazy" decoding="async" />
+          <img data-photo="event-41" alt="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী — উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১" loading="lazy" decoding="async" />
           <span class="g-cap"><span><b>মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী</b><span>উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১</span></span>
           <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
         </button>
         <button type="button" class="g-item reveal" data-cat="football" data-title="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী" data-sub="উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১" data-folder="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী">
-          <img data-photo="event-42" src="" alt="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী — উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১" loading="lazy" decoding="async" />
+          <img data-photo="event-42" alt="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী — উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১" loading="lazy" decoding="async" />
           <span class="g-cap"><span><b>মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী</b><span>উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১</span></span>
           <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
         </button>
         <button type="button" class="g-item reveal" data-cat="football" data-title="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী" data-sub="উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১" data-folder="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী">
-          <img data-photo="event-43" src="" alt="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী — উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১" loading="lazy" decoding="async" />
+          <img data-photo="event-43" alt="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী — উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১" loading="lazy" decoding="async" />
           <span class="g-cap"><span><b>মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী</b><span>উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১</span></span>
           <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
         </button>
         <button type="button" class="g-item reveal" data-cat="football" data-title="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী" data-sub="উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১" data-folder="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী">
-          <img data-photo="event-44" src="" alt="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী — উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১" loading="lazy" decoding="async" />
+          <img data-photo="event-44" alt="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী — উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১" loading="lazy" decoding="async" />
           <span class="g-cap"><span><b>মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী</b><span>উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১</span></span>
           <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
         </button>
         <button type="button" class="g-item reveal" data-cat="football" data-title="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী" data-sub="উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১" data-folder="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী">
-          <img data-photo="event-45" src="" alt="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী — উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১" loading="lazy" decoding="async" />
+          <img data-photo="event-45" alt="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী — উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১" loading="lazy" decoding="async" />
           <span class="g-cap"><span><b>মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী</b><span>উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১</span></span>
           <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
         </button>
         <button type="button" class="g-item reveal" data-cat="football" data-title="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী" data-sub="উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১" data-folder="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী">
-          <img data-photo="event-46" src="" alt="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী — উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১" loading="lazy" decoding="async" />
+          <img data-photo="event-46" alt="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী — উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১" loading="lazy" decoding="async" />
           <span class="g-cap"><span><b>মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী</b><span>উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১</span></span>
           <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
         </button>
         <button type="button" class="g-item reveal" data-cat="football" data-title="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী" data-sub="উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১" data-folder="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী">
-          <img data-photo="event-47" src="" alt="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী — উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১" loading="lazy" decoding="async" />
+          <img data-photo="event-47" alt="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী — উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১" loading="lazy" decoding="async" />
           <span class="g-cap"><span><b>মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী</b><span>উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১</span></span>
           <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
         </button>
         <button type="button" class="g-item reveal" data-cat="football" data-title="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী" data-sub="উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১" data-folder="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী">
-          <img data-photo="event-48" src="" alt="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী — উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১" loading="lazy" decoding="async" />
+          <img data-photo="event-48" alt="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী — উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১" loading="lazy" decoding="async" />
           <span class="g-cap"><span><b>মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী</b><span>উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১</span></span>
           <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
         </button>
         <button type="button" class="g-item reveal" data-cat="football" data-title="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী" data-sub="উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১" data-folder="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী">
-          <img data-photo="event-49" src="" alt="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী — উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১" loading="lazy" decoding="async" />
+          <img data-photo="event-49" alt="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী — উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১" loading="lazy" decoding="async" />
           <span class="g-cap"><span><b>মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী</b><span>উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১</span></span>
           <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
         </button>
         <button type="button" class="g-item reveal" data-cat="football" data-title="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী" data-sub="উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১" data-folder="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী">
-          <img data-photo="event-50" src="" alt="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী — উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১" loading="lazy" decoding="async" />
+          <img data-photo="event-50" alt="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী — উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১" loading="lazy" decoding="async" />
           <span class="g-cap"><span><b>মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী</b><span>উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১</span></span>
           <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
         </button>
         <button type="button" class="g-item reveal" data-cat="football" data-title="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী" data-sub="উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১" data-folder="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী">
-          <img data-photo="event-51" src="" alt="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী — উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১" loading="lazy" decoding="async" />
+          <img data-photo="event-51" alt="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী — উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১" loading="lazy" decoding="async" />
           <span class="g-cap"><span><b>মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী</b><span>উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১</span></span>
           <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
         </button>
         <button type="button" class="g-item reveal" data-cat="football" data-title="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী" data-sub="উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১" data-folder="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী">
-          <img data-photo="event-52" src="" alt="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী — উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১" loading="lazy" decoding="async" />
+          <img data-photo="event-52" alt="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী — উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১" loading="lazy" decoding="async" />
           <span class="g-cap"><span><b>মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী</b><span>উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১</span></span>
           <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
         </button>
         <button type="button" class="g-item reveal" data-cat="football" data-title="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী" data-sub="উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১" data-folder="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী">
-          <img data-photo="event-53" src="" alt="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী — উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১" loading="lazy" decoding="async" />
+          <img data-photo="event-53" alt="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী — উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১" loading="lazy" decoding="async" />
           <span class="g-cap"><span><b>মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী</b><span>উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১</span></span>
           <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
         </button>
         <button type="button" class="g-item reveal" data-cat="football" data-title="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী" data-sub="উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১" data-folder="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী">
-          <img data-photo="event-54" src="" alt="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী — উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১" loading="lazy" decoding="async" />
+          <img data-photo="event-54" alt="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী — উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১" loading="lazy" decoding="async" />
           <span class="g-cap"><span><b>মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী</b><span>উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১</span></span>
           <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
         </button>
         <button type="button" class="g-item reveal" data-cat="football" data-title="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী" data-sub="উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১" data-folder="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী">
-          <img data-photo="event-55" src="" alt="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী — উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১" loading="lazy" decoding="async" />
+          <img data-photo="event-55" alt="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী — উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১" loading="lazy" decoding="async" />
           <span class="g-cap"><span><b>মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী</b><span>উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১</span></span>
           <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
         </button>
         <button type="button" class="g-item reveal" data-cat="football" data-title="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী" data-sub="উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১" data-folder="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী">
-          <img data-photo="event-56" src="" alt="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী — উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১" loading="lazy" decoding="async" />
+          <img data-photo="event-56" alt="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী — উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১" loading="lazy" decoding="async" />
           <span class="g-cap"><span><b>মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী</b><span>উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১</span></span>
           <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
         </button>
         <button type="button" class="g-item reveal" data-cat="football" data-title="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী" data-sub="উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১" data-folder="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী">
-          <img data-photo="event-57" src="" alt="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী — উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১" loading="lazy" decoding="async" />
+          <img data-photo="event-57" alt="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী — উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১" loading="lazy" decoding="async" />
           <span class="g-cap"><span><b>মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী</b><span>উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১</span></span>
           <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
         </button>
         <button type="button" class="g-item reveal" data-cat="football" data-title="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী" data-sub="উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১" data-folder="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী">
-          <img data-photo="event-58" src="" alt="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী — উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১" loading="lazy" decoding="async" />
+          <img data-photo="event-58" alt="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী — উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১" loading="lazy" decoding="async" />
           <span class="g-cap"><span><b>মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী</b><span>উদ্বোধনী অনুষ্ঠান • ২৫ ডিসেম্বর ২০২১</span></span>
           <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
         </button>
         <button type="button" class="g-item reveal" data-cat="cricket" data-title="BPL ক্রিকেট টুর্নামেন্ট ফাইনাল" data-sub="ফাইনাল ও পুরস্কার বিতরণী • ১ এপ্রিল ২০২২" data-folder="BPL ক্রিকেট টুর্নামেন্ট ফাইনাল — ১ এপ্রিল ২০২২">
-          <img data-photo="event-59" src="" alt="BPL ক্রিকেট টুর্নামেন্ট ফাইনাল — ফাইনাল ও পুরস্কার বিতরণী • ১ এপ্রিল ২০২২" loading="lazy" decoding="async" />
+          <img data-photo="event-59" alt="BPL ক্রিকেট টুর্নামেন্ট ফাইনাল — ফাইনাল ও পুরস্কার বিতরণী • ১ এপ্রিল ২০২২" loading="lazy" decoding="async" />
           <span class="g-cap"><span><b>BPL ক্রিকেট টুর্নামেন্ট ফাইনাল</b><span>ফাইনাল ও পুরস্কার বিতরণী • ১ এপ্রিল ২০২২</span></span>
           <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
         </button>
         <button type="button" class="g-item reveal" data-cat="cricket" data-title="BPL ক্রিকেট টুর্নামেন্ট ফাইনাল" data-sub="ফাইনাল ও পুরস্কার বিতরণী • ১ এপ্রিল ২০২২" data-folder="BPL ক্রিকেট টুর্নামেন্ট ফাইনাল — ১ এপ্রিল ২০২২">
-          <img data-photo="event-60" src="" alt="BPL ক্রিকেট টুর্নামেন্ট ফাইনাল — ফাইনাল ও পুরস্কার বিতরণী • ১ এপ্রিল ২০২২" loading="lazy" decoding="async" />
+          <img data-photo="event-60" alt="BPL ক্রিকেট টুর্নামেন্ট ফাইনাল — ফাইনাল ও পুরস্কার বিতরণী • ১ এপ্রিল ২০২২" loading="lazy" decoding="async" />
           <span class="g-cap"><span><b>BPL ক্রিকেট টুর্নামেন্ট ফাইনাল</b><span>ফাইনাল ও পুরস্কার বিতরণী • ১ এপ্রিল ২০২২</span></span>
           <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
         </button>
         <button type="button" class="g-item reveal" data-cat="cricket" data-title="BPL ক্রিকেট টুর্নামেন্ট ফাইনাল" data-sub="ফাইনাল ও পুরস্কার বিতরণী • ১ এপ্রিল ২০২২" data-folder="BPL ক্রিকেট টুর্নামেন্ট ফাইনাল — ১ এপ্রিল ২০২২">
-          <img data-photo="event-61" src="" alt="BPL ক্রিকেট টুর্নামেন্ট ফাইনাল — ফাইনাল ও পুরস্কার বিতরণী • ১ এপ্রিল ২০২২" loading="lazy" decoding="async" />
+          <img data-photo="event-61" alt="BPL ক্রিকেট টুর্নামেন্ট ফাইনাল — ফাইনাল ও পুরস্কার বিতরণী • ১ এপ্রিল ২০২২" loading="lazy" decoding="async" />
           <span class="g-cap"><span><b>BPL ক্রিকেট টুর্নামেন্ট ফাইনাল</b><span>ফাইনাল ও পুরস্কার বিতরণী • ১ এপ্রিল ২০২২</span></span>
           <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
         </button>
         <button type="button" class="g-item reveal" data-cat="cricket" data-title="BPL ক্রিকেট টুর্নামেন্ট ফাইনাল" data-sub="ফাইনাল ও পুরস্কার বিতরণী • ১ এপ্রিল ২০২২" data-folder="BPL ক্রিকেট টুর্নামেন্ট ফাইনাল — ১ এপ্রিল ২০২২">
-          <img data-photo="event-62" src="" alt="BPL ক্রিকেট টুর্নামেন্ট ফাইনাল — ফাইনাল ও পুরস্কার বিতরণী • ১ এপ্রিল ২০২২" loading="lazy" decoding="async" />
+          <img data-photo="event-62" alt="BPL ক্রিকেট টুর্নামেন্ট ফাইনাল — ফাইনাল ও পুরস্কার বিতরণী • ১ এপ্রিল ২০২২" loading="lazy" decoding="async" />
           <span class="g-cap"><span><b>BPL ক্রিকেট টুর্নামেন্ট ফাইনাল</b><span>ফাইনাল ও পুরস্কার বিতরণী • ১ এপ্রিল ২০২২</span></span>
           <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
         </button>
         <button type="button" class="g-item reveal" data-cat="football" data-title="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১" data-sub="ম্যাচের ছবি • ২৫ ডিসেম্বর ২০২১" data-folder="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী">
-          <img data-photo="event-63" src="" alt="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ — ম্যাচের ছবি • ২৫ ডিসেম্বর ২০২১" loading="lazy" decoding="async" />
+          <img data-photo="event-63" alt="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ — ম্যাচের ছবি • ২৫ ডিসেম্বর ২০২১" loading="lazy" decoding="async" />
           <span class="g-cap"><span><b>মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১</b><span>ম্যাচের ছবি • ২৫ ডিসেম্বর ২০২১</span></span>
           <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
         </button>
         <button type="button" class="g-item reveal" data-cat="football" data-title="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১" data-sub="ম্যাচের ছবি • ২৫ ডিসেম্বর ২০২১" data-folder="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী">
-          <img data-photo="event-64" src="" alt="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ — ম্যাচের ছবি • ২৫ ডিসেম্বর ২০২১" loading="lazy" decoding="async" />
+          <img data-photo="event-64" alt="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ — ম্যাচের ছবি • ২৫ ডিসেম্বর ২০২১" loading="lazy" decoding="async" />
           <span class="g-cap"><span><b>মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১</b><span>ম্যাচের ছবি • ২৫ ডিসেম্বর ২০২১</span></span>
           <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
         </button>
         <button type="button" class="g-item reveal" data-cat="football" data-title="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১" data-sub="ম্যাচের ছবি • ২৫ ডিসেম্বর ২০২১" data-folder="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী">
-          <img data-photo="event-65" src="" alt="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ — ম্যাচের ছবি • ২৫ ডিসেম্বর ২০২১" loading="lazy" decoding="async" />
+          <img data-photo="event-65" alt="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ — ম্যাচের ছবি • ২৫ ডিসেম্বর ২০২১" loading="lazy" decoding="async" />
           <span class="g-cap"><span><b>মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১</b><span>ম্যাচের ছবি • ২৫ ডিসেম্বর ২০২১</span></span>
           <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
         </button>
         <button type="button" class="g-item reveal" data-cat="football" data-title="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১" data-sub="ম্যাচের ছবি • ২৫ ডিসেম্বর ২০২১" data-folder="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী">
-          <img data-photo="event-66" src="" alt="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ — ম্যাচের ছবি • ২৫ ডিসেম্বর ২০২১" loading="lazy" decoding="async" />
+          <img data-photo="event-66" alt="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ — ম্যাচের ছবি • ২৫ ডিসেম্বর ২০২১" loading="lazy" decoding="async" />
           <span class="g-cap"><span><b>মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১</b><span>ম্যাচের ছবি • ২৫ ডিসেম্বর ২০২১</span></span>
           <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
         </button>
         <button type="button" class="g-item reveal" data-cat="football" data-title="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১" data-sub="ম্যাচের ছবি • ২৫ ডিসেম্বর ২০২১" data-folder="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী">
-          <img data-photo="event-67" src="" alt="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ — ম্যাচের ছবি • ২৫ ডিসেম্বর ২০২১" loading="lazy" decoding="async" />
+          <img data-photo="event-67" alt="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ — ম্যাচের ছবি • ২৫ ডিসেম্বর ২০২১" loading="lazy" decoding="async" />
           <span class="g-cap"><span><b>মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১</b><span>ম্যাচের ছবি • ২৫ ডিসেম্বর ২০২১</span></span>
           <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
         </button>
         <button type="button" class="g-item reveal" data-cat="football" data-title="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১" data-sub="ম্যাচের ছবি • ২৫ ডিসেম্বর ২০২১" data-folder="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ উদ্বোধনী">
-          <img data-photo="event-68" src="" alt="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ — ম্যাচের ছবি • ২৫ ডিসেম্বর ২০২১" loading="lazy" decoding="async" />
+          <img data-photo="event-68" alt="মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১ — ম্যাচের ছবি • ২৫ ডিসেম্বর ২০২১" loading="lazy" decoding="async" />
           <span class="g-cap"><span><b>মরহুম আবদুল শুক্কুর স্মৃতি টুর্নামেন্ট ২০২১</b><span>ম্যাচের ছবি • ২৫ ডিসেম্বর ২০২১</span></span>
           <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
         </button>
         <button type="button" class="g-item reveal" data-cat="football" data-title="দিবারাত্রি অলিম্পিক ফুটবল টুর্নামেন্ট ২০২৩" data-sub="বাকখাইন ইয়াং স্টার বনাম পশ্চিম পাড়া • ১১ ফেব্রুয়ারি ২০২৩" data-folder="দিবারাত্রি অলিম্পিক ফুটবল টুর্নামেন্ট ২০২৩ — ম্যাচ ১১ ফেব্রুয়ারি">
-          <img data-photo="event-69" src="" alt="দিবারাত্রি অলিম্পিক ফুটবল টুর্নামেন্ট ২০২৩ — বাকখাইন ইয়াং স্টার বনাম পশ্চিম পাড়া • ১১ ফেব্রুয়ারি ২০২৩" loading="lazy" decoding="async" />
+          <img data-photo="event-69" alt="দিবারাত্রি অলিম্পিক ফুটবল টুর্নামেন্ট ২০২৩ — বাকখাইন ইয়াং স্টার বনাম পশ্চিম পাড়া • ১১ ফেব্রুয়ারি ২০২৩" loading="lazy" decoding="async" />
           <span class="g-cap"><span><b>দিবারাত্রি অলিম্পিক ফুটবল টুর্নামেন্ট ২০২৩</b><span>বাকখাইন ইয়াং স্টার বনাম পশ্চিম পাড়া • ১১ ফেব্রুয়ারি ২০২৩</span></span>
           <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
         </button>
         <button type="button" class="g-item reveal" data-cat="football" data-title="দিবারাত্রি অলিম্পিক ফুটবল টুর্নামেন্ট ২০২৩" data-sub="বাকখাইন ইয়াং স্টার বনাম পশ্চিম পাড়া • ১১ ফেব্রুয়ারি ২০২৩" data-folder="দিবারাত্রি অলিম্পিক ফুটবল টুর্নামেন্ট ২০২৩ — ম্যাচ ১১ ফেব্রুয়ারি">
-          <img data-photo="event-70" src="" alt="দিবারাত্রি অলিম্পিক ফুটবল টুর্নামেন্ট ২০২৩ — বাকখাইন ইয়াং স্টার বনাম পশ্চিম পাড়া • ১১ ফেব্রুয়ারি ২০২৩" loading="lazy" decoding="async" />
+          <img data-photo="event-70" alt="দিবারাত্রি অলিম্পিক ফুটবল টুর্নামেন্ট ২০২৩ — বাকখাইন ইয়াং স্টার বনাম পশ্চিম পাড়া • ১১ ফেব্রুয়ারি ২০২৩" loading="lazy" decoding="async" />
           <span class="g-cap"><span><b>দিবারাত্রি অলিম্পিক ফুটবল টুর্নামেন্ট ২০২৩</b><span>বাকখাইন ইয়াং স্টার বনাম পশ্চিম পাড়া • ১১ ফেব্রুয়ারি ২০২৩</span></span>
           <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
         </button>
         <button type="button" class="g-item reveal" data-cat="football" data-title="দিবারাত্রি অলিম্পিক ফুটবল টুর্নামেন্ট ২০২৩" data-sub="বাকখাইন ইয়াং স্টার বনাম পশ্চিম পাড়া • ১১ ফেব্রুয়ারি ২০২৩" data-folder="দিবারাত্রি অলিম্পিক ফুটবল টুর্নামেন্ট ২০২৩ — ম্যাচ ১১ ফেব্রুয়ারি">
-          <img data-photo="event-71" src="" alt="দিবারাত্রি অলিম্পিক ফুটবল টুর্নামেন্ট ২০২৩ — বাকখাইন ইয়াং স্টার বনাম পশ্চিম পাড়া • ১১ ফেব্রুয়ারি ২০২৩" loading="lazy" decoding="async" />
+          <img data-photo="event-71" alt="দিবারাত্রি অলিম্পিক ফুটবল টুর্নামেন্ট ২০২৩ — বাকখাইন ইয়াং স্টার বনাম পশ্চিম পাড়া • ১১ ফেব্রুয়ারি ২০২৩" loading="lazy" decoding="async" />
           <span class="g-cap"><span><b>দিবারাত্রি অলিম্পিক ফুটবল টুর্নামেন্ট ২০২৩</b><span>বাকখাইন ইয়াং স্টার বনাম পশ্চিম পাড়া • ১১ ফেব্রুয়ারি ২০২৩</span></span>
           <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
         </button>
         <button type="button" class="g-item reveal" data-cat="football" data-title="ইউনিয়ন চেয়ারম্যান ও ইউপি সদস্যদের সংবর্ধনা" data-sub="সংবর্ধনা সভা ও কার্যালয় উদ্বোধন • ২৯ জানুয়ারি ২০২২" data-folder="৮নং কাশিয়াইশ ইউনিয়ন সংবর্ধনা সভা — ২৯ জানুয়ারি ২০২২">
-          <img data-photo="event-72" src="" alt="ইউনিয়ন চেয়ারম্যান ও ইউপি সদস্যদের সংবর্ধনা — সংবর্ধনা সভা ও কার্যালয় উদ্বোধন • ২৯ জানুয়ারি ২০২২" loading="lazy" decoding="async" />
+          <img data-photo="event-72" alt="ইউনিয়ন চেয়ারম্যান ও ইউপি সদস্যদের সংবর্ধনা — সংবর্ধনা সভা ও কার্যালয় উদ্বোধন • ২৯ জানুয়ারি ২০২২" loading="lazy" decoding="async" />
           <span class="g-cap"><span><b>ইউনিয়ন চেয়ারম্যান ও ইউপি সদস্যদের সংবর্ধনা</b><span>সংবর্ধনা সভা ও কার্যালয় উদ্বোধন • ২৯ জানুয়ারি ২০২২</span></span>
           <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
         </button>
         <button type="button" class="g-item reveal" data-cat="football" data-title="ইউনিয়ন চেয়ারম্যান ও ইউপি সদস্যদের সংবর্ধনা" data-sub="সংবর্ধনা সভা ও কার্যালয় উদ্বোধন • ২৯ জানুয়ারি ২০২২" data-folder="৮নং কাশিয়াইশ ইউনিয়ন সংবর্ধনা সভা — ২৯ জানুয়ারি ২০২২">
-          <img data-photo="event-73" src="" alt="ইউনিয়ন চেয়ারম্যান ও ইউপি সদস্যদের সংবর্ধনা — সংবর্ধনা সভা ও কার্যালয় উদ্বোধন • ২৯ জানুয়ারি ২০২২" loading="lazy" decoding="async" />
+          <img data-photo="event-73" alt="ইউনিয়ন চেয়ারম্যান ও ইউপি সদস্যদের সংবর্ধনা — সংবর্ধনা সভা ও কার্যালয় উদ্বোধন • ২৯ জানুয়ারি ২০২২" loading="lazy" decoding="async" />
           <span class="g-cap"><span><b>ইউনিয়ন চেয়ারম্যান ও ইউপি সদস্যদের সংবর্ধনা</b><span>সংবর্ধনা সভা ও কার্যালয় উদ্বোধন • ২৯ জানুয়ারি ২০২২</span></span>
           <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
         </button>
         <button type="button" class="g-item reveal" data-cat="football" data-title="ইউনিয়ন চেয়ারম্যান ও ইউপি সদস্যদের সংবর্ধনা" data-sub="সংবর্ধনা সভা ও কার্যালয় উদ্বোধন • ২৯ জানুয়ারি ২০২২" data-folder="৮নং কাশিয়াইশ ইউনিয়ন সংবর্ধনা সভা — ২৯ জানুয়ারি ২০২২">
-          <img data-photo="event-74" src="" alt="ইউনিয়ন চেয়ারম্যান ও ইউপি সদস্যদের সংবর্ধনা — সংবর্ধনা সভা ও কার্যালয় উদ্বোধন • ২৯ জানুয়ারি ২০২২" loading="lazy" decoding="async" />
+          <img data-photo="event-74" alt="ইউনিয়ন চেয়ারম্যান ও ইউপি সদস্যদের সংবর্ধনা — সংবর্ধনা সভা ও কার্যালয় উদ্বোধন • ২৯ জানুয়ারি ২০২২" loading="lazy" decoding="async" />
           <span class="g-cap"><span><b>ইউনিয়ন চেয়ারম্যান ও ইউপি সদস্যদের সংবর্ধনা</b><span>সংবর্ধনা সভা ও কার্যালয় উদ্বোধন • ২৯ জানুয়ারি ২০২২</span></span>
           <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
         </button>
         <button type="button" class="g-item reveal" data-cat="football" data-title="ইউনিয়ন চেয়ারম্যান ও ইউপি সদস্যদের সংবর্ধনা" data-sub="সংবর্ধনা সভা ও কার্যালয় উদ্বোধন • ২৯ জানুয়ারি ২০২২" data-folder="৮নং কাশিয়াইশ ইউনিয়ন সংবর্ধনা সভা — ২৯ জানুয়ারি ২০২২">
-          <img data-photo="event-75" src="" alt="ইউনিয়ন চেয়ারম্যান ও ইউপি সদস্যদের সংবর্ধনা — সংবর্ধনা সভা ও কার্যালয় উদ্বোধন • ২৯ জানুয়ারি ২০২২" loading="lazy" decoding="async" />
+          <img data-photo="event-75" alt="ইউনিয়ন চেয়ারম্যান ও ইউপি সদস্যদের সংবর্ধনা — সংবর্ধনা সভা ও কার্যালয় উদ্বোধন • ২৯ জানুয়ারি ২০২২" loading="lazy" decoding="async" />
           <span class="g-cap"><span><b>ইউনিয়ন চেয়ারম্যান ও ইউপি সদস্যদের সংবর্ধনা</b><span>সংবর্ধনা সভা ও কার্যালয় উদ্বোধন • ২৯ জানুয়ারি ২০২২</span></span>
           <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
         </button>
         <button type="button" class="g-item reveal" data-cat="football" data-title="ইউনিয়ন চেয়ারম্যান ও ইউপি সদস্যদের সংবর্ধনা" data-sub="সংবর্ধনা সভা ও কার্যালয় উদ্বোধন • ২৯ জানুয়ারি ২০২২" data-folder="৮নং কাশিয়াইশ ইউনিয়ন সংবর্ধনা সভা — ২৯ জানুয়ারি ২০২২">
-          <img data-photo="event-76" src="" alt="ইউনিয়ন চেয়ারম্যান ও ইউপি সদস্যদের সংবর্ধনা — সংবর্ধনা সভা ও কার্যালয় উদ্বোধন • ২৯ জানুয়ারি ২০২২" loading="lazy" decoding="async" />
+          <img data-photo="event-76" alt="ইউনিয়ন চেয়ারম্যান ও ইউপি সদস্যদের সংবর্ধনা — সংবর্ধনা সভা ও কার্যালয় উদ্বোধন • ২৯ জানুয়ারি ২০২২" loading="lazy" decoding="async" />
           <span class="g-cap"><span><b>ইউনিয়ন চেয়ারম্যান ও ইউপি সদস্যদের সংবর্ধনা</b><span>সংবর্ধনা সভা ও কার্যালয় উদ্বোধন • ২৯ জানুয়ারি ২০২২</span></span>
           <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
         </button>
         <button type="button" class="g-item reveal" data-cat="football" data-title="ইউনিয়ন চেয়ারম্যান ও ইউপি সদস্যদের সংবর্ধনা" data-sub="সংবর্ধনা সভা ও কার্যালয় উদ্বোধন • ২৯ জানুয়ারি ২০২২" data-folder="৮নং কাশিয়াইশ ইউনিয়ন সংবর্ধনা সভা — ২৯ জানুয়ারি ২০২২">
-          <img data-photo="event-77" src="" alt="ইউনিয়ন চেয়ারম্যান ও ইউপি সদস্যদের সংবর্ধনা — সংবর্ধনা সভা ও কার্যালয় উদ্বোধন • ২৯ জানুয়ারি ২০২২" loading="lazy" decoding="async" />
+          <img data-photo="event-77" alt="ইউনিয়ন চেয়ারম্যান ও ইউপি সদস্যদের সংবর্ধনা — সংবর্ধনা সভা ও কার্যালয় উদ্বোধন • ২৯ জানুয়ারি ২০২২" loading="lazy" decoding="async" />
           <span class="g-cap"><span><b>ইউনিয়ন চেয়ারম্যান ও ইউপি সদস্যদের সংবর্ধনা</b><span>সংবর্ধনা সভা ও কার্যালয় উদ্বোধন • ২৯ জানুয়ারি ২০২২</span></span>
           <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
         </button>
         <button type="button" class="g-item reveal" data-cat="football" data-title="ইউনিয়ন চেয়ারম্যান ও ইউপি সদস্যদের সংবর্ধনা" data-sub="সংবর্ধনা সভা ও কার্যালয় উদ্বোধন • ২৯ জানুয়ারি ২০২২" data-folder="৮নং কাশিয়াইশ ইউনিয়ন সংবর্ধনা সভা — ২৯ জানুয়ারি ২০২২">
-          <img data-photo="event-78" src="" alt="ইউনিয়ন চেয়ারম্যান ও ইউপি সদস্যদের সংবর্ধনা — সংবর্ধনা সভা ও কার্যালয় উদ্বোধন • ২৯ জানুয়ারি ২০২২" loading="lazy" decoding="async" />
+          <img data-photo="event-78" alt="ইউনিয়ন চেয়ারম্যান ও ইউপি সদস্যদের সংবর্ধনা — সংবর্ধনা সভা ও কার্যালয় উদ্বোধন • ২৯ জানুয়ারি ২০২২" loading="lazy" decoding="async" />
           <span class="g-cap"><span><b>ইউনিয়ন চেয়ারম্যান ও ইউপি সদস্যদের সংবর্ধনা</b><span>সংবর্ধনা সভা ও কার্যালয় উদ্বোধন • ২৯ জানুয়ারি ২০২২</span></span>
           <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
         </button>
         <button type="button" class="g-item reveal" data-cat="football" data-title="ইউনিয়ন চেয়ারম্যান ও ইউপি সদস্যদের সংবর্ধনা" data-sub="সংবর্ধনা সভা ও কার্যালয় উদ্বোধন • ২৯ জানুয়ারি ২০২২" data-folder="৮নং কাশিয়াইশ ইউনিয়ন সংবর্ধনা সভা — ২৯ জানুয়ারি ২০২২">
-          <img data-photo="event-79" src="" alt="ইউনিয়ন চেয়ারম্যান ও ইউপি সদস্যদের সংবর্ধনা — সংবর্ধনা সভা ও কার্যালয় উদ্বোধন • ২৯ জানুয়ারি ২০২২" loading="lazy" decoding="async" />
+          <img data-photo="event-79" alt="ইউনিয়ন চেয়ারম্যান ও ইউপি সদস্যদের সংবর্ধনা — সংবর্ধনা সভা ও কার্যালয় উদ্বোধন • ২৯ জানুয়ারি ২০২২" loading="lazy" decoding="async" />
           <span class="g-cap"><span><b>ইউনিয়ন চেয়ারম্যান ও ইউপি সদস্যদের সংবর্ধনা</b><span>সংবর্ধনা সভা ও কার্যালয় উদ্বোধন • ২৯ জানুয়ারি ২০২২</span></span>
           <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
         </button>
         <button type="button" class="g-item reveal" data-cat="football" data-title="ইউনিয়ন চেয়ারম্যান ও ইউপি সদস্যদের সংবর্ধনা" data-sub="সংবর্ধনা সভা ও কার্যালয় উদ্বোধন • ২৯ জানুয়ারি ২০২২" data-folder="৮নং কাশিয়াইশ ইউনিয়ন সংবর্ধনা সভা — ২৯ জানুয়ারি ২০২২">
-          <img data-photo="event-80" src="" alt="ইউনিয়ন চেয়ারম্যান ও ইউপি সদস্যদের সংবর্ধনা — সংবর্ধনা সভা ও কার্যালয় উদ্বোধন • ২৯ জানুয়ারি ২০২২" loading="lazy" decoding="async" />
+          <img data-photo="event-80" alt="ইউনিয়ন চেয়ারম্যান ও ইউপি সদস্যদের সংবর্ধনা — সংবর্ধনা সভা ও কার্যালয় উদ্বোধন • ২৯ জানুয়ারি ২০২২" loading="lazy" decoding="async" />
           <span class="g-cap"><span><b>ইউনিয়ন চেয়ারম্যান ও ইউপি সদস্যদের সংবর্ধনা</b><span>সংবর্ধনা সভা ও কার্যালয় উদ্বোধন • ২৯ জানুয়ারি ২০২২</span></span>
           <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
         </button>
         <button type="button" class="g-item reveal" data-cat="milon" data-title="SSC কৃতি শিক্ষার্থী সংবর্ধনা" data-sub="কৃতি শিক্ষার্থীদের সংবর্ধনা • ২১ জানুয়ারি ২০২২" data-folder="SSC কৃতি শিক্ষার্থী সংবর্ধনা ২০২২">
-          <img data-photo="event-81" src="" alt="SSC কৃতি শিক্ষার্থী সংবর্ধনা — কৃতি শিক্ষার্থীদের সংবর্ধনা • ২১ জানুয়ারি ২০২২" loading="lazy" decoding="async" />
+          <img data-photo="event-81" alt="SSC কৃতি শিক্ষার্থী সংবর্ধনা — কৃতি শিক্ষার্থীদের সংবর্ধনা • ২১ জানুয়ারি ২০২২" loading="lazy" decoding="async" />
           <span class="g-cap"><span><b>SSC কৃতি শিক্ষার্থী সংবর্ধনা</b><span>কৃতি শিক্ষার্থীদের সংবর্ধনা • ২১ জানুয়ারি ২০২২</span></span>
           <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
         </button>
         <button type="button" class="g-item reveal" data-cat="milon" data-title="SSC কৃতি শিক্ষার্থী সংবর্ধনা" data-sub="কৃতি শিক্ষার্থীদের সংবর্ধনা • ২১ জানুয়ারি ২০২২" data-folder="SSC কৃতি শিক্ষার্থী সংবর্ধনা ২০২২">
-          <img data-photo="event-82" src="" alt="SSC কৃতি শিক্ষার্থী সংবর্ধনা — কৃতি শিক্ষার্থীদের সংবর্ধনা • ২১ জানুয়ারি ২০২২" loading="lazy" decoding="async" />
+          <img data-photo="event-82" alt="SSC কৃতি শিক্ষার্থী সংবর্ধনা — কৃতি শিক্ষার্থীদের সংবর্ধনা • ২১ জানুয়ারি ২০২২" loading="lazy" decoding="async" />
           <span class="g-cap"><span><b>SSC কৃতি শিক্ষার্থী সংবর্ধনা</b><span>কৃতি শিক্ষার্থীদের সংবর্ধনা • ২১ জানুয়ারি ২০২২</span></span>
           <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
         </button>
         <button type="button" class="g-item reveal" data-cat="milon" data-title="SSC কৃতি শিক্ষার্থী সংবর্ধনা" data-sub="কৃতি শিক্ষার্থীদের সংবর্ধনা • ২১ জানুয়ারি ২০২২" data-folder="SSC কৃতি শিক্ষার্থী সংবর্ধনা ২০২২">
-          <img data-photo="event-83" src="" alt="SSC কৃতি শিক্ষার্থী সংবর্ধনা — কৃতি শিক্ষার্থীদের সংবর্ধনা • ২১ জানুয়ারি ২০২২" loading="lazy" decoding="async" />
+          <img data-photo="event-83" alt="SSC কৃতি শিক্ষার্থী সংবর্ধনা — কৃতি শিক্ষার্থীদের সংবর্ধনা • ২১ জানুয়ারি ২০২২" loading="lazy" decoding="async" />
           <span class="g-cap"><span><b>SSC কৃতি শিক্ষার্থী সংবর্ধনা</b><span>কৃতি শিক্ষার্থীদের সংবর্ধনা • ২১ জানুয়ারি ২০২২</span></span>
           <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
         </button>
         <button type="button" class="g-item reveal" data-cat="milon" data-title="SSC কৃতি শিক্ষার্থী সংবর্ধনা" data-sub="কৃতি শিক্ষার্থীদের সংবর্ধনা • ২১ জানুয়ারি ২০২২" data-folder="SSC কৃতি শিক্ষার্থী সংবর্ধনা ২০২২">
-          <img data-photo="event-84" src="" alt="SSC কৃতি শিক্ষার্থী সংবর্ধনা — কৃতি শিক্ষার্থীদের সংবর্ধনা • ২১ জানুয়ারি ২০২২" loading="lazy" decoding="async" />
+          <img data-photo="event-84" alt="SSC কৃতি শিক্ষার্থী সংবর্ধনা — কৃতি শিক্ষার্থীদের সংবর্ধনা • ২১ জানুয়ারি ২০২২" loading="lazy" decoding="async" />
           <span class="g-cap"><span><b>SSC কৃতি শিক্ষার্থী সংবর্ধনা</b><span>কৃতি শিক্ষার্থীদের সংবর্ধনা • ২১ জানুয়ারি ২০২২</span></span>
           <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
         </button>
         <button type="button" class="g-item reveal" data-cat="milon" data-title="SSC কৃতি শিক্ষার্থী সংবর্ধনা" data-sub="কৃতি শিক্ষার্থীদের সংবর্ধনা • ২১ জানুয়ারি ২০২২" data-folder="SSC কৃতি শিক্ষার্থী সংবর্ধনা ২০২২">
-          <img data-photo="event-85" src="" alt="SSC কৃতি শিক্ষার্থী সংবর্ধনা — কৃতি শিক্ষার্থীদের সংবর্ধনা • ২১ জানুয়ারি ২০২২" loading="lazy" decoding="async" />
+          <img data-photo="event-85" alt="SSC কৃতি শিক্ষার্থী সংবর্ধনা — কৃতি শিক্ষার্থীদের সংবর্ধনা • ২১ জানুয়ারি ২০২২" loading="lazy" decoding="async" />
           <span class="g-cap"><span><b>SSC কৃতি শিক্ষার্থী সংবর্ধনা</b><span>কৃতি শিক্ষার্থীদের সংবর্ধনা • ২১ জানুয়ারি ২০২২</span></span>
           <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
         </button>
         <button type="button" class="g-item reveal" data-cat="milon" data-title="SSC কৃতি শিক্ষার্থী সংবর্ধনা" data-sub="কৃতি শিক্ষার্থীদের সংবর্ধনা • ২১ জানুয়ারি ২০২২" data-folder="SSC কৃতি শিক্ষার্থী সংবর্ধনা ২০২২">
-          <img data-photo="event-86" src="" alt="SSC কৃতি শিক্ষার্থী সংবর্ধনা — কৃতি শিক্ষার্থীদের সংবর্ধনা • ২১ জানুয়ারি ২০২২" loading="lazy" decoding="async" />
+          <img data-photo="event-86" alt="SSC কৃতি শিক্ষার্থী সংবর্ধনা — কৃতি শিক্ষার্থীদের সংবর্ধনা • ২১ জানুয়ারি ২০২২" loading="lazy" decoding="async" />
           <span class="g-cap"><span><b>SSC কৃতি শিক্ষার্থী সংবর্ধনা</b><span>কৃতি শিক্ষার্থীদের সংবর্ধনা • ২১ জানুয়ারি ২০২২</span></span>
           <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
         </button>
         <button type="button" class="g-item reveal" data-cat="milon" data-title="SSC কৃতি শিক্ষার্থী সংবর্ধনা" data-sub="কৃতি শিক্ষার্থীদের সংবর্ধনা • ২১ জানুয়ারি ২০২২" data-folder="SSC কৃতি শিক্ষার্থী সংবর্ধনা ২০২২">
-          <img data-photo="event-87" src="" alt="SSC কৃতি শিক্ষার্থী সংবর্ধনা — কৃতি শিক্ষার্থীদের সংবর্ধনা • ২১ জানুয়ারি ২০২২" loading="lazy" decoding="async" />
+          <img data-photo="event-87" alt="SSC কৃতি শিক্ষার্থী সংবর্ধনা — কৃতি শিক্ষার্থীদের সংবর্ধনা • ২১ জানুয়ারি ২০২২" loading="lazy" decoding="async" />
           <span class="g-cap"><span><b>SSC কৃতি শিক্ষার্থী সংবর্ধনা</b><span>কৃতি শিক্ষার্থীদের সংবর্ধনা • ২১ জানুয়ারি ২০২২</span></span>
           <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
         </button>
         <button type="button" class="g-item reveal" data-cat="milon" data-title="SSC কৃতি শিক্ষার্থী সংবর্ধনা" data-sub="কৃতি শিক্ষার্থীদের সংবর্ধনা • ২১ জানুয়ারি ২০২২" data-folder="SSC কৃতি শিক্ষার্থী সংবর্ধনা ২০২২">
-          <img data-photo="event-88" src="" alt="SSC কৃতি শিক্ষার্থী সংবর্ধনা — কৃতি শিক্ষার্থীদের সংবর্ধনা • ২১ জানুয়ারি ২০২২" loading="lazy" decoding="async" />
+          <img data-photo="event-88" alt="SSC কৃতি শিক্ষার্থী সংবর্ধনা — কৃতি শিক্ষার্থীদের সংবর্ধনা • ২১ জানুয়ারি ২০২২" loading="lazy" decoding="async" />
           <span class="g-cap"><span><b>SSC কৃতি শিক্ষার্থী সংবর্ধনা</b><span>কৃতি শিক্ষার্থীদের সংবর্ধনা • ২১ জানুয়ারি ২০২২</span></span>
           <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
         </button>
         <button type="button" class="g-item reveal" data-cat="milon" data-title="SSC কৃতি শিক্ষার্থী সংবর্ধনা" data-sub="কৃতি শিক্ষার্থীদের সংবর্ধনা • ২১ জানুয়ারি ২০২২" data-folder="SSC কৃতি শিক্ষার্থী সংবর্ধনা ২০২২">
-          <img data-photo="event-89" src="" alt="SSC কৃতি শিক্ষার্থী সংবর্ধনা — কৃতি শিক্ষার্থীদের সংবর্ধনা • ২১ জানুয়ারি ২০২২" loading="lazy" decoding="async" />
+          <img data-photo="event-89" alt="SSC কৃতি শিক্ষার্থী সংবর্ধনা — কৃতি শিক্ষার্থীদের সংবর্ধনা • ২১ জানুয়ারি ২০২২" loading="lazy" decoding="async" />
           <span class="g-cap"><span><b>SSC কৃতি শিক্ষার্থী সংবর্ধনা</b><span>কৃতি শিক্ষার্থীদের সংবর্ধনা • ২১ জানুয়ারি ২০২২</span></span>
           <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
         </button>
         <button type="button" class="g-item reveal" data-cat="milon" data-title="SSC কৃতি শিক্ষার্থী সংবর্ধনা" data-sub="কৃতি শিক্ষার্থীদের সংবর্ধনা • ২১ জানুয়ারি ২০২২" data-folder="SSC কৃতি শিক্ষার্থী সংবর্ধনা ২০২২">
-          <img data-photo="event-90" src="" alt="SSC কৃতি শিক্ষার্থী সংবর্ধনা — কৃতি শিক্ষার্থীদের সংবর্ধনা • ২১ জানুয়ারি ২০২২" loading="lazy" decoding="async" />
+          <img data-photo="event-90" alt="SSC কৃতি শিক্ষার্থী সংবর্ধনা — কৃতি শিক্ষার্থীদের সংবর্ধনা • ২১ জানুয়ারি ২০২২" loading="lazy" decoding="async" />
           <span class="g-cap"><span><b>SSC কৃতি শিক্ষার্থী সংবর্ধনা</b><span>কৃতি শিক্ষার্থীদের সংবর্ধনা • ২১ জানুয়ারি ২০২২</span></span>
           <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
         </button>
         <button type="button" class="g-item reveal" data-cat="milon" data-title="SSC কৃতি শিক্ষার্থী সংবর্ধনা" data-sub="কৃতি শিক্ষার্থীদের সংবর্ধনা • ২১ জানুয়ারি ২০২২" data-folder="SSC কৃতি শিক্ষার্থী সংবর্ধনা ২০২২">
-          <img data-photo="event-91" src="" alt="SSC কৃতি শিক্ষার্থী সংবর্ধনা — কৃতি শিক্ষার্থীদের সংবর্ধনা • ২১ জানুয়ারি ২০২২" loading="lazy" decoding="async" />
+          <img data-photo="event-91" alt="SSC কৃতি শিক্ষার্থী সংবর্ধনা — কৃতি শিক্ষার্থীদের সংবর্ধনা • ২১ জানুয়ারি ২০২২" loading="lazy" decoding="async" />
           <span class="g-cap"><span><b>SSC কৃতি শিক্ষার্থী সংবর্ধনা</b><span>কৃতি শিক্ষার্থীদের সংবর্ধনা • ২১ জানুয়ারি ২০২২</span></span>
           <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
         </button>
         <button type="button" class="g-item reveal" data-cat="milon" data-title="SSC কৃতি শিক্ষার্থী সংবর্ধনা" data-sub="কৃতি শিক্ষার্থীদের সংবর্ধনা • ২১ জানুয়ারি ২০২২" data-folder="SSC কৃতি শিক্ষার্থী সংবর্ধনা ২০২২">
-          <img data-photo="event-92" src="" alt="SSC কৃতি শিক্ষার্থী সংবর্ধনা — কৃতি শিক্ষার্থীদের সংবর্ধনা • ২১ জানুয়ারি ২০২২" loading="lazy" decoding="async" />
+          <img data-photo="event-92" alt="SSC কৃতি শিক্ষার্থী সংবর্ধনা — কৃতি শিক্ষার্থীদের সংবর্ধনা • ২১ জানুয়ারি ২০২২" loading="lazy" decoding="async" />
           <span class="g-cap"><span><b>SSC কৃতি শিক্ষার্থী সংবর্ধনা</b><span>কৃতি শিক্ষার্থীদের সংবর্ধনা • ২১ জানুয়ারি ২০২২</span></span>
           <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
         </button>
         <button type="button" class="g-item reveal" data-cat="milon" data-title="SSC কৃতি শিক্ষার্থী সংবর্ধনা" data-sub="কৃতি শিক্ষার্থীদের সংবর্ধনা • ২১ জানুয়ারি ২০২২" data-folder="SSC কৃতি শিক্ষার্থী সংবর্ধনা ২০২২">
-          <img data-photo="event-93" src="" alt="SSC কৃতি শিক্ষার্থী সংবর্ধনা — কৃতি শিক্ষার্থীদের সংবর্ধনা • ২১ জানুয়ারি ২০২২" loading="lazy" decoding="async" />
+          <img data-photo="event-93" alt="SSC কৃতি শিক্ষার্থী সংবর্ধনা — কৃতি শিক্ষার্থীদের সংবর্ধনা • ২১ জানুয়ারি ২০২২" loading="lazy" decoding="async" />
           <span class="g-cap"><span><b>SSC কৃতি শিক্ষার্থী সংবর্ধনা</b><span>কৃতি শিক্ষার্থীদের সংবর্ধনা • ২১ জানুয়ারি ২০২২</span></span>
           <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
         </button>
         <button type="button" class="g-item reveal" data-cat="milon" data-title="SSC কৃতি শিক্ষার্থী সংবর্ধনা" data-sub="কৃতি শিক্ষার্থীদের সংবর্ধনা • ২১ জানুয়ারি ২০২২" data-folder="SSC কৃতি শিক্ষার্থী সংবর্ধনা ২০২২">
-          <img data-photo="event-94" src="" alt="SSC কৃতি শিক্ষার্থী সংবর্ধনা — কৃতি শিক্ষার্থীদের সংবর্ধনা • ২১ জানুয়ারি ২০২২" loading="lazy" decoding="async" />
+          <img data-photo="event-94" alt="SSC কৃতি শিক্ষার্থী সংবর্ধনা — কৃতি শিক্ষার্থীদের সংবর্ধনা • ২১ জানুয়ারি ২০২২" loading="lazy" decoding="async" />
           <span class="g-cap"><span><b>SSC কৃতি শিক্ষার্থী সংবর্ধনা</b><span>কৃতি শিক্ষার্থীদের সংবর্ধনা • ২১ জানুয়ারি ২০২২</span></span>
           <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
         </button>
         <button type="button" class="g-item reveal" data-cat="milon" data-title="SSC কৃতি শিক্ষার্থী সংবর্ধনা" data-sub="কৃতি শিক্ষার্থীদের সংবর্ধনা • ২১ জানুয়ারি ২০২২" data-folder="SSC কৃতি শিক্ষার্থী সংবর্ধনা ২০২২">
-          <img data-photo="event-95" src="" alt="SSC কৃতি শিক্ষার্থী সংবর্ধনা — কৃতি শিক্ষার্থীদের সংবর্ধনা • ২১ জানুয়ারি ২০২২" loading="lazy" decoding="async" />
+          <img data-photo="event-95" alt="SSC কৃতি শিক্ষার্থী সংবর্ধনা — কৃতি শিক্ষার্থীদের সংবর্ধনা • ২১ জানুয়ারি ২০২২" loading="lazy" decoding="async" />
           <span class="g-cap"><span><b>SSC কৃতি শিক্ষার্থী সংবর্ধনা</b><span>কৃতি শিক্ষার্থীদের সংবর্ধনা • ২১ জানুয়ারি ২০২২</span></span>
           <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
         </button>
         <button type="button" class="g-item reveal" data-cat="milon" data-title="SSC কৃতি শিক্ষার্থী সংবর্ধনা" data-sub="কৃতি শিক্ষার্থীদের সংবর্ধনা • ২১ জানুয়ারি ২০২২" data-folder="SSC কৃতি শিক্ষার্থী সংবর্ধনা ২০২২">
-          <img data-photo="event-96" src="" alt="SSC কৃতি শিক্ষার্থী সংবর্ধনা — কৃতি শিক্ষার্থীদের সংবর্ধনা • ২১ জানুয়ারি ২০২২" loading="lazy" decoding="async" />
+          <img data-photo="event-96" alt="SSC কৃতি শিক্ষার্থী সংবর্ধনা — কৃতি শিক্ষার্থীদের সংবর্ধনা • ২১ জানুয়ারি ২০২২" loading="lazy" decoding="async" />
           <span class="g-cap"><span><b>SSC কৃতি শিক্ষার্থী সংবর্ধনা</b><span>কৃতি শিক্ষার্থীদের সংবর্ধনা • ২১ জানুয়ারি ২০২২</span></span>
           <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
         </button>
         <button type="button" class="g-item reveal" data-cat="milon" data-title="SSC কৃতি শিক্ষার্থী সংবর্ধনা" data-sub="কৃতি শিক্ষার্থীদের সংবর্ধনা • ২১ জানুয়ারি ২০২২" data-folder="SSC কৃতি শিক্ষার্থী সংবর্ধনা ২০২২">
-          <img data-photo="event-97" src="" alt="SSC কৃতি শিক্ষার্থী সংবর্ধনা — কৃতি শিক্ষার্থীদের সংবর্ধনা • ২১ জানুয়ারি ২০২২" loading="lazy" decoding="async" />
+          <img data-photo="event-97" alt="SSC কৃতি শিক্ষার্থী সংবর্ধনা — কৃতি শিক্ষার্থীদের সংবর্ধনা • ২১ জানুয়ারি ২০২২" loading="lazy" decoding="async" />
           <span class="g-cap"><span><b>SSC কৃতি শিক্ষার্থী সংবর্ধনা</b><span>কৃতি শিক্ষার্থীদের সংবর্ধনা • ২১ জানুয়ারি ২০২২</span></span>
           <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
         </button>
         <button type="button" class="g-item reveal" data-cat="milon" data-title="SSC কৃতি শিক্ষার্থী সংবর্ধনা" data-sub="কৃতি শিক্ষার্থীদের সংবর্ধনা • ২১ জানুয়ারি ২০২২" data-folder="SSC কৃতি শিক্ষার্থী সংবর্ধনা ২০২২">
-          <img data-photo="event-98" src="" alt="SSC কৃতি শিক্ষার্থী সংবর্ধনা — কৃতি শিক্ষার্থীদের সংবর্ধনা • ২১ জানুয়ারি ২০২২" loading="lazy" decoding="async" />
+          <img data-photo="event-98" alt="SSC কৃতি শিক্ষার্থী সংবর্ধনা — কৃতি শিক্ষার্থীদের সংবর্ধনা • ২১ জানুয়ারি ২০২২" loading="lazy" decoding="async" />
           <span class="g-cap"><span><b>SSC কৃতি শিক্ষার্থী সংবর্ধনা</b><span>কৃতি শিক্ষার্থীদের সংবর্ধনা • ২১ জানুয়ারি ২০২২</span></span>
           <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
         </button>
         <button type="button" class="g-item reveal" data-cat="milon" data-title="SSC কৃতি শিক্ষার্থী সংবর্ধনা" data-sub="কৃতি শিক্ষার্থীদের সংবর্ধনা • ২১ জানুয়ারি ২০২২" data-folder="SSC কৃতি শিক্ষার্থী সংবর্ধনা ২০২২">
-          <img data-photo="event-99" src="" alt="SSC কৃতি শিক্ষার্থী সংবর্ধনা — কৃতি শিক্ষার্থীদের সংবর্ধনা • ২১ জানুয়ারি ২০২২" loading="lazy" decoding="async" />
+          <img data-photo="event-99" alt="SSC কৃতি শিক্ষার্থী সংবর্ধনা — কৃতি শিক্ষার্থীদের সংবর্ধনা • ২১ জানুয়ারি ২০২২" loading="lazy" decoding="async" />
           <span class="g-cap"><span><b>SSC কৃতি শিক্ষার্থী সংবর্ধনা</b><span>কৃতি শিক্ষার্থীদের সংবর্ধনা • ২১ জানুয়ারি ২০২২</span></span>
           <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
         </button>
         <button type="button" class="g-item reveal" data-cat="milon" data-title="SSC কৃতি শিক্ষার্থী সংবর্ধনা" data-sub="কৃতি শিক্ষার্থীদের সংবর্ধনা • ২১ জানুয়ারি ২০২২" data-folder="SSC কৃতি শিক্ষার্থী সংবর্ধনা ২০২২">
-          <img data-photo="event-100" src="" alt="SSC কৃতি শিক্ষার্থী সংবর্ধনা — কৃতি শিক্ষার্থীদের সংবর্ধনা • ২১ জানুয়ারি ২০২২" loading="lazy" decoding="async" />
+          <img data-photo="event-100" alt="SSC কৃতি শিক্ষার্থী সংবর্ধনা — কৃতি শিক্ষার্থীদের সংবর্ধনা • ২১ জানুয়ারি ২০২২" loading="lazy" decoding="async" />
           <span class="g-cap"><span><b>SSC কৃতি শিক্ষার্থী সংবর্ধনা</b><span>কৃতি শিক্ষার্থীদের সংবর্ধনা • ২১ জানুয়ারি ২০২২</span></span>
           <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
         </button>
@@ -1817,7 +1826,8 @@
       <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 5-7 7 7 7"/></svg>
     </button>
     <figure>
-      <img id="lbImg" src="assets/img-97e3b33702e3.jpg" alt="ক্লাবঘরের পথে" />
+      <div class="lb-loading" id="lbLoading" hidden><span class="lb-spin"></span><span id="lbLoadingText">ছবি লোড হচ্ছে…</span></div>
+      <img id="lbImg" alt="" />
       <figcaption><span id="lbTitle" style="display:inline; font-family:inherit; font-size:inherit; color:#fff"></span><span id="lbSub"></span></figcaption>
     </figure>
     <button type="button" class="lb-arrow" id="lbNext" aria-label="পরের ছবি">
@@ -1897,6 +1907,17 @@
     var count = document.getElementById("lbCount");
     var thumbs = document.getElementById("lbThumbs");
     var idx = 0, lastFocus = null;
+    var loading = document.getElementById("lbLoading");
+    var loadingText = document.getElementById("lbLoadingText");
+    function srcOf(im) {
+      var k = im.getAttribute("data-photo");
+      if (k && (window.CLUB_PHOTOS || {})[k]) return window.CLUB_PHOTOS[k];
+      return im.getAttribute("src") ? im.src : "";
+    }
+    img.addEventListener("load", function () { if (loading) loading.hidden = true; });
+    img.addEventListener("error", function () {
+      if (loading && img.getAttribute("src")) { loading.hidden = false; loadingText.textContent = "ছবি লোড হয়নি — বন্ধ করে আবার চেষ্টা করুন"; }
+    });
 
     var thumbBtns = [];
     function buildThumbs() {
@@ -1907,7 +1928,7 @@
         b.setAttribute("aria-label", item.getAttribute("data-title") || "ছবি");
         var t = document.createElement("img");
         var im = item.querySelector("img");
-        t.src = im.src || (window.CLUB_PHOTOS || {})[im.getAttribute("data-photo")] || "";
+        var ts = srcOf(im); if (ts) t.src = ts;
         t.alt = ""; t.loading = "lazy";
         b.appendChild(t);
         b.addEventListener("click", function () { show(i); });
@@ -1924,18 +1945,27 @@
       idx = (i + items.length) % items.length;
       var item = items[idx];
       var src = item.querySelector("img");
-      img.src = src.src || (window.CLUB_PHOTOS || {})[src.getAttribute("data-photo")] || "";
-      img.alt = src.alt;
+      var url = srcOf(src);
+      if (url) { if (img.getAttribute("src") !== url) img.src = url; img.alt = src.alt; if (loading) loading.hidden = true; }
+      else {
+        img.removeAttribute("src"); img.alt = "";
+        if (loading) { loading.hidden = false; loadingText.textContent = "ছবি লোড হচ্ছে…"; }
+        if (window.loadClubPhotos) window.loadClubPhotos().then(function () {
+          if (lb.classList.contains("open") && items[idx] === item) { buildThumbs(); show(idx); }
+        });
+      }
       title.textContent = item.getAttribute("data-title");
       sub.textContent = item.getAttribute("data-sub");
       count.textContent = toBn(idx + 1) + " / " + toBn(items.length);
       thumbBtns.forEach(function (b, j) { b.classList.toggle("active", j === idx); });
+      if (thumbBtns[idx] && thumbBtns[idx].scrollIntoView) thumbBtns[idx].scrollIntoView({ block: "nearest", inline: "center" });
     }
     function open(item) {
       allItems = Array.prototype.slice.call(document.querySelectorAll(".g-item"));
       items = allItems.filter(function (it) { return !it.hidden; });
       var i = items.indexOf(item); if (i < 0) { items = [item]; i = 0; }
       lastFocus = document.activeElement;
+      if (window.loadClubPhotos) window.loadClubPhotos();
       buildThumbs();
       show(i);
       lb.classList.add("open");
@@ -2139,14 +2169,37 @@ fetch('/api/stats').then(r=>r.json()).then(d=>{
 }).catch(()=>{});
 </script>
 <script>
-(function(){var loaded=false;
- function apply(){document.querySelectorAll("img[data-photo]").forEach(function(i){var u=(window.CLUB_PHOTOS||{})[i.dataset.photo];if(u&&!i.src)i.src=u;});
-  document.querySelectorAll("#lbThumbs button img").forEach(function(t,i){var item=document.querySelectorAll(".g-item")[i];
-   if(item&&!t.src){var im=item.querySelector("img");t.src=im.src||(window.CLUB_PHOTOS||{})[im.getAttribute("data-photo")]||"";}});}
- function load(){if(loaded)return;loaded=true;["photos.js","photos2.js"].forEach(function(s){var sc=document.createElement("script");sc.src=s;sc.onload=apply;document.body.appendChild(sc);});}
+(function(){
+ var promise=null;
+ function apply(){document.querySelectorAll("img[data-photo]").forEach(function(i){
+   var u=(window.CLUB_PHOTOS||{})[i.dataset.photo];
+   if(u&&i.getAttribute("src")!==u)i.src=u;});}
+ window.loadClubPhotos=function(){
+  if(promise)return promise;
+  promise=Promise.all(["photos.js","photos2.js"].map(function(src){
+   return new Promise(function(resolve){
+    var sc=document.createElement("script");sc.src=src;
+    sc.onload=function(){apply();resolve(true)};
+    sc.onerror=function(){resolve(false)};
+    document.body.appendChild(sc);});})).then(function(){apply();return true;});
+  return promise;};
  var g=document.getElementById("gallery");
- if(g&&"IntersectionObserver" in window){var io=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting})){io.disconnect();load();}},{rootMargin:"600px"});io.observe(g);}
- else load();
+ if(g&&"IntersectionObserver" in window){
+  var io=new IntersectionObserver(function(es){
+   if(es.some(function(e){return e.isIntersecting})){io.disconnect();window.loadClubPhotos();}
+  },{rootMargin:"1200px"});io.observe(g);}
+ else window.loadClubPhotos();
+ // গ্যালারির দিকে যাওয়ার আগেই / ফোল্ডারে ছোঁয়ার সঙ্গে সঙ্গে লোড শুরু
+ document.addEventListener("click",function(e){
+  if(e.target.closest&&e.target.closest('a[href="#gallery"],.folder-card,.g-item'))window.loadClubPhotos();
+ },true);
+ document.addEventListener("touchstart",function(e){
+  if(e.target.closest&&e.target.closest(".folder-card,.g-item"))window.loadClubPhotos();
+ },{capture:true,passive:true});
+ // পেজ খোলার পর ফাঁকা সময়ে আগেভাগে লোড, যাতে চাপ দেওয়ার আগেই ছবি তৈরি থাকে
+ window.addEventListener("load",function(){
+  if("requestIdleCallback" in window)requestIdleCallback(function(){window.loadClubPhotos();},{timeout:3000});
+  else setTimeout(window.loadClubPhotos,2500);});
 })();
 </script>
 <script>
