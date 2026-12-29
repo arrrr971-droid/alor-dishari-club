@@ -39,3 +39,15 @@ Free hosting-এর ফাইল redeploy/restart-এ মুছে যেতে 
 - `DATA_GITHUB_REPO` = `username/repo-name`
 তাহলে সদস্য/নোটিশ/অনুষ্ঠান/ভিডিওর ডেটা ওই repo-তে সেভ হবে (redeploy/restart-এ হারাবে না), প্রতিদিন একটি ব্যাকআপ কপি (`club-data-backup.json`) থাকবে, মূল ফাইল নষ্ট হলে ব্যাকআপ থেকে নিজে ফিরবে, সেভ ব্যর্থ হলে আবার চেষ্টা করবে।
 অ্যাডমিন → সেটিংস থেকে যেকোনো সময় **ব্যাকআপ ডাউনলোড** ও ব্যাকআপ ফাইল থেকে **ফিরিয়ে আনা** যায়। Token কখনো চ্যাটে বা কোডে দেবেন না। Public repo ব্যবহার করবেন না — সদস্যদের মোবাইল/ঠিকানা থাকে।
+
+## TiDB database (সুপারিশকৃত স্থায়ী ডেটা, 2026-12-29)
+Tradevian-এর একই TiDB Cloud cluster ব্যবহার করা যাবে, কিন্তু ক্লাবের ডেটা থাকবে **সম্পূর্ণ আলাদা database**-এ (`alor_dishari_club`, টেবিল `club_store`) — Tradevian-এর কোনো টেবিল/ডেটা ছোঁয়া হয় না, কোড `tradevian` নামের database ব্যবহার করতে অস্বীকার করে।
+
+মালিক নিজে Render → এই সার্ভিস → Environment-এ বসাবেন (চ্যাটে নয়):
+- `CLUB_DB_HOST` = TiDB host (Tradevian-এর DB_HOST-এর মানই)
+- `CLUB_DB_PORT` = `4000`
+- `CLUB_DB_USER` = TiDB user (Tradevian-এর DB_USERNAME-এর মানই)
+- `CLUB_DB_PASSWORD` = TiDB password (Tradevian-এর DB_PASSWORD-এর মানই)
+- `CLUB_DB_NAME` = `alor_dishari_club` (না বসালেও এটাই default)
+
+সেভ করলে সার্ভিস restart হবে, নিজে আলাদা database ও টেবিল বানিয়ে নেবে। `/api/health`-এ `durableData:true, storage:"tidb:alor_dishari_club", tidbReady:true` দেখলেই নিশ্চিত। আগের GitHub পদ্ধতিও বিকল্প হিসেবে রয়ে গেছে।

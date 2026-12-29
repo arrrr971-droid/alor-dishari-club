@@ -1,1 +1,14 @@
-{"engines":{"node":">=18"},"name":"alor-dishari-club","private":true,"scripts":{"start":"node server.js"},"version":"1.0.0"}
+{
+ "engines": {
+  "node": ">=18"
+ },
+ "name": "alor-dishari-club",
+ "private": true,
+ "scripts": {
+  "start": "node server.js"
+ },
+ "version": "1.0.0",
+ "dependencies": {
+  "mysql2": "^3.11.0"
+ }
+}

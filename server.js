@@ -1,7 +1,10 @@
-// Alor Dishari Club — zero-dependency Node server
+// Alor Dishari Club — Node server
 // Admin login: ADMIN_EMAIL + ADMIN_PASSWORD env (set by owner in hosting dashboard, never in chat/code)
-// Data: local data.json; optional durable storage in a GitHub repo via
-//       DATA_GITHUB_TOKEN + DATA_GITHUB_REPO=owner/repo (+ DATA_GITHUB_PATH=data.json)
+// Data (in priority order): TiDB/MySQL separate database via CLUB_DB_* env,
+//       optional GitHub repo via DATA_GITHUB_TOKEN + DATA_GITHUB_REPO, local data.json.
+// SAFETY: CLUB_DB_NAME must be a club-only database (default alor_dishari_club).
+//         The server refuses to use a database named 'tradevian' and only ever
+//         creates/uses its own club_store table — Tradevian data is never touched.
 const http = require('http'), fs = require('fs'), path = require('path'), crypto = require('crypto');
 const PORT = process.env.PORT || 3000;
 const PUB = __dirname;
@@ -10,6 +13,45 @@ const ADMIN_EMAIL = (process.env.ADMIN_EMAIL || '').trim().toLowerCase();
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || '';
 const SECRET = process.env.SESSION_SECRET || (ADMIN_PASSWORD ? crypto.createHash('sha256').update('adc:' + ADMIN_PASSWORD).digest('hex') : 'unset');
 const GH_TOKEN = process.env.DATA_GITHUB_TOKEN || '', GH_REPO = process.env.DATA_GITHUB_REPO || '', GH_PATH = process.env.DATA_GITHUB_PATH || 'club-data.json';
+// TiDB (MySQL protocol). Owner copies the same TiDB host/user/password he already
+// uses for Tradevian into THIS service's Render Environment as CLUB_DB_* — but the
+// database name is club-only, so club rows live apart from all Tradevian tables.
+const CLUB_DB = {
+  host: (process.env.CLUB_DB_HOST || '').trim(),
+  port: Number(process.env.CLUB_DB_PORT || 4000),
+  user: (process.env.CLUB_DB_USER || '').trim(),
+  password: process.env.CLUB_DB_PASSWORD || '',
+  database: (process.env.CLUB_DB_NAME || 'alor_dishari_club').trim(),
+};
+const tidbConfigured = !!(CLUB_DB.host && CLUB_DB.user && CLUB_DB.password);
+const tidbSafeName = /^[A-Za-z0-9_]+$/.test(CLUB_DB.database) && CLUB_DB.database.toLowerCase() !== 'tradevian';
+let tidbPool = null, tidbReady = false, tidbError = '';
+async function tidbInit() {
+  if (!tidbConfigured) return false;
+  if (!tidbSafeName) { tidbError = 'CLUB_DB_NAME must be a club-only database name (not tradevian)'; console.error(tidbError); return false; }
+  const mysql = require('mysql2/promise');
+  const base = { host: CLUB_DB.host, port: CLUB_DB.port, user: CLUB_DB.user, password: CLUB_DB.password,
+    ssl: { minVersion: 'TLSv1.2', rejectUnauthorized: true }, connectTimeout: 15000 };
+  const admin = await mysql.createConnection(base);
+  try { await admin.query('CREATE DATABASE IF NOT EXISTS `' + CLUB_DB.database + '`'); }
+  finally { await admin.end(); }
+  tidbPool = mysql.createPool({ ...base, database: CLUB_DB.database, connectionLimit: 3, waitForConnections: true });
+  await tidbPool.query('CREATE TABLE IF NOT EXISTS club_store (id INT PRIMARY KEY, data LONGTEXT NOT NULL, updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP)');
+  tidbReady = true; tidbError = '';
+  console.log('TiDB ready, club-only database:', CLUB_DB.database);
+  return true;
+}
+async function tidbLoad() {
+  if (!tidbReady) return null;
+  const [rows] = await tidbPool.query('SELECT data FROM club_store WHERE id = 1');
+  if (!rows.length) return null;
+  return JSON.parse(rows[0].data);
+}
+async function tidbSave() {
+  if (!tidbReady) return false;
+  await tidbPool.query('INSERT INTO club_store (id, data) VALUES (1, ?) ON DUPLICATE KEY UPDATE data = VALUES(data)', [JSON.stringify(db)]);
+  return true;
+}
 
 let db = { members: [], notices: [], gallery: [], events: [], videos: [], settings: { phone: '', facebook: 'https://www.facebook.com/share/1CQmRtoWJP/' } };
 function normalizeDb(){ for(const k of ['members','notices','gallery','events','videos']) if(!Array.isArray(db[k])) db[k]=[];
@@ -26,15 +68,23 @@ async function gh(method, body, filePath) {
 async function ghLoad(filePath){ const r=await gh('GET',null,filePath); if(!r.ok) return null;
   const j=await r.json(); return { sha:j.sha, data:JSON.parse(Buffer.from(j.content,'base64').toString()) }; }
 async function loadData() {
+  if (tidbConfigured) {
+    try { await tidbInit();
+      const fromDb = await tidbLoad();
+      if (fromDb) { db = fromDb; normalizeDb(); console.log('data loaded from TiDB (durable)'); return; }
+      console.log('TiDB club database empty — seeding from existing data if any');
+    } catch (e) { tidbError = e.code || e.message; console.error('tidb load', tidbError); }
+  }
   if (GH_TOKEN && GH_REPO) {
     try { const main=await ghLoad(GH_PATH);
-      if(main){ ghSha=main.sha; db=main.data; normalizeDb(); console.log('data loaded from GitHub (durable)'); return; }
+      if(main){ ghSha=main.sha; db=main.data; normalizeDb(); console.log('data loaded from GitHub (durable)'); if(tidbReady) await tidbSave().catch(e=>console.error('tidb seed',e.code||e.message)); return; }
       const bak=await ghLoad(GH_BACKUP_PATH);
       if(bak){ db=bak.data; normalizeDb(); console.log('data restored from GitHub backup'); saveData(); return; }
     } catch (e) { console.error('gh load', e.message); }
   }
   try { db = JSON.parse(fs.readFileSync(DATA_FILE, 'utf8')); } catch {}
   normalizeDb();
+  if (tidbReady) { try { await tidbSave(); console.log('club data seeded into TiDB'); } catch (e) { console.error('tidb seed', e.code || e.message); } }
 }
 let saveTimer = null, saving=false, saveAgain=false, lastSaveOk=null, lastSaveAt='';
 async function ghPut(filePath, sha, message){
@@ -47,16 +97,17 @@ async function ghPut(filePath, sha, message){
   return (await r.json()).content.sha;
 }
 async function persist(){
-  if(!(GH_TOKEN&&GH_REPO)) return;
+  if(!tidbReady && !(GH_TOKEN&&GH_REPO)) return;
   if(saving){ saveAgain=true; return; }
   saving=true;
-  try{ ghSha=await ghPut(GH_PATH, ghSha, 'club data update');
+  try{ if(tidbReady) await tidbSave();
+    if(GH_TOKEN&&GH_REPO) ghSha=await ghPut(GH_PATH, ghSha, 'club data update');
     lastSaveOk=true; lastSaveAt=new Date().toISOString();
     const today=new Date().toISOString().slice(0,10);
-    if(lastBackupDay!==today){ lastBackupDay=today;
+    if((GH_TOKEN&&GH_REPO) && lastBackupDay!==today){ lastBackupDay=today;
       const bak=await ghLoad(GH_BACKUP_PATH).catch(()=>null);
       await ghPut(GH_BACKUP_PATH, bak?bak.sha:null, 'club data daily backup '+today).catch(e=>console.error('gh backup',e.message)); }
-  }catch(e){ lastSaveOk=false; console.error('gh save',e.message);
+  }catch(e){ lastSaveOk=false; tidbError=e.code||e.message; console.error('durable save',tidbError);
     setTimeout(()=>{ persist().catch(()=>{}); }, 30000); }
   saving=false;
   if(saveAgain){ saveAgain=false; persist().catch(()=>{}); }
@@ -64,7 +115,7 @@ async function persist(){
 function saveData() {
   normalizeDb();
   try { fs.writeFileSync(DATA_FILE, JSON.stringify(db, null, 1)); } catch {}
-  if (GH_TOKEN && GH_REPO) { clearTimeout(saveTimer); saveTimer=setTimeout(()=>persist().catch(()=>{}), 800); }
+  if (tidbReady || (GH_TOKEN && GH_REPO)) { clearTimeout(saveTimer); saveTimer=setTimeout(()=>persist().catch(()=>{}), 800); }
 }
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const id = () => crypto.randomBytes(8).toString('hex');
@@ -152,7 +203,7 @@ if(tab=='events')h+='<h3>নতুন অনুষ্ঠান তৈরি ক�
 if(tab=='notices')h+='<label>নোটিশের শিরোনাম</label><input id="nt"><label>বিস্তারিত</label><textarea id="nb" rows="3"></textarea><label>মেয়াদ শেষের তারিখ (ঐচ্ছিক)</label><input id="nexp" type="date"><button onclick="addNotice()">নোটিশ যোগ করুন</button><p>মেয়াদ শেষ হলে নোটিশ নিজে নিজে আর্কাইভে চলে যাবে।</p>'+data.notices.map(n=>'<div class="row"><div style="flex:1"><b>'+escH(n.title)+'</b>'+(n.archived?' <span class="badge">আর্কাইভ</span>':'')+'<br>'+escH(n.body)+'<br><small>প্রকাশ: '+escH(n.date||'')+(n.expiry?' • মেয়াদ: '+escH(n.expiry):'')+'</small></div><button class="grey" onclick="archNotice(\\''+n.id+'\\','+(n.archived?'false':'true')+')">'+(n.archived?'আর্কাইভ থেকে ফেরান':'আর্কাইভ করুন')+'</button><button class="red" onclick="delNotice(\\''+n.id+'\\')">মুছুন</button></div>').join('');
 if(tab=='gallery')h+='<label>ছবির লিংক (URL)</label><input id="gu"><label>ক্যাপশন</label><input id="gc"><button onclick="addGallery()">ছবি যোগ করুন</button>'+data.gallery.map(g=>'<div class="row"><img src="'+escH(g.url)+'"><div style="flex:1">'+escH(g.caption)+'</div><button class="red" onclick="delGallery(\\''+g.id+'\\')">মুছুন</button></div>').join('');
 if(tab=='videos')h+='<h3>ভিডিও যোগ করুন</h3><label>ভিডিওর শিরোনাম</label><input id="vt" placeholder="যেমন: টুর্নামেন্ট ফাইনালের ভিডিও"><label>YouTube / Facebook ভিডিও লিংক</label><input id="vu" placeholder="https://www.youtube.com/watch?v=..."><button onclick="addVideo()">ভিডিও যোগ করুন</button><p>YouTube লিংক হলে ওয়েবসাইটেই ভিডিও চলবে; Facebook লিংক হলে চাপ দিলে Facebook-এ খুলবে।</p>'+((data.videos||[]).map(v=>'<div class="row"><div style="flex:1"><b>'+escH(v.title)+'</b><br><small>'+escH(v.url)+'</small></div><button class="red" onclick="delVideo(\\''+v.id+'\\')">মুছুন</button></div>').join('')||'<p>কোনো ভিডিও নেই।</p>');
-if(tab=='settings')h+='<label>যোগাযোগের মোবাইল</label><input id="sp" value="'+escH(data.settings.phone||'')+'"><label>ফেসবুক লিংক</label><input id="sf" value="'+escH(data.settings.facebook||'')+'"><button onclick="saveSettings()">সেভ করুন</button><p>সদস্য ফর্মের লিংক: <b>'+location.origin+'/register</b></p><hr><h3>ডেটা সংরক্ষণ ও ব্যাকআপ</h3>'+(data.durable?'<p class="msg">✅ স্থায়ী ডেটা সংরক্ষণ চালু আছে — সদস্য/নোটিশ/অনুষ্ঠান private GitHub repo-তে সেভ হয়, প্রতিদিন ব্যাকআপ কপিও থাকে। Redeploy/restart-এ ডেটা হারাবে না।</p>':'<p class="msg">⚠️ স্থায়ী ডেটা সংরক্ষণ এখনো চালু নেই — ফ্রি হোস্টিং restart/redeploy হলে সদস্য/নোটিশের ডেটা হারাতে পারে। চালু করতে Render → Environment-এ DATA_GITHUB_TOKEN ও DATA_GITHUB_REPO (private repo) বসাতে হবে।</p>')+'<button onclick="downloadBackup()">⬇ ব্যাকআপ ডাউনলোড করুন</button><label>ব্যাকআপ ফাইল থেকে ফিরিয়ে আনুন</label><input type="file" accept="application/json" onchange="restoreBackup(event)">';
+if(tab=='settings')h+='<label>যোগাযোগের মোবাইল</label><input id="sp" value="'+escH(data.settings.phone||'')+'"><label>ফেসবুক লিংক</label><input id="sf" value="'+escH(data.settings.facebook||'')+'"><button onclick="saveSettings()">সেভ করুন</button><p>সদস্য ফর্মের লিংক: <b>'+location.origin+'/register</b></p><hr><h3>ডেটা সংরক্ষণ ও ব্যাকআপ</h3>'+(data.durable?'<p class="msg">✅ স্থায়ী ডেটা সংরক্ষণ চালু আছে — সদস্য/নোটিশ/অনুষ্ঠান স্থায়ী database-এ (TiDB-তে ক্লাবের আলাদা database) সেভ হয়। Redeploy/restart-এ ডেটা হারাবে না।</p>':'<p class="msg">⚠️ স্থায়ী ডেটা সংরক্ষণ এখনো চালু নেই — ফ্রি হোস্টিং restart/redeploy হলে সদস্য/নোটিশের ডেটা হারাতে পারে। চালু করতে Render → Environment-এ CLUB_DB_HOST, CLUB_DB_PORT, CLUB_DB_USER, CLUB_DB_PASSWORD বসাতে হবে (Tradevian-এর TiDB তথ্যই, কিন্তু ক্লাবের ডেটা আলাদা alor_dishari_club database-এ থাকবে)।</p>')+'<button onclick="downloadBackup()">⬇ ব্যাকআপ ডাউনলোড করুন</button><label>ব্যাকআপ ফাইল থেকে ফিরিয়ে আনুন</label><input type="file" accept="application/json" onchange="restoreBackup(event)">';
 app.innerHTML=h+'</div>';if(tab=='members')render2()}
 let q='';function render2(){const a=data.members.filter(m=>m.status=='approved'&&(!q||(m.name+m.blood+m.position+(m.mobile||'')).toLowerCase().includes(q.toLowerCase())));
 document.getElementById('mlist').innerHTML=a.length?a.map(m=>memberRow(m,'<button class="red" onclick="act(\\''+m.id+'\\',\\'delete\\')">মুছুন</button>')).join(''):'<p>সদস্য নেই।</p>'}
@@ -177,11 +228,11 @@ async function saveSettings(){await api('/api/admin/settings','POST',{phone:sp.v
 async function logout(){await api('/api/admin/logout','POST',{});login()}
 load();</script>`);
 
-const MIME = { '.html': 'text/html; charset=utf-8', '.jpg': 'image/jpeg', '.png': 'image/png', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml' };
+const MIME = { '.html': 'text/html; charset=utf-8', '.jpg': 'image/jpeg', '.png': 'image/png', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.xml': 'application/xml; charset=utf-8', '.txt': 'text/plain; charset=utf-8' };
 const server = http.createServer(async (req, res) => {
   const u = new URL(req.url, 'http://x'), p = u.pathname;
   try {
-    if (p === '/api/health') return json(res, 200, { ok: true, adminConfigured: !!(ADMIN_EMAIL && ADMIN_PASSWORD), durableData: !!(GH_TOKEN && GH_REPO),
+    if (p === '/api/health') return json(res, 200, { ok: true, adminConfigured: !!(ADMIN_EMAIL && ADMIN_PASSWORD), durableData: tidbReady || !!(GH_TOKEN && GH_REPO), storage: tidbReady ? 'tidb:' + CLUB_DB.database : ((GH_TOKEN && GH_REPO) ? 'github' : 'local-file'), tidbConfigured, tidbReady,
       members: db.members.filter(m => m.status === 'approved' && !isAdvisor(m)).length,
       advisors: db.members.filter(m => m.status === 'approved' && isAdvisor(m)).length,
       events: db.events.length, videos: db.videos.length, notices: db.notices.filter(n=>!n.archived).length,
@@ -220,7 +271,7 @@ const server = http.createServer(async (req, res) => {
     if (p.startsWith('/api/admin/')) {
       if (!isAdmin(req)) return json(res, 401, { error: 'লগইন করুন' });
       if (p === '/api/admin/logout') { res.writeHead(200, { 'Content-Type': 'application/json', 'Set-Cookie': 'adc_admin=; HttpOnly; Path=/; Max-Age=0' }); return res.end('{"ok":true}'); }
-      if (p === '/api/admin/data') return json(res, 200, { ok: true, members: db.members, notices: db.notices, gallery: db.gallery, events: db.events, videos: db.videos, settings: db.settings, durable: !!(GH_TOKEN && GH_REPO) });
+      if (p === '/api/admin/data') return json(res, 200, { ok: true, members: db.members, notices: db.notices, gallery: db.gallery, events: db.events, videos: db.videos, settings: db.settings, durable: tidbReady || !!(GH_TOKEN && GH_REPO), storage: tidbReady ? 'tidb' : ((GH_TOKEN && GH_REPO) ? 'github' : 'local') });
       if (p === '/api/admin/backup') return json(res, 200, { ok: true, data: db });
       const b = await body(req, p === '/api/admin/restore' ? 20000000 : 900000);
       if (p === '/api/admin/member') {

@@ -3,7 +3,7 @@ services:
     name: alor-dishari-club
     runtime: node
     plan: free
-    buildCommand: ""
+    buildCommand: yarn install
     startCommand: node server.js
     envVars:
       - key: ADMIN_EMAIL
@@ -12,3 +12,15 @@ services:
         sync: false
       - key: SESSION_SECRET
         generateValue: true
+      # TiDB club-only database (owner copies Tradevian TiDB host/user/password;
+      # club data goes to separate alor_dishari_club database, never tradevian)
+      - key: CLUB_DB_HOST
+        sync: false
+      - key: CLUB_DB_PORT
+        value: "4000"
+      - key: CLUB_DB_USER
+        sync: false
+      - key: CLUB_DB_PASSWORD
+        sync: false
+      - key: CLUB_DB_NAME
+        value: alor_dishari_club
