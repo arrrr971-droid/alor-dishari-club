@@ -179,36 +179,144 @@ const r=await fetch('/api/register',{method:'POST',headers:{'Content-Type':'appl
 document.getElementById('msg').innerHTML='<p class="msg">'+(j.ok?'✅ আবেদন জমা হয়েছে। অ্যাডমিন অনুমোদন করলে সদস্য তালিকায় যোগ হবেন।':'❌ '+(j.error||'সমস্যা হয়েছে'))+'</p>';
 if(j.ok)e.target.reset();};</script>`);
 
-const adminPage = page('অ্যাডমিন', `<div id="app"><p>লোড হচ্ছে…</p></div>
+const adminPage = `<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>অ্যাডমিন ড্যাশবোর্ড — আলোর দিশারী ক্লাব</title><link rel="icon" href="/assets/img-a942ca12f581.png">
+<meta name="robots" content="noindex,nofollow">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:system-ui,'Noto Sans Bengali','Hind Siliguri',sans-serif;background:#eef3f0;color:#14231b;margin:0;font-size:15px;line-height:1.55}
+a{color:#0b7a4b;text-decoration:none}a:hover{text-decoration:underline}
+button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:10px 18px;background:#0b7a4b;color:#fff;font-weight:600;transition:.15s}
+button:hover{background:#096a40;transform:translateY(-1px)}button:active{transform:none}
+button.red{background:#c0392b}button.red:hover{background:#a93226}
+button.grey{background:#e8eeea;color:#234}button.grey:hover{background:#dbe5de}
+button.gold{background:linear-gradient(135deg,#d4a017,#b8860b)}
+input,select,textarea{width:100%;padding:11px 13px;border:1.5px solid #cfdcd3;border-radius:10px;font:inherit;font-size:15px;background:#fbfdfc;transition:.15s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#0b7a4b;box-shadow:0 0 0 3px #0b7a4b22;background:#fff}
+label{display:block;margin:14px 0 5px;font-weight:600;font-size:14px;color:#234}
+h1,h2,h3{color:#0b3d28;margin:.2em 0 .5em;line-height:1.3}
+.msg{padding:13px 16px;border-radius:12px;background:#e6f4ea;border:1px solid #bfe3cc}
+.badge{background:#c0392b;color:#fff;border-radius:20px;padding:1px 10px;font-weight:700;font-size:13px;white-space:nowrap}
+.badge.green{background:#0b7a4b}.badge.greyb{background:#778}
+.pub{color:#0b7a4b;font-weight:700}.priv{color:#889;font-weight:600}
+/* layout */
+.shell{display:flex;min-height:100vh}
+.side{width:248px;flex:0 0 248px;background:linear-gradient(180deg,#06301e,#0b5d3b 55%,#0a4a30);color:#eafff3;padding:22px 16px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:4px;overflow-y:auto}
+.brand{text-align:center;padding:6px 4px 18px;border-bottom:1px solid #ffffff2a;margin-bottom:16px}
+.brand img{width:76px;height:76px;object-fit:contain;background:#fff;border-radius:50%;padding:5px;box-shadow:0 6px 18px #0005}
+.brand b{display:block;font-size:19px;margin-top:10px;color:#fff}
+.brand small{color:#bfe8d2;font-size:12.5px}
+.nav button{display:flex;align-items:center;gap:11px;width:100%;text-align:left;background:transparent;color:#dff5e8;padding:11px 14px;border-radius:11px;font-weight:600;margin:2px 0}
+.nav button:hover{background:#ffffff1c;transform:none}
+.nav button.on{background:#fff;color:#0b5d3b;box-shadow:0 4px 14px #0003}
+.nav .cnt{margin-left:auto;background:#e74c3c;color:#fff;border-radius:20px;padding:0 9px;font-size:12.5px;font-weight:800}
+.nav button.on .cnt{background:#c0392b}
+.side .foot{margin-top:auto;padding-top:16px;border-top:1px solid #ffffff2a;font-size:12.5px;color:#bfe8d2;text-align:center}
+.side .foot button{width:100%;background:#ffffff1c;color:#fff;margin-top:8px}
+.main{flex:1;min-width:0;padding:26px 30px 60px;max-width:1180px;margin:0 auto;width:100%}
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:20px}
+.top h1{font-size:27px;margin:0}.top .sub{color:#5a6f63;font-size:13.5px}
+.top .sp{flex:1}
+.card{background:#fff;border:1px solid #e0eae3;border-radius:18px;padding:24px;margin:0 0 20px;box-shadow:0 3px 16px #0b3d280d}
+.card h3{font-size:18px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:16px;margin-bottom:20px}
+.stat{background:#fff;border:1px solid #e0eae3;border-radius:18px;padding:20px;box-shadow:0 3px 16px #0b3d280d;position:relative;overflow:hidden}
+.stat:before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(180deg,#0b7a4b,#d4a017)}
+.stat .ic{font-size:26px}.stat .n{font-size:34px;font-weight:800;color:#0b3d28;line-height:1.15}
+.stat .t{color:#5a6f63;font-weight:600;font-size:13.5px}
+.stat.alert{border-color:#f3c6c0}.stat.alert:before{background:#c0392b}.stat.alert .n{color:#c0392b}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.quick{display:flex;gap:10px;flex-wrap:wrap}
+.row{display:flex;gap:14px;align-items:center;border:1px solid #e6efe9;border-radius:14px;padding:14px 16px;margin:10px 0;flex-wrap:wrap;background:#fbfdfc}
+.row:hover{border-color:#bfe3cc}
+.row img{width:58px;height:58px;object-fit:cover;border-radius:50%;border:2px solid #dcefe3}
+.row .grow{flex:1;min-width:230px}
+.avatar{width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,#0b7a4b,#0b3d28);color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;flex:0 0 58px}
+.empty{text-align:center;color:#7a8b81;padding:34px 16px}.empty .ic{font-size:42px;display:block;margin-bottom:8px}
+.contact-edit{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px;background:#f2f7f3;border-radius:11px;padding:10px}
+.contact-edit input[type=tel]{width:175px;padding:8px 11px}
+.contact-edit label{display:inline-flex;gap:6px;align-items:center;margin:0}
+.contact-edit input[type=checkbox]{width:19px;height:19px;accent-color:#0b7a4b}
+.contact-edit button{padding:8px 14px}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+.searchbar{position:relative;margin-bottom:8px}
+.searchbar input{padding-left:42px;border-radius:13px}
+.searchbar:before{content:"🔍";position:absolute;left:14px;top:11px}
+hr{border:0;border-top:1px solid #e6efe9;margin:24px 0}
+small{color:#6b7f73}
+/* login */
+.loginwrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(900px 500px at 50% -10%,#0b7a4b55,transparent),linear-gradient(160deg,#06301e,#0b5d3b 60%,#083d27)}
+.logincard{background:#fff;border-radius:24px;padding:38px 34px;width:100%;max-width:420px;box-shadow:0 24px 60px #0007;text-align:center}
+.logincard img{width:96px;height:96px;object-fit:contain}
+.logincard h1{font-size:24px;margin-top:8px}
+.logincard p{color:#5a6f63;margin:4px 0 14px}
+.logincard label{text-align:left}
+.logincard button{width:100%;padding:13px;font-size:16px;margin-top:20px;background:linear-gradient(135deg,#0b7a4b,#0b5d3b)}
+.logincard .back{display:inline-block;margin-top:16px;font-size:14px}
+.loading{text-align:center;padding:80px 20px;color:#5a6f63;font-size:17px}
+@media(max-width:860px){
+ .shell{flex-direction:column}
+ .side{width:100%;flex:none;height:auto;position:static;padding:14px 12px 10px}
+ .brand{display:flex;align-items:center;gap:12px;text-align:left;padding:2px 4px 12px;margin-bottom:10px}
+ .brand img{width:52px;height:52px}.brand b{margin:0;font-size:17px}
+ .nav{display:flex;overflow-x:auto;gap:6px;padding-bottom:6px;-webkit-overflow-scrolling:touch}
+ .nav button{width:auto;white-space:nowrap;padding:9px 14px}
+ .nav .cnt{margin-left:2px}
+ .side .foot{display:none}
+ .main{padding:18px 14px 50px}
+ .grid2,.formgrid{grid-template-columns:1fr}
+ .top h1{font-size:22px}
+ .card{padding:18px 16px}
+}
+</style></head><body><div id="app"><p class="loading">লোড হচ্ছে…</p></div>
 <script>
-const app=document.getElementById('app');let tab='pending',data=null;
+const app=document.getElementById('app');let tab='dashboard',data=null;
 async function api(u,m,b){const r=await fetch(u,{method:m||'GET',headers:{'Content-Type':'application/json'},body:b?JSON.stringify(b):undefined});return r.json()}
 async function load(){data=await api('/api/admin/data');if(!data.ok){login();return}render()}
-function login(){app.innerHTML='<div class="card"><h1>অ্যাডমিন লগইন</h1><div id="m"></div><label>Gmail / ইমেইল</label><input id="em" type="email"><label>পাসওয়ার্ড</label><input id="pw" type="password"><button onclick="doLogin()">লগইন করুন</button></div>'}
+function login(){app.innerHTML='<div class="loginwrap"><div class="logincard"><img src="/assets/img-a942ca12f581.png" alt="আলোর দিশারী ক্লাব লোগো"><h1>অ্যাডমিন লগইন</h1><p>আলোর দিশারী ক্লাব — বাকখাইন, পটিয়া</p><div id="m"></div><label>Gmail / ইমেইল</label><input id="em" type="email" autocomplete="username" placeholder="admin@gmail.com"><label>পাসওয়ার্ড</label><input id="pw" type="password" autocomplete="current-password" placeholder="••••••••" onkeydown="if(event.key==\\'Enter\\')doLogin()"><button onclick="doLogin()">🔐 লগইন করুন</button><br><a class="back" href="/">← হোম পেজে ফিরুন</a></div></div>'}
 async function doLogin(){const j=await api('/api/admin/login','POST',{email:em.value,password:pw.value});if(j.ok)load();else m.innerHTML='<p class="msg">❌ '+(j.error||'ভুল হয়েছে')+'</p>'}
 const escH=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function memberRow(m,actions){const pub=m.publicContact===true&&m.mobile;
-return '<div class="row">'+(m.photo?'<img src="'+escH(m.photo)+'">':'')+'<div style="flex:1;min-width:240px"><b>'+escH(m.name)+'</b> '+(m.blood?'<span class="badge">'+escH(m.blood)+'</span>':'')+'<br>'+escH(m.position||'')+'<br>📱 '+escH(m.mobile||'নম্বর দেওয়া হয়নি')+' — '+(pub?'<span class="pub">প্রোফাইলে public</span>':'<span class="priv">private (প্রোফাইলে দেখাবে না)</span>')+'<br>'+escH(m.address||'')
+return '<div class="row">'+(m.photo?'<img src="'+escH(m.photo)+'">':'<div class="avatar">'+escH((m.name||'?').trim().charAt(0))+'</div>')+'<div class="grow"><b>'+escH(m.name)+'</b> '+(m.blood?'<span class="badge">'+escH(m.blood)+'</span>':'')+'<br>'+escH(m.position||'')+'<br>📱 '+escH(m.mobile||'নম্বর দেওয়া হয়নি')+' — '+(pub?'<span class="pub">প্রোফাইলে public</span>':'<span class="priv">private (প্রোফাইলে দেখাবে না)</span>')+(m.address?'<br>🏠 '+escH(m.address):'')
 +'<div class="contact-edit"><input type="tel" inputmode="tel" maxlength="20" placeholder="যোগাযোগ নম্বর" value="'+escH(m.mobile||'')+'" aria-label="যোগাযোগ নম্বর"><label><input type="checkbox" '+(m.publicContact===true?'checked':'')+'> প্রোফাইলে public করুন</label><button type="button" onclick="saveContact(this,\\''+m.id+'\\')">নম্বর সেভ করুন</button></div></div>'+actions+'</div>'}
 async function saveContact(btn,id){const box=btn.closest('.contact-edit');const mobile=box.querySelector('input[type=tel]').value.trim();const publicContact=box.querySelector('input[type=checkbox]').checked;
 if(publicContact&&!mobile){alert('public করতে আগে যোগাযোগ নম্বর দিন');return}
 const j=await api('/api/admin/member','POST',{id,action:'updateContact',mobile,publicContact});
 if(!j.ok){alert('❌ '+(j.error||'সেভ হয়নি'));return}load()}
+const NAV=[['dashboard','📊','ড্যাশবোর্ড'],['pending','📥','আবেদন'],['members','👥','সদস্য তালিকা'],['events','📅','অনুষ্ঠান'],['notices','📢','নোটিশ'],['gallery','🖼️','গ্যালারি'],['videos','🎬','ভিডিও'],['settings','⚙️','সেটিংস']];
+function setTab(t){tab=t;render();window.scrollTo(0,0)}
 function render(){const p=data.members.filter(m=>m.status=='pending'),a=data.members.filter(m=>m.status=='approved');
-let h='<h1>অ্যাডমিন ড্যাশবোর্ড</h1><span class="stat">মোট সদস্য: '+a.filter(m=>!(m.position||'').includes('উপদেষ্টা')).length+'</span><span class="stat">উপদেষ্টা: '+a.filter(m=>(m.position||'').includes('উপদেষ্টা')).length+'</span><span class="stat">অপেক্ষমাণ আবেদন: '+p.length+'</span><button class="grey" onclick="logout()">লগআউট</button>';
-h+='<p class="tabs">'+[['pending','আবেদন ('+p.length+')'],['members','সদস্য তালিকা'],['events','অনুষ্ঠান'],['notices','নোটিশ'],['gallery','গ্যালারি'],['videos','ভিডিও'],['settings','সেটিংস']].map(t=>'<button class="'+(tab==t[0]?'on':'')+'" onclick="tab=\\''+t[0]+'\\';render()">'+t[1]+'</button>').join('')+'</p><div class="card">';
-if(tab=='pending')h+=p.length?p.map(m=>memberRow(m,'<button onclick="act(\\''+m.id+'\\',\\'approve\\')">✅ অনুমোদন</button><button class="red" onclick="act(\\''+m.id+'\\',\\'reject\\')">বাতিল</button>')).join(''):'<p>কোনো অপেক্ষমাণ আবেদন নেই।</p>';
-if(tab=='members')h+='<input placeholder="নাম / পদ / ব্লাড গ্রুপ দিয়ে খুঁজুন (উপদেষ্টা লিখলেও পাবেন)" oninput="q=this.value;render2()"><div id="mlist"></div>'+addForm();
-if(tab=='events')h+='<h3>নতুন অনুষ্ঠান তৈরি করুন</h3><label>অনুষ্ঠানের নাম *</label><input id="et" placeholder="যেমন: ফুটবল টুর্নামেন্ট / সভা / মিলনমেলা"><label>তারিখ *</label><input id="ed" type="date"><label>সময়</label><input id="etime" placeholder="যেমন: বিকাল ৪টা"><label>স্থান</label><input id="eplace" placeholder="যেমন: বাকখাইন ব্রিজ সংলগ্ন মাঠ"><label>বিস্তারিত</label><textarea id="edesc" rows="3"></textarea><button onclick="addEvent()">অনুষ্ঠান যোগ করুন</button><hr>'+((data.events||[]).slice().sort((a,b)=>String(a.date).localeCompare(String(b.date))).map(e=>'<div class="row"><div style="flex:1"><b>'+escH(e.title)+'</b><br>📅 '+escH(e.date)+(e.time?' • '+escH(e.time):'')+(e.place?'<br>📍 '+escH(e.place):'')+(e.desc?'<br>'+escH(e.desc):'')+'</div><button class="red" onclick="delEvent(\\''+e.id+'\\')">মুছুন</button></div>').join('')||'<p>কোনো অনুষ্ঠান নেই।</p>');
-if(tab=='notices')h+='<label>নোটিশের শিরোনাম</label><input id="nt"><label>বিস্তারিত</label><textarea id="nb" rows="3"></textarea><label>মেয়াদ শেষের তারিখ (ঐচ্ছিক)</label><input id="nexp" type="date"><button onclick="addNotice()">নোটিশ যোগ করুন</button><p>মেয়াদ শেষ হলে নোটিশ নিজে নিজে আর্কাইভে চলে যাবে।</p>'+data.notices.map(n=>'<div class="row"><div style="flex:1"><b>'+escH(n.title)+'</b>'+(n.archived?' <span class="badge">আর্কাইভ</span>':'')+'<br>'+escH(n.body)+'<br><small>প্রকাশ: '+escH(n.date||'')+(n.expiry?' • মেয়াদ: '+escH(n.expiry):'')+'</small></div><button class="grey" onclick="archNotice(\\''+n.id+'\\','+(n.archived?'false':'true')+')">'+(n.archived?'আর্কাইভ থেকে ফেরান':'আর্কাইভ করুন')+'</button><button class="red" onclick="delNotice(\\''+n.id+'\\')">মুছুন</button></div>').join('');
-if(tab=='gallery')h+='<label>ছবির লিংক (URL)</label><input id="gu"><label>ক্যাপশন</label><input id="gc"><label>ফোল্ডারের নাম (অনুষ্ঠানের নাম ও তারিখ, যেমন: ঈদ মিলন — এপ্রিল ২০২৩)</label><input id="gf"><button onclick="addGallery()">ছবি যোগ করুন</button>'+data.gallery.map(g=>'<div class="row"><img src="'+escH(g.url)+'"><div style="flex:1">'+escH(g.caption)+'</div><button class="red" onclick="delGallery(\\''+g.id+'\\')">মুছুন</button></div>').join('');
-if(tab=='videos')h+='<h3>ভিডিও যোগ করুন</h3><label>ভিডিওর শিরোনাম</label><input id="vt" placeholder="যেমন: টুর্নামেন্ট ফাইনালের ভিডিও"><label>YouTube / Facebook ভিডিও লিংক</label><input id="vu" placeholder="https://www.youtube.com/watch?v=..."><button onclick="addVideo()">ভিডিও যোগ করুন</button><p>YouTube লিংক হলে ওয়েবসাইটেই ভিডিও চলবে; Facebook লিংক হলে চাপ দিলে Facebook-এ খুলবে।</p>'+((data.videos||[]).map(v=>'<div class="row"><div style="flex:1"><b>'+escH(v.title)+'</b><br><small>'+escH(v.url)+'</small></div><button class="red" onclick="delVideo(\\''+v.id+'\\')">মুছুন</button></div>').join('')||'<p>কোনো ভিডিও নেই।</p>');
-if(tab=='settings')h+='<label>যোগাযোগের মোবাইল</label><input id="sp" value="'+escH(data.settings.phone||'')+'"><label>ফেসবুক লিংক</label><input id="sf" value="'+escH(data.settings.facebook||'')+'"><button onclick="saveSettings()">সেভ করুন</button><p>সদস্য ফর্মের লিংক: <b>'+location.origin+'/register</b></p><hr><h3>ডেটা সংরক্ষণ ও ব্যাকআপ</h3>'+(data.durable?'<p class="msg">✅ স্থায়ী ডেটা সংরক্ষণ চালু আছে — সদস্য/নোটিশ/অনুষ্ঠান স্থায়ী database-এ (TiDB-তে ক্লাবের আলাদা database) সেভ হয়। Redeploy/restart-এ ডেটা হারাবে না।</p>':'<p class="msg">⚠️ স্থায়ী ডেটা সংরক্ষণ এখনো চালু নেই — ফ্রি হোস্টিং restart/redeploy হলে সদস্য/নোটিশের ডেটা হারাতে পারে। চালু করতে Render → Environment-এ CLUB_DB_HOST, CLUB_DB_PORT, CLUB_DB_USER, CLUB_DB_PASSWORD বসাতে হবে (Tradevian-এর TiDB তথ্যই, কিন্তু ক্লাবের ডেটা আলাদা alor_dishari_club database-এ থাকবে)।</p>')+'<button onclick="downloadBackup()">⬇ ব্যাকআপ ডাউনলোড করুন</button><label>ব্যাকআপ ফাইল থেকে ফিরিয়ে আনুন</label><input type="file" accept="application/json" onchange="restoreBackup(event)">';
-app.innerHTML=h+'</div>';if(tab=='members')render2()}
+const mem=a.filter(m=>!(m.position||'').includes('উপদেষ্টা')).length,adv=a.length-mem;
+const today=new Date().toLocaleDateString('bn-BD',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const title=(NAV.find(n=>n[0]==tab)||NAV[0])[2];
+let h='<div class="shell"><aside class="side"><div class="brand"><img src="/assets/img-a942ca12f581.png" alt="লোগো"><div><b>আলোর দিশারী ক্লাব</b><small>অ্যাডমিন ড্যাশবোর্ড • বাকখাইন, পটিয়া</small></div></div><nav class="nav">'
++NAV.map(n=>'<button class="'+(tab==n[0]?'on':'')+'" onclick="setTab(\\''+n[0]+'\\')">'+n[1]+' '+n[2]+(n[0]=='pending'&&p.length?'<span class="cnt">'+p.length+'</span>':'')+'</button>').join('')
++'</nav><div class="foot">Developer by Arafat Chowdhury<button onclick="logout()">🚪 লগআউট</button></div></aside><div class="main">'
++'<div class="top"><div><h1>'+title+'</h1><div class="sub">'+today+'</div></div><div class="sp"></div><a href="/" target="_blank"><button class="grey">🌐 ওয়েবসাইট দেখুন</button></a><button class="grey" onclick="logout()">🚪 লগআউট</button></div>';
+if(tab=='dashboard'){
+ h+='<div class="stats">'
+ +'<div class="stat"><div class="ic">👥</div><div class="n">'+mem+'</div><div class="t">মোট সদস্য</div></div>'
+ +'<div class="stat"><div class="ic">🎖️</div><div class="n">'+adv+'</div><div class="t">উপদেষ্টা</div></div>'
+ +'<div class="stat'+(p.length?' alert':'')+'"><div class="ic">📥</div><div class="n">'+p.length+'</div><div class="t">অপেক্ষমাণ আবেদন</div></div>'
+ +'<div class="stat"><div class="ic">📅</div><div class="n">'+(data.events||[]).length+'</div><div class="t">অনুষ্ঠান</div></div>'
+ +'<div class="stat"><div class="ic">📢</div><div class="n">'+data.notices.filter(n=>!n.archived).length+'</div><div class="t">চলমান নোটিশ</div></div>'
+ +'<div class="stat"><div class="ic">🖼️</div><div class="n">'+data.gallery.length+'</div><div class="t">গ্যালারির ছবি (অ্যাডমিন যোগ করা)</div></div></div>'
+ +(p.length?'<div class="card"><h3>📥 নতুন আবেদন অপেক্ষা করছে ('+p.length+')</h3>'+p.slice(0,3).map(m=>memberRow(m,'<button onclick="act(\\''+m.id+'\\',\\'approve\\')">✅ অনুমোদন</button><button class="red" onclick="act(\\''+m.id+'\\',\\'reject\\')">বাতিল</button>')).join('')+(p.length>3?'<button class="grey" onclick="setTab(\\'pending\\')">সব আবেদন দেখুন →</button>':'')+'</div>':'')
+ +'<div class="grid2"><div class="card"><h3>⚡ দ্রুত কাজ</h3><div class="quick"><button onclick="setTab(\\'members\\')">👥 সদস্য যোগ করুন</button><button onclick="setTab(\\'events\\')">📅 অনুষ্ঠান তৈরি</button><button onclick="setTab(\\'notices\\')">📢 নোটিশ দিন</button><button onclick="setTab(\\'gallery\\')">🖼️ ছবি যোগ</button><button onclick="setTab(\\'videos\\')">🎬 ভিডিও যোগ</button></div><p><small>সদস্য ফর্মের লিংক: <b>'+location.origin+'/register</b></small></p></div>'
+ +'<div class="card"><h3>💾 ডেটা সংরক্ষণ</h3>'+(data.durable?'<p class="msg">✅ স্থায়ী database (TiDB) চালু আছে — ডেটা নিরাপদে সেভ হচ্ছে।</p>':'<p class="msg">⚠️ স্থায়ী সংরক্ষণ চালু নেই — সেটিংস থেকে দেখুন।</p>')+'<button class="grey" onclick="downloadBackup()">⬇ ব্যাকআপ ডাউনলোড</button></div></div>';
+}
+if(tab=='pending')h+='<div class="card"><h3>📥 অপেক্ষমাণ সদস্য আবেদন ('+p.length+')</h3>'+(p.length?p.map(m=>memberRow(m,'<button onclick="act(\\''+m.id+'\\',\\'approve\\')">✅ অনুমোদন</button><button class="red" onclick="act(\\''+m.id+'\\',\\'reject\\')">বাতিল</button>')).join(''):'<div class="empty"><span class="ic">✅</span>কোনো অপেক্ষমাণ আবেদন নেই।</div>')+'</div>';
+if(tab=='members')h+='<div class="card"><h3>👥 সদস্য ও উপদেষ্টা ('+a.length+')</h3><div class="searchbar"><input placeholder="নাম / পদ / ব্লাড গ্রুপ দিয়ে খুঁজুন (উপদেষ্টা লিখলেও পাবেন)" oninput="q=this.value;render2()"></div><div id="mlist"></div></div><div class="card">'+addForm()+'</div>';
+if(tab=='events')h+='<div class="card"><h3>📅 নতুন অনুষ্ঠান তৈরি করুন</h3><div class="formgrid"><div><label>অনুষ্ঠানের নাম *</label><input id="et" placeholder="যেমন: ফুটবল টুর্নামেন্ট / সভা / মিলনমেলা"></div><div><label>তারিখ *</label><input id="ed" type="date"></div><div><label>সময়</label><input id="etime" placeholder="যেমন: বিকাল ৪টা"></div><div><label>স্থান</label><input id="eplace" placeholder="যেমন: বাকখাইন ব্রিজ সংলগ্ন মাঠ"></div></div><label>বিস্তারিত</label><textarea id="edesc" rows="3"></textarea><p><button onclick="addEvent()">➕ অনুষ্ঠান যোগ করুন</button></p></div><div class="card"><h3>সব অনুষ্ঠান</h3>'+((data.events||[]).slice().sort((x,y)=>String(x.date).localeCompare(String(y.date))).map(e=>'<div class="row"><div class="grow"><b>'+escH(e.title)+'</b><br>📅 '+escH(e.date)+(e.time?' • '+escH(e.time):'')+(e.place?'<br>📍 '+escH(e.place):'')+(e.desc?'<br>'+escH(e.desc):'')+'</div><button class="red" onclick="delEvent(\\''+e.id+'\\')">মুছুন</button></div>').join('')||'<div class="empty"><span class="ic">📅</span>কোনো অনুষ্ঠান নেই।</div>')+'</div>';
+if(tab=='notices')h+='<div class="card"><h3>📢 নতুন নোটিশ</h3><label>নোটিশের শিরোনাম</label><input id="nt"><label>বিস্তারিত</label><textarea id="nb" rows="3"></textarea><label>মেয়াদ শেষের তারিখ (ঐচ্ছিক)</label><input id="nexp" type="date"><p><button onclick="addNotice()">➕ নোটিশ যোগ করুন</button></p><small>মেয়াদ শেষ হলে নোটিশ নিজে নিজে আর্কাইভে চলে যাবে।</small></div><div class="card"><h3>সব নোটিশ</h3>'+(data.notices.map(n=>'<div class="row"><div class="grow"><b>'+escH(n.title)+'</b>'+(n.archived?' <span class="badge greyb">আর্কাইভ</span>':' <span class="badge green">চলমান</span>')+'<br>'+escH(n.body)+'<br><small>প্রকাশ: '+escH(n.date||'')+(n.expiry?' • মেয়াদ: '+escH(n.expiry):'')+'</small></div><button class="grey" onclick="archNotice(\\''+n.id+'\\','+(n.archived?'false':'true')+')">'+(n.archived?'আর্কাইভ থেকে ফেরান':'আর্কাইভ করুন')+'</button><button class="red" onclick="delNotice(\\''+n.id+'\\')">মুছুন</button></div>').join('')||'<div class="empty"><span class="ic">📢</span>কোনো নোটিশ নেই।</div>')+'</div>';
+if(tab=='gallery')h+='<div class="card"><h3>🖼️ ছবি যোগ করুন</h3><label>ছবির লিংক (URL)</label><input id="gu" placeholder="https://..."><div class="formgrid"><div><label>ক্যাপশন</label><input id="gc"></div><div><label>ফোল্ডারের নাম (অনুষ্ঠানের নাম ও তারিখ)</label><input id="gf" placeholder="যেমন: ঈদ মিলন — এপ্রিল ২০২৩"></div></div><p><button onclick="addGallery()">➕ ছবি যোগ করুন</button></p></div><div class="card"><h3>অ্যাডমিন যোগ করা ছবি</h3>'+(data.gallery.map(g=>'<div class="row"><img src="'+escH(g.url)+'"><div class="grow"><b>'+escH(g.caption||'')+'</b>'+(g.folder?'<br><small>📁 '+escH(g.folder)+'</small>':'')+'</div><button class="red" onclick="delGallery(\\''+g.id+'\\')">মুছুন</button></div>').join('')||'<div class="empty"><span class="ic">🖼️</span>এখান থেকে যোগ করা ছবি নেই।</div>')+'</div>';
+if(tab=='videos')h+='<div class="card"><h3>🎬 ভিডিও যোগ করুন</h3><label>ভিডিওর শিরোনাম</label><input id="vt" placeholder="যেমন: টুর্নামেন্ট ফাইনালের ভিডিও"><label>YouTube / Facebook ভিডিও লিংক</label><input id="vu" placeholder="https://www.youtube.com/watch?v=..."><p><button onclick="addVideo()">➕ ভিডিও যোগ করুন</button></p><small>YouTube লিংক হলে ওয়েবসাইটেই ভিডিও চলবে; Facebook লিংক হলে চাপ দিলে Facebook-এ খুলবে।</small></div><div class="card"><h3>সব ভিডিও</h3>'+((data.videos||[]).map(v=>'<div class="row"><div class="grow"><b>'+escH(v.title)+'</b><br><small>'+escH(v.url)+'</small></div><button class="red" onclick="delVideo(\\''+v.id+'\\')">মুছুন</button></div>').join('')||'<div class="empty"><span class="ic">🎬</span>কোনো ভিডিও নেই।</div>')+'</div>';
+if(tab=='settings')h+='<div class="card"><h3>⚙️ যোগাযোগ সেটিংস</h3><div class="formgrid"><div><label>যোগাযোগের মোবাইল</label><input id="sp" value="'+escH(data.settings.phone||'')+'"></div><div><label>ফেসবুক লিংক</label><input id="sf" value="'+escH(data.settings.facebook||'')+'"></div></div><p><button onclick="saveSettings()">💾 সেভ করুন</button></p><p><small>সদস্য ফর্মের লিংক: <b>'+location.origin+'/register</b></small></p></div><div class="card"><h3>💾 ডেটা সংরক্ষণ ও ব্যাকআপ</h3>'+(data.durable?'<p class="msg">✅ স্থায়ী ডেটা সংরক্ষণ চালু আছে — সদস্য/নোটিশ/অনুষ্ঠান স্থায়ী database-এ (TiDB-তে ক্লাবের আলাদা database) সেভ হয়। Redeploy/restart-এ ডেটা হারাবে না।</p>':'<p class="msg">⚠️ স্থায়ী ডেটা সংরক্ষণ এখনো চালু নেই — ফ্রি হোস্টিং restart/redeploy হলে ডেটা হারাতে পারে। চালু করতে Render → Environment-এ CLUB_DB_HOST, CLUB_DB_PORT, CLUB_DB_USER, CLUB_DB_PASSWORD বসাতে হবে।</p>')+'<p><button onclick="downloadBackup()">⬇ ব্যাকআপ ডাউনলোড করুন</button></p><label>ব্যাকআপ ফাইল থেকে ফিরিয়ে আনুন</label><input type="file" accept="application/json" onchange="restoreBackup(event)"></div>';
+app.innerHTML=h+'</div></div>';if(tab=='members')render2()}
 let q='';function render2(){const a=data.members.filter(m=>m.status=='approved'&&(!q||(m.name+m.blood+m.position+(m.mobile||'')).toLowerCase().includes(q.toLowerCase())));
-document.getElementById('mlist').innerHTML=a.length?a.map(m=>memberRow(m,'<button class="red" onclick="act(\\''+m.id+'\\',\\'delete\\')">মুছুন</button>')).join(''):'<p>সদস্য নেই।</p>'}
+document.getElementById('mlist').innerHTML=a.length?a.map(m=>memberRow(m,'<button class="red" onclick="act(\\''+m.id+'\\',\\'delete\\')">মুছুন</button>')).join(''):'<div class="empty"><span class="ic">👥</span>সদস্য নেই।</div>'}
 let aphoto='';function pickPhoto(e){const file=e.target.files[0];if(!file)return;const img=new Image();img.onload=()=>{const c=document.createElement('canvas');const s=Math.min(1,400/img.width);c.width=img.width*s;c.height=img.height*s;c.getContext('2d').drawImage(img,0,0,c.width,c.height);aphoto=c.toDataURL('image/jpeg',.8)};img.src=URL.createObjectURL(file)}
-function addForm(){return '<hr><h3>সরাসরি সদস্য / উপদেষ্টা যোগ করুন</h3><p>উপদেষ্টা যোগ করতে পদের ঘরে <b>উপদেষ্টা</b> (বা প্রধান উপদেষ্টা) লিখুন — হোম পেজের উপদেষ্টা সেকশনে ছবি, নাম, পদবী ও ব্লাড গ্রুপসহ প্রোফাইল দেখাবে।</p><label>নাম</label><input id="an"><label>মোবাইল</label><input id="am"><label>পদ</label><input id="ap" placeholder="যেমন: সাধারণ সদস্য / সভাপতি / উপদেষ্টা"><label>ব্লাড গ্রুপ</label><select id="ab">${BLOOD.map(b => `<option>${b}</option>`).join('')}</select><label>ঠিকানা</label><input id="aa"><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="apub" style="width:20px;height:20px"> যোগাযোগ নম্বর প্রোফাইলে public করুন (call বাটনসহ দেখাবে)</label><p>টিক না দিলে নম্বর private থাকবে — প্রোফাইলে দেখাবে না।</p><label>ছবি (ঐচ্ছিক, ছোট ছবি)</label><input type="file" accept="image/*" onchange="pickPhoto(event)"><button onclick="addMember()">যোগ করুন</button>'}
+function addForm(){return '<h3>➕ সরাসরি সদস্য / উপদেষ্টা যোগ করুন</h3><p><small>উপদেষ্টা যোগ করতে পদের ঘরে <b>উপদেষ্টা</b> (বা প্রধান উপদেষ্টা) লিখুন — হোম পেজের উপদেষ্টা সেকশনে ছবি, নাম, পদবী ও ব্লাড গ্রুপসহ প্রোফাইল দেখাবে।</small></p><div class="formgrid"><div><label>নাম</label><input id="an"></div><div><label>মোবাইল</label><input id="am"></div><div><label>পদ</label><input id="ap" placeholder="যেমন: সাধারণ সদস্য / সভাপতি / উপদেষ্টা"></div><div><label>ব্লাড গ্রুপ</label><select id="ab">${BLOOD.map(b => `<option>${b}</option>`).join('')}</select></div><div><label>ঠিকানা</label><input id="aa"></div><div><label>ছবি (ঐচ্ছিক, ছোট ছবি)</label><input type="file" accept="image/*" onchange="pickPhoto(event)"></div></div><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="apub" style="width:19px;height:19px;accent-color:#0b7a4b"> যোগাযোগ নম্বর প্রোফাইলে public করুন (call বাটনসহ দেখাবে)</label><small>টিক না দিলে নম্বর private থাকবে — প্রোফাইলে দেখাবে না।</small><p><button onclick="addMember()">➕ যোগ করুন</button></p>'}
 async function act(id,a){if(a=='delete'&&!confirm('মুছে ফেলবেন?'))return;await api('/api/admin/member','POST',{id,action:a});load()}
 async function addMember(){if(apub.checked&&!am.value.trim()){alert('public করতে আগে মোবাইল নম্বর দিন');return}
 const j=await api('/api/admin/member','POST',{action:'add',name:an.value,mobile:am.value,position:ap.value,blood:ab.value,address:aa.value,photo:aphoto,publicContact:apub.checked});
@@ -222,11 +330,11 @@ async function archNotice(id,archived){await api('/api/admin/notice','POST',{id,
 async function downloadBackup(){const j=await api('/api/admin/backup');const blob=new Blob([JSON.stringify(j.data,null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='alor-dishari-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click()}
 async function restoreBackup(e){const f=e.target.files[0];if(!f)return;if(!confirm('ব্যাকআপ থেকে সব ডেটা ফিরিয়ে আনবেন? বর্তমান ডেটা বদলে যাবে।'))return;try{const data=JSON.parse(await f.text());const j=await api('/api/admin/restore','POST',{data});if(!j.ok){alert('❌ '+(j.error||'হয়নি'));return}alert('✅ ব্যাকআপ ফিরিয়ে আনা হয়েছে');load()}catch(err){alert('❌ ফাইলটি সঠিক ব্যাকআপ নয়')}}
 async function delNotice(id){await api('/api/admin/notice','POST',{id,action:'delete'});load()}
-async function addGallery(){await api('/api/admin/gallery','POST',{url:gu.value,caption:gc.value,folder:gf.value});load()}
+async function addGallery(){const j=await api('/api/admin/gallery','POST',{url:gu.value,caption:gc.value,folder:gf.value});if(!j.ok){alert('❌ '+(j.error||'যোগ হয়নি'));return}load()}
 async function delGallery(id){await api('/api/admin/gallery','POST',{id,action:'delete'});load()}
 async function saveSettings(){await api('/api/admin/settings','POST',{phone:sp.value,facebook:sf.value});alert('সেভ হয়েছে');load()}
 async function logout(){await api('/api/admin/logout','POST',{});login()}
-load();</script>`);
+load();</script></body></html>`;
 
 const MIME = { '.html': 'text/html; charset=utf-8', '.jpg': 'image/jpeg', '.png': 'image/png', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.xml': 'application/xml; charset=utf-8', '.txt': 'text/plain; charset=utf-8' };
 const server = http.createServer(async (req, res) => {
