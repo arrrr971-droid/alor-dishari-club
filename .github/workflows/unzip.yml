@@ -1,0 +1,36 @@
+name: Unzip site
+on:
+  push:
+    paths: ['alor-dishari-club-site.zip']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract site to root
+        run: |
+          set -e
+          mkdir -p /tmp/site
+          unzip -q -o alor-dishari-club-site.zip -d /tmp/site
+          rm -rf /tmp/site/__MACOSX
+          if [ ! -f /tmp/site/index.html ]; then
+            count=$(find /tmp/site -mindepth 1 -maxdepth 1 | wc -l)
+            if [ "$count" -eq 1 ]; then
+              only=$(find /tmp/site -mindepth 1 -maxdepth 1)
+              if [ -d "$only" ]; then mv "$only" /tmp/site-inner; rm -rf /tmp/site; mv /tmp/site-inner /tmp/site; fi
+            fi
+          fi
+          cp -a /tmp/site/. .
+          rm -f alor-dishari-club-site.zip
+          rm -f .github/workflows/unzip.yml
+          ls -la
+      - name: Commit extracted files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Upload website files to root" || echo "no changes"
+          git push
