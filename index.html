@@ -179,6 +179,28 @@
 
   /* ---------- sections ---------- */
   section{padding:80px 0}
+  /* Club logo watermark on the light sections: present, but kept faint
+     and behind the content so every heading and paragraph stays readable. */
+  section:not(.members-sec){position:relative; isolation:isolate; overflow:hidden}
+  section:not(.members-sec)::before{
+    content:""; position:absolute; z-index:-1; pointer-events:none;
+    width:min(580px,80vw); aspect-ratio:1;
+    top:50%; right:-170px; transform:translateY(-50%) rotate(-4deg);
+    background:url("assets/img-a942ca12f581.png") center/contain no-repeat;
+    opacity:.09; filter:saturate(.85);
+  }
+  #lokkho::before,#gallery::before,#ongikar::before{
+    right:auto; left:-170px; transform:translateY(-50%) rotate(4deg);
+  }
+  @media (prefers-color-scheme: dark){
+    section:not(.members-sec)::before{opacity:.09}
+  }
+  @media (max-width:860px){
+    section:not(.members-sec)::before{
+      width:min(430px,112vw); right:-205px; opacity:.075;
+    }
+    #lokkho::before,#gallery::before,#ongikar::before{right:auto; left:-205px}
+  }
   .sec-head{max-width:700px; margin-bottom:40px}
   .sec-head.center{margin-inline:auto; text-align:center}
   .sec-head .tag{
