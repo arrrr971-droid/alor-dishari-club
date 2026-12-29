@@ -470,6 +470,16 @@
   }
   .profile-nav button:hover{background:var(--green-soft)}
   .profile-count{color:var(--muted); font-size:.92rem; font-weight:600}
+  .profile-call{
+    display:flex; align-items:center; justify-content:center; gap:9px;
+    margin:18px 24px 0; min-height:52px; padding:12px 20px; border-radius:999px;
+    background:linear-gradient(145deg,#0b7a4b,#0c4a34); color:#fff; text-decoration:none;
+    font-size:1.05rem; font-weight:800; box-shadow:0 12px 28px rgba(7,48,31,.28);
+  }
+  .profile-call:hover,.profile-call:focus-visible{background:linear-gradient(145deg,#0d8a56,#0c4a34)}
+  .profile-call:focus-visible{outline:3px solid var(--gold); outline-offset:3px}
+  .profile-call[hidden]{display:none}
+  .profile-row b a{color:inherit; text-decoration:none; overflow-wrap:anywhere}
   @media (max-width:480px){
     .member-card{min-width:138px; flex-basis:138px; padding:16px 10px 13px}
     .member-photo,.member-initial{width:66px; height:66px}
@@ -1187,7 +1197,9 @@
     <div class="profile-rows">
       <div class="profile-row"><span>পদবী</span><b id="profilePositionRow"></b></div>
       <div class="profile-row"><span>ব্লাড গ্রুপ</span><b id="profileBlood"></b></div>
+      <div class="profile-row" id="profileContactRow" hidden><span>যোগাযোগ</span><b id="profileContact"></b></div>
     </div>
+    <a class="profile-call" id="profileCall" href="#" hidden>📞 কল করুন</a>
     <div class="profile-nav">
       <button type="button" id="profilePrev">‹ আগের সদস্য</button>
       <span class="profile-count" id="profileCount"></span>
@@ -1401,6 +1413,19 @@ fetch('/api/stats').then(r=>r.json()).then(d=>{
    const blood=document.getElementById('profileBlood');blood.replaceChildren();
    if(m.blood&&m.blood!=='জানি না'){const b=document.createElement('span');b.className='blood-badge';b.textContent='🩸 '+m.blood;blood.appendChild(b)}
    else blood.textContent='জানা নেই';
+   // Contact shows only when the server sends it (admin provided + marked public).
+   const contact=typeof m.contact==='string'?m.contact.trim():'';
+   const tel=contact.replace(/[^+0-9]/g,'');
+   const contactRow=document.getElementById('profileContactRow'),callBtn=document.getElementById('profileCall');
+   if(contact&&tel.replace(/\D/g,'').length>=6){
+    const link=document.createElement('a');link.href='tel:'+tel;link.textContent=contact;
+    link.setAttribute('aria-label',(m.name||curKind)+'-কে কল করুন '+contact);
+    document.getElementById('profileContact').replaceChildren(link);
+    contactRow.hidden=false;
+    callBtn.href='tel:'+tel;callBtn.textContent='📞 কল করুন '+contact;
+    callBtn.setAttribute('aria-label',(m.name||curKind)+'-কে কল করুন '+contact);
+    callBtn.hidden=false;
+   }else{contactRow.hidden=true;callBtn.hidden=true;callBtn.removeAttribute('href')}
    document.getElementById('profileCount').textContent=bn(cur+1)+' / '+bn(curList.length);
    const prev=document.getElementById('profilePrev'),next=document.getElementById('profileNext');
    prev.textContent='‹ আগের '+curKind;next.textContent='পরের '+curKind+' ›';

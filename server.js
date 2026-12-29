@@ -49,7 +49,12 @@ function body(req, limit = 900000) { return new Promise((res, rej) => { let d = 
   req.on('end', () => { try { res(d ? JSON.parse(d) : {}); } catch { rej(new Error('bad json')); } }); }); }
 const json = (res, code, o) => { res.writeHead(code, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' }); res.end(JSON.stringify(o)); };
 const BLOOD = ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-', 'জানি না'];
-const publicMember = m => ({ id: m.id, name: m.name, position: m.position, blood: m.blood, photo: m.photo || '' });
+// Contact number is public ONLY when admin provides a number AND marks it public
+// (publicContact === true). Registration never sets it, so applicant numbers stay private.
+const cleanMobile = v => String(v || '').trim().slice(0, 20);
+const validMobile = v => /^[+0-9][0-9\s\-()]*$/.test(v) && (v.match(/\d/g) || []).length >= 6;
+const publicMember = m => ({ id: m.id, name: m.name, position: m.position, blood: m.blood, photo: m.photo || '',
+  contact: (m.publicContact === true && validMobile(cleanMobile(m.mobile))) ? cleanMobile(m.mobile) : '' });
 const isAdvisor = m => String(m.position || '').includes('উপদেষ্টা');
 
 const page = (title, inner) => `<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -61,6 +66,9 @@ button{background:#0b7a4b;color:#fff;border:0;padding:12px 20px;border-radius:10
 button.red{background:#b3261e}button.grey{background:#666}.badge{background:#b3261e;color:#fff;border-radius:20px;padding:2px 10px;font-weight:700}
 .row{display:flex;gap:14px;align-items:center;border-bottom:1px solid #eee;padding:12px 0;flex-wrap:wrap}.row img{width:56px;height:56px;object-fit:cover;border-radius:50%}
 a{color:#0b7a4b}.msg{padding:12px;border-radius:10px;background:#e6f4ea}.tabs button{background:#dcefe3;color:#0b5d3b}.tabs button.on{background:#0b7a4b;color:#fff}
+.contact-edit{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}.contact-edit input[type=tel]{width:170px;padding:8px}
+.contact-edit label{display:inline-flex;gap:6px;align-items:center;margin:0;font-weight:600}.contact-edit input[type=checkbox]{width:20px;height:20px}
+.contact-edit button{padding:8px 14px;margin:0}.pub{color:#0b7a4b;font-weight:700}.priv{color:#777;font-weight:600}
 .stat{display:inline-block;background:#0b5d3b;color:#fff;border-radius:14px;padding:14px 22px;margin:6px;font-size:20px}</style></head>
 <body><main><p><a href="/">← হোম পেজ</a></p>${inner}</main></body></html>`;
 
@@ -88,7 +96,14 @@ async function api(u,m,b){const r=await fetch(u,{method:m||'GET',headers:{'Conte
 async function load(){data=await api('/api/admin/data');if(!data.ok){login();return}render()}
 function login(){app.innerHTML='<div class="card"><h1>অ্যাডমিন লগইন</h1><div id="m"></div><label>Gmail / ইমেইল</label><input id="em" type="email"><label>পাসওয়ার্ড</label><input id="pw" type="password"><button onclick="doLogin()">লগইন করুন</button></div>'}
 async function doLogin(){const j=await api('/api/admin/login','POST',{email:em.value,password:pw.value});if(j.ok)load();else m.innerHTML='<p class="msg">❌ '+(j.error||'ভুল হয়েছে')+'</p>'}
-function memberRow(m,actions){return '<div class="row">'+(m.photo?'<img src="'+m.photo+'">':'')+'<div style="flex:1"><b>'+m.name+'</b> '+(m.blood?'<span class="badge">'+m.blood+'</span>':'')+'<br>'+(m.position||'')+'<br>📱 '+(m.mobile||'')+'<br>'+(m.address||'')+'</div>'+actions+'</div>'}
+const escH=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function memberRow(m,actions){const pub=m.publicContact===true&&m.mobile;
+return '<div class="row">'+(m.photo?'<img src="'+escH(m.photo)+'">':'')+'<div style="flex:1;min-width:240px"><b>'+escH(m.name)+'</b> '+(m.blood?'<span class="badge">'+escH(m.blood)+'</span>':'')+'<br>'+escH(m.position||'')+'<br>📱 '+escH(m.mobile||'নম্বর দেওয়া হয়নি')+' — '+(pub?'<span class="pub">প্রোফাইলে public</span>':'<span class="priv">private (প্রোফাইলে দেখাবে না)</span>')+'<br>'+escH(m.address||'')
++'<div class="contact-edit"><input type="tel" inputmode="tel" maxlength="20" placeholder="যোগাযোগ নম্বর" value="'+escH(m.mobile||'')+'" aria-label="যোগাযোগ নম্বর"><label><input type="checkbox" '+(m.publicContact===true?'checked':'')+'> প্রোফাইলে public করুন</label><button type="button" onclick="saveContact(this,\\''+m.id+'\\')">নম্বর সেভ করুন</button></div></div>'+actions+'</div>'}
+async function saveContact(btn,id){const box=btn.closest('.contact-edit');const mobile=box.querySelector('input[type=tel]').value.trim();const publicContact=box.querySelector('input[type=checkbox]').checked;
+if(publicContact&&!mobile){alert('public করতে আগে যোগাযোগ নম্বর দিন');return}
+const j=await api('/api/admin/member','POST',{id,action:'updateContact',mobile,publicContact});
+if(!j.ok){alert('❌ '+(j.error||'সেভ হয়নি'));return}load()}
 function render(){const p=data.members.filter(m=>m.status=='pending'),a=data.members.filter(m=>m.status=='approved');
 let h='<h1>অ্যাডমিন ড্যাশবোর্ড</h1><span class="stat">মোট সদস্য: '+a.filter(m=>!(m.position||'').includes('উপদেষ্টা')).length+'</span><span class="stat">উপদেষ্টা: '+a.filter(m=>(m.position||'').includes('উপদেষ্টা')).length+'</span><span class="stat">অপেক্ষমাণ আবেদন: '+p.length+'</span><button class="grey" onclick="logout()">লগআউট</button>';
 h+='<p class="tabs">'+[['pending','আবেদন ('+p.length+')'],['members','সদস্য তালিকা'],['notices','নোটিশ'],['gallery','গ্যালারি'],['settings','সেটিংস']].map(t=>'<button class="'+(tab==t[0]?'on':'')+'" onclick="tab=\\''+t[0]+'\\';render()">'+t[1]+'</button>').join('')+'</p><div class="card">';
@@ -98,12 +113,14 @@ if(tab=='notices')h+='<label>নোটিশের শিরোনাম</label>
 if(tab=='gallery')h+='<label>ছবির লিংক (URL)</label><input id="gu"><label>ক্যাপশন</label><input id="gc"><button onclick="addGallery()">ছবি যোগ করুন</button>'+data.gallery.map(g=>'<div class="row"><img src="'+g.url+'"><div style="flex:1">'+g.caption+'</div><button class="red" onclick="delGallery(\\''+g.id+'\\')">মুছুন</button></div>').join('');
 if(tab=='settings')h+='<label>যোগাযোগের মোবাইল</label><input id="sp" value="'+(data.settings.phone||'')+'"><label>ফেসবুক লিংক</label><input id="sf" value="'+(data.settings.facebook||'')+'"><button onclick="saveSettings()">সেভ করুন</button><p>সদস্য ফর্মের লিংক: <b>'+location.origin+'/register</b></p>';
 app.innerHTML=h+'</div>';if(tab=='members')render2()}
-let q='';function render2(){const a=data.members.filter(m=>m.status=='approved'&&(!q||(m.name+m.blood+m.position).toLowerCase().includes(q.toLowerCase())));
+let q='';function render2(){const a=data.members.filter(m=>m.status=='approved'&&(!q||(m.name+m.blood+m.position+(m.mobile||'')).toLowerCase().includes(q.toLowerCase())));
 document.getElementById('mlist').innerHTML=a.length?a.map(m=>memberRow(m,'<button class="red" onclick="act(\\''+m.id+'\\',\\'delete\\')">মুছুন</button>')).join(''):'<p>সদস্য নেই।</p>'}
 let aphoto='';function pickPhoto(e){const file=e.target.files[0];if(!file)return;const img=new Image();img.onload=()=>{const c=document.createElement('canvas');const s=Math.min(1,400/img.width);c.width=img.width*s;c.height=img.height*s;c.getContext('2d').drawImage(img,0,0,c.width,c.height);aphoto=c.toDataURL('image/jpeg',.8)};img.src=URL.createObjectURL(file)}
-function addForm(){return '<hr><h3>সরাসরি সদস্য / উপদেষ্টা যোগ করুন</h3><p>উপদেষ্টা যোগ করতে পদের ঘরে <b>উপদেষ্টা</b> (বা প্রধান উপদেষ্টা) লিখুন — হোম পেজের উপদেষ্টা সেকশনে ছবি, নাম, পদবী ও ব্লাড গ্রুপসহ প্রোফাইল দেখাবে।</p><label>নাম</label><input id="an"><label>মোবাইল</label><input id="am"><label>পদ</label><input id="ap" placeholder="যেমন: সাধারণ সদস্য / সভাপতি / উপদেষ্টা"><label>ব্লাড গ্রুপ</label><select id="ab">${BLOOD.map(b => `<option>${b}</option>`).join('')}</select><label>ঠিকানা</label><input id="aa"><label>ছবি (ঐচ্ছিক, ছোট ছবি)</label><input type="file" accept="image/*" onchange="pickPhoto(event)"><button onclick="addMember()">যোগ করুন</button>'}
+function addForm(){return '<hr><h3>সরাসরি সদস্য / উপদেষ্টা যোগ করুন</h3><p>উপদেষ্টা যোগ করতে পদের ঘরে <b>উপদেষ্টা</b> (বা প্রধান উপদেষ্টা) লিখুন — হোম পেজের উপদেষ্টা সেকশনে ছবি, নাম, পদবী ও ব্লাড গ্রুপসহ প্রোফাইল দেখাবে।</p><label>নাম</label><input id="an"><label>মোবাইল</label><input id="am"><label>পদ</label><input id="ap" placeholder="যেমন: সাধারণ সদস্য / সভাপতি / উপদেষ্টা"><label>ব্লাড গ্রুপ</label><select id="ab">${BLOOD.map(b => `<option>${b}</option>`).join('')}</select><label>ঠিকানা</label><input id="aa"><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="apub" style="width:20px;height:20px"> যোগাযোগ নম্বর প্রোফাইলে public করুন (call বাটনসহ দেখাবে)</label><p>টিক না দিলে নম্বর private থাকবে — প্রোফাইলে দেখাবে না।</p><label>ছবি (ঐচ্ছিক, ছোট ছবি)</label><input type="file" accept="image/*" onchange="pickPhoto(event)"><button onclick="addMember()">যোগ করুন</button>'}
 async function act(id,a){if(a=='delete'&&!confirm('মুছে ফেলবেন?'))return;await api('/api/admin/member','POST',{id,action:a});load()}
-async function addMember(){await api('/api/admin/member','POST',{action:'add',name:an.value,mobile:am.value,position:ap.value,blood:ab.value,address:aa.value,photo:aphoto});aphoto='';load()}
+async function addMember(){if(apub.checked&&!am.value.trim()){alert('public করতে আগে মোবাইল নম্বর দিন');return}
+const j=await api('/api/admin/member','POST',{action:'add',name:an.value,mobile:am.value,position:ap.value,blood:ab.value,address:aa.value,photo:aphoto,publicContact:apub.checked});
+if(!j.ok){alert('❌ '+(j.error||'যোগ হয়নি'));return}aphoto='';load()}
 async function addNotice(){await api('/api/admin/notice','POST',{title:nt.value,body:nb.value});load()}
 async function delNotice(id){await api('/api/admin/notice','POST',{id,action:'delete'});load()}
 async function addGallery(){await api('/api/admin/gallery','POST',{url:gu.value,caption:gc.value});load()}
@@ -132,6 +149,7 @@ const server = http.createServer(async (req, res) => {
       db.members.push({ id: id(), name, mobile, position: String(b.position || 'সাধারণ সদস্য').trim().slice(0, 60),
         blood: BLOOD.includes(b.blood) ? b.blood : 'জানি না', address: String(b.address || '').trim().slice(0, 200),
         photo: typeof b.photo === 'string' && b.photo.startsWith('data:image/') && b.photo.length < 400000 ? b.photo : '',
+        publicContact: false,
         status: 'pending', created: new Date().toISOString() });
       saveData(); return json(res, 200, { ok: true });
     }
@@ -152,14 +170,22 @@ const server = http.createServer(async (req, res) => {
       const b = await body(req);
       if (p === '/api/admin/member') {
         if (b.action === 'add') { if (!String(b.name || '').trim()) return json(res, 400, { error: 'নাম দিতে হবে' });
-          db.members.push({ id: id(), name: String(b.name).trim().slice(0, 80), mobile: String(b.mobile || '').slice(0, 20),
+          const mob = cleanMobile(b.mobile);
+          if (mob && !validMobile(mob)) return json(res, 400, { error: 'যোগাযোগ নম্বর সঠিক নয়' });
+          db.members.push({ id: id(), name: String(b.name).trim().slice(0, 80), mobile: mob,
             position: String(b.position || 'সাধারণ সদস্য').slice(0, 60), blood: BLOOD.includes(b.blood) ? b.blood : 'জানি না',
             address: String(b.address || '').slice(0, 200),
             photo: typeof b.photo === 'string' && b.photo.startsWith('data:image/') && b.photo.length < 400000 ? b.photo : '',
+            publicContact: b.publicContact === true && !!mob,
             status: 'approved', created: new Date().toISOString() }); }
         else { const m = db.members.find(x => x.id === b.id); if (!m) return json(res, 404, { error: 'পাওয়া যায়নি' });
           if (b.action === 'approve') m.status = 'approved'; else if (b.action === 'reject') m.status = 'rejected';
-          else if (b.action === 'delete') db.members = db.members.filter(x => x.id !== b.id); else return json(res, 400, { error: 'ভুল কাজ' }); }
+          else if (b.action === 'delete') db.members = db.members.filter(x => x.id !== b.id);
+          else if (b.action === 'updateContact') { const mob = cleanMobile(b.mobile);
+            if (mob && !validMobile(mob)) return json(res, 400, { error: 'যোগাযোগ নম্বর সঠিক নয়' });
+            if (b.publicContact === true && !mob) return json(res, 400, { error: 'public করতে আগে যোগাযোগ নম্বর দিতে হবে' });
+            m.mobile = mob; m.publicContact = b.publicContact === true && !!mob; }
+          else return json(res, 400, { error: 'ভুল কাজ' }); }
         saveData(); return json(res, 200, { ok: true });
       }
       if (p === '/api/admin/notice') {
