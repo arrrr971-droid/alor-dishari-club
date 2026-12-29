@@ -412,6 +412,15 @@
     border-radius:999px; padding:2px 12px; font-weight:700; font-size:.9rem; line-height:1.6;
   }
   .member-card .m-open{display:block; margin-top:11px; color:var(--gold); font-size:.88rem; font-weight:700}
+  /* ---------- advisors (উপদেষ্টা) ---------- */
+  .member-card.advisor-card{border-color:rgba(255,217,138,.55); background:linear-gradient(165deg,rgba(232,163,61,.16),rgba(255,255,255,.06) 55%)}
+  .member-card.advisor-card .member-photo,.member-card.advisor-card .member-initial{border-color:var(--gold)}
+  .advisor-tag{display:inline-block; background:rgba(232,163,61,.22); color:var(--gold); border:1px solid rgba(255,217,138,.5);
+    border-radius:999px; padding:1px 12px; font-size:.82rem; font-weight:700; margin-bottom:10px}
+  .advisor-soon{max-width:340px; margin:18px auto 0; text-align:center; background:rgba(255,255,255,.07);
+    border:1px dashed rgba(255,217,138,.5); border-radius:18px; padding:24px 18px; color:#eaf4ee}
+  .advisor-soon b{display:block; font-family:"Noto Serif Bengali",serif; font-size:1.15rem; color:#fff; margin:10px 0 4px}
+  .advisor-soon span{color:#bcd6c6; font-size:.95rem}
 
   .profile-modal{
     position:fixed; inset:0; z-index:110; display:none; place-items:center;
@@ -656,6 +665,7 @@
       <a href="#notice">নোটিশ বোর্ড</a>
       <a href="#gallery">ফটোগ্যালারি</a>
       <a href="#karjokrom">কার্যক্রম</a>
+      <a href="#advisors">উপদেষ্টা</a>
       <a href="#members">সদস্য</a>
       <a href="#jogajog">যোগাযোগ</a>
     </nav>
@@ -674,6 +684,7 @@
       <a href="#notice">নোটিশ বোর্ড <span>›</span></a>
       <a href="#gallery">ফটোগ্যালারি <span>›</span></a>
       <a href="#karjokrom">কার্যক্রম <span>›</span></a>
+      <a href="#advisors">উপদেষ্টা <span>›</span></a>
       <a href="#members">সদস্য <span>›</span></a>
       <a href="#ongikar">আমাদের অঙ্গীকার <span>›</span></a>
       <a href="#jogajog">যোগাযোগ <span>›</span></a>
@@ -1024,6 +1035,20 @@
       </div>
     </div>
 
+      <div class="wrap reveal" id="advisors" style="margin-top:44px">
+        <div class="member-list-head">
+          <h3>উপদেষ্টা</h3>
+          <p>ক্লাবের উপদেষ্টাদের নাম, ছবি ও পদবী এখানে থাকবে। কার্ডে চাপ দিলে প্রোফাইল দেখা যাবে।</p>
+        </div>
+        <div id="advisorList">
+          <div class="advisor-soon">
+            <span class="c-ava"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="3.4"/><path d="M5.5 20c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5"/></svg></span>
+            <b>উপদেষ্টা</b>
+            <span>নাম ও ছবি শীঘ্রই এখানে প্রকাশ করা হবে</span>
+          </div>
+        </div>
+      </div>
+
       <div class="reveal" style="margin-top:40px">
         <h3 style="text-align:center; font-size:1.45rem; color:#fff">কার্যকরী কমিটি</h3>
         <p style="text-align:center; color:#bcd6c6; margin-top:6px">কমিটির সদস্যদের নাম ও ছবি শীঘ্রই এখানে প্রকাশ করা হবে।</p>
@@ -1153,7 +1178,7 @@
 <div class="profile-modal" id="profileModal" role="dialog" aria-modal="true" aria-labelledby="profileName" hidden>
   <div class="profile-box">
     <div class="profile-top">
-      <small>আলোর দিশারী ক্লাব • সদস্য প্রোফাইল</small>
+      <small id="profileKind">আলোর দিশারী ক্লাব • সদস্য প্রোফাইল</small>
       <button type="button" class="profile-close" id="profileClose" aria-label="প্রোফাইল বন্ধ করুন">✕</button>
     </div>
     <div id="profilePhotoWrap"></div>
@@ -1356,43 +1381,60 @@ fetch('/api/stats').then(r=>r.json()).then(d=>{
   '<article class="notice"><div class="n-meta"><span class="n-kind">'+n.date+'</span></div><h3></h3><p></p></article>').join('');
   [...document.querySelectorAll('#noticeList .notice')].forEach((el,i)=>{el.querySelector('h3').textContent=d.notices[i].title;el.querySelector('p').textContent=d.notices[i].body;});}
  if(d.members&&d.members.length){
-  const members=d.members, list=document.getElementById('memberList');
+  const all=d.members, list=document.getElementById('memberList'), advList=document.getElementById('advisorList');
+  const isAdvisor=m=>String(m.position||'').includes('উপদেষ্টা');
+  const advisors=all.filter(isAdvisor), members=all.filter(m=>!isAdvisor(m));
   const safePhoto=p=>(typeof p==='string'&&(p.startsWith('data:image/')||p.startsWith('https://')))?p:'';
   const initial=n=>{const t=String(n||'').trim();return t?[...t][0]:'স'};
   const avatar=(m,cls,initCls)=>{const src=safePhoto(m.photo);
    if(src){const img=document.createElement('img');img.className=cls;img.src=src;img.alt=(m.name||'সদস্য')+'-এর ছবি';img.loading='lazy';return img}
    const s=document.createElement('span');s.className=initCls;s.textContent=initial(m.name);s.setAttribute('aria-hidden','true');return s};
-  const head=document.createElement('div');head.className='member-list-head';
-  head.innerHTML='<h3>অনুমোদিত সদস্য</h3><p>সদস্যের কার্ডে চাপ দিলে তাঁর প্রোফাইল দেখা যাবে</p>';list.appendChild(head);
-  const grid=document.createElement('div');grid.className='member-grid';list.appendChild(grid);
-  const modal=document.getElementById('profileModal');let cur=0,lastFocus=null;
+  const modal=document.getElementById('profileModal');let cur=0,lastFocus=null,curList=members,curKind='সদস্য';
   function showProfile(i){
-   cur=(i+members.length)%members.length;const m=members[cur];
+   cur=(i+curList.length)%curList.length;const m=curList[cur];
+   const defPos=curKind==='উপদেষ্টা'?'উপদেষ্টা':'সাধারণ সদস্য';
+   document.getElementById('profileKind').textContent='আলোর দিশারী ক্লাব • '+curKind+' প্রোফাইল';
    const wrap=document.getElementById('profilePhotoWrap');wrap.replaceChildren(avatar(m,'profile-photo','profile-initial'));
    document.getElementById('profileName').textContent=m.name||'';
-   document.getElementById('profilePosition').textContent=m.position||'সাধারণ সদস্য';
-   document.getElementById('profilePositionRow').textContent=m.position||'সাধারণ সদস্য';
+   document.getElementById('profilePosition').textContent=m.position||defPos;
+   document.getElementById('profilePositionRow').textContent=m.position||defPos;
    const blood=document.getElementById('profileBlood');blood.replaceChildren();
    if(m.blood&&m.blood!=='জানি না'){const b=document.createElement('span');b.className='blood-badge';b.textContent='🩸 '+m.blood;blood.appendChild(b)}
    else blood.textContent='জানা নেই';
-   document.getElementById('profileCount').textContent=bn(cur+1)+' / '+bn(members.length);
-   document.getElementById('profilePrev').style.visibility=members.length>1?'visible':'hidden';
-   document.getElementById('profileNext').style.visibility=members.length>1?'visible':'hidden';
+   document.getElementById('profileCount').textContent=bn(cur+1)+' / '+bn(curList.length);
+   const prev=document.getElementById('profilePrev'),next=document.getElementById('profileNext');
+   prev.textContent='‹ আগের '+curKind;next.textContent='পরের '+curKind+' ›';
+   prev.style.visibility=curList.length>1?'visible':'hidden';
+   next.style.visibility=curList.length>1?'visible':'hidden';
   }
-  function openProfile(i){lastFocus=document.activeElement;showProfile(i);modal.hidden=false;modal.classList.add('open');
-   document.body.style.overflow='hidden';document.getElementById('profileClose').focus()}
+  function openProfile(people,kind,i){curList=people;curKind=kind;lastFocus=document.activeElement;showProfile(i);
+   modal.hidden=false;modal.classList.add('open');document.body.style.overflow='hidden';
+   document.getElementById('profileClose').focus()}
   function closeProfile(){modal.classList.remove('open');modal.hidden=true;document.body.style.overflow='';
    if(lastFocus)lastFocus.focus()}
-  members.forEach((m,i)=>{
-   const card=document.createElement('button');card.type='button';card.className='member-card';
-   card.setAttribute('aria-label',(m.name||'সদস্য')+'-এর প্রোফাইল দেখুন');
-   card.appendChild(avatar(m,'member-photo','member-initial'));
-   const name=document.createElement('b');name.textContent=m.name||'';card.appendChild(name);
-   const pos=document.createElement('span');pos.className='m-pos';pos.textContent=m.position||'সাধারণ সদস্য';card.appendChild(pos);
-   if(m.blood&&m.blood!=='জানি না'){const b=document.createElement('span');b.className='blood-badge';b.textContent='🩸 '+m.blood;card.appendChild(b)}
-   const open=document.createElement('span');open.className='m-open';open.textContent='প্রোফাইল দেখুন ›';card.appendChild(open);
-   card.addEventListener('click',()=>openProfile(i));grid.appendChild(card);
-  });
+  function renderPeople(container,people,kind,heading,sub){
+   if(!container||!people.length)return;
+   container.replaceChildren();
+   if(heading){const head=document.createElement('div');head.className='member-list-head';
+    const h=document.createElement('h3');h.textContent=heading;head.appendChild(h);
+    const pp=document.createElement('p');pp.textContent=sub;head.appendChild(pp);container.appendChild(head)}
+   const grid=document.createElement('div');grid.className='member-grid';container.appendChild(grid);
+   const defPos=kind==='উপদেষ্টা'?'উপদেষ্টা':'সাধারণ সদস্য';
+   people.forEach((m,i)=>{
+    const card=document.createElement('button');card.type='button';
+    card.className='member-card'+(kind==='উপদেষ্টা'?' advisor-card':'');
+    card.setAttribute('aria-label',(m.name||kind)+'-এর প্রোফাইল দেখুন');
+    if(kind==='উপদেষ্টা'){const tag=document.createElement('span');tag.className='advisor-tag';tag.textContent='উপদেষ্টা';card.appendChild(tag)}
+    card.appendChild(avatar(m,'member-photo','member-initial'));
+    const name=document.createElement('b');name.textContent=m.name||'';card.appendChild(name);
+    const pos=document.createElement('span');pos.className='m-pos';pos.textContent=m.position||defPos;card.appendChild(pos);
+    if(m.blood&&m.blood!=='জানি না'){const b=document.createElement('span');b.className='blood-badge';b.textContent='🩸 '+m.blood;card.appendChild(b)}
+    const open=document.createElement('span');open.className='m-open';open.textContent='প্রোফাইল দেখুন ›';card.appendChild(open);
+    card.addEventListener('click',()=>openProfile(people,kind,i));grid.appendChild(card);
+   });
+  }
+  renderPeople(advList,advisors,'উপদেষ্টা',null,null);
+  renderPeople(list,members,'সদস্য','অনুমোদিত সদস্য','সদস্যের কার্ডে চাপ দিলে তাঁর প্রোফাইল দেখা যাবে');
   document.getElementById('profileClose').addEventListener('click',closeProfile);
   document.getElementById('profilePrev').addEventListener('click',()=>showProfile(cur-1));
   document.getElementById('profileNext').addEventListener('click',()=>showProfile(cur+1));

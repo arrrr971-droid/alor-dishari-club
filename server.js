@@ -50,6 +50,7 @@ function body(req, limit = 900000) { return new Promise((res, rej) => { let d = 
 const json = (res, code, o) => { res.writeHead(code, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' }); res.end(JSON.stringify(o)); };
 const BLOOD = ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-', 'জানি না'];
 const publicMember = m => ({ id: m.id, name: m.name, position: m.position, blood: m.blood, photo: m.photo || '' });
+const isAdvisor = m => String(m.position || '').includes('উপদেষ্টা');
 
 const page = (title, inner) => `<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${title} — আলোর দিশারী ক্লাব</title><link rel="icon" href="/assets/img-a942ca12f581.png">
@@ -67,7 +68,7 @@ const registerPage = page('সদস্য রেজিস্ট্রেশন'
 <p>ফর্ম পূরণ করে পাঠান। অ্যাডমিন অনুমোদন করলে আপনি সদস্য তালিকায় যোগ হবেন।</p><div id="msg"></div>
 <form id="f"><label>সদস্যের নাম *</label><input name="name" required maxlength="80">
 <label>মোবাইল নম্বর *</label><input name="mobile" required maxlength="20" inputmode="tel">
-<label>পদের নাম</label><input name="position" maxlength="60" placeholder="যেমন: সাধারণ সদস্য / সভাপতি / সম্পাদক">
+<label>পদের নাম</label><input name="position" maxlength="60" placeholder="যেমন: সাধারণ সদস্য / সভাপতি / সম্পাদক / উপদেষ্টা">
 <label>ব্লাড গ্রুপ</label><select name="blood">${BLOOD.map(b => `<option>${b}</option>`).join('')}</select>
 <label>ঠিকানা</label><textarea name="address" maxlength="200" rows="2"></textarea>
 <label>ছবি (ঐচ্ছিক, ছোট ছবি)</label><input type="file" id="photo" accept="image/*">
@@ -89,19 +90,20 @@ function login(){app.innerHTML='<div class="card"><h1>অ্যাডমিন �
 async function doLogin(){const j=await api('/api/admin/login','POST',{email:em.value,password:pw.value});if(j.ok)load();else m.innerHTML='<p class="msg">❌ '+(j.error||'ভুল হয়েছে')+'</p>'}
 function memberRow(m,actions){return '<div class="row">'+(m.photo?'<img src="'+m.photo+'">':'')+'<div style="flex:1"><b>'+m.name+'</b> '+(m.blood?'<span class="badge">'+m.blood+'</span>':'')+'<br>'+(m.position||'')+'<br>📱 '+(m.mobile||'')+'<br>'+(m.address||'')+'</div>'+actions+'</div>'}
 function render(){const p=data.members.filter(m=>m.status=='pending'),a=data.members.filter(m=>m.status=='approved');
-let h='<h1>অ্যাডমিন ড্যাশবোর্ড</h1><span class="stat">মোট সদস্য: '+a.length+'</span><span class="stat">অপেক্ষমাণ আবেদন: '+p.length+'</span><button class="grey" onclick="logout()">লগআউট</button>';
+let h='<h1>অ্যাডমিন ড্যাশবোর্ড</h1><span class="stat">মোট সদস্য: '+a.filter(m=>!(m.position||'').includes('উপদেষ্টা')).length+'</span><span class="stat">উপদেষ্টা: '+a.filter(m=>(m.position||'').includes('উপদেষ্টা')).length+'</span><span class="stat">অপেক্ষমাণ আবেদন: '+p.length+'</span><button class="grey" onclick="logout()">লগআউট</button>';
 h+='<p class="tabs">'+[['pending','আবেদন ('+p.length+')'],['members','সদস্য তালিকা'],['notices','নোটিশ'],['gallery','গ্যালারি'],['settings','সেটিংস']].map(t=>'<button class="'+(tab==t[0]?'on':'')+'" onclick="tab=\\''+t[0]+'\\';render()">'+t[1]+'</button>').join('')+'</p><div class="card">';
 if(tab=='pending')h+=p.length?p.map(m=>memberRow(m,'<button onclick="act(\\''+m.id+'\\',\\'approve\\')">✅ অনুমোদন</button><button class="red" onclick="act(\\''+m.id+'\\',\\'reject\\')">বাতিল</button>')).join(''):'<p>কোনো অপেক্ষমাণ আবেদন নেই।</p>';
-if(tab=='members')h+='<input placeholder="নাম / ব্লাড গ্রুপ দিয়ে খুঁজুন" oninput="q=this.value;render2()"><div id="mlist"></div>'+addForm();
+if(tab=='members')h+='<input placeholder="নাম / পদ / ব্লাড গ্রুপ দিয়ে খুঁজুন (উপদেষ্টা লিখলেও পাবেন)" oninput="q=this.value;render2()"><div id="mlist"></div>'+addForm();
 if(tab=='notices')h+='<label>নোটিশের শিরোনাম</label><input id="nt"><label>বিস্তারিত</label><textarea id="nb" rows="3"></textarea><button onclick="addNotice()">নোটিশ যোগ করুন</button>'+data.notices.map(n=>'<div class="row"><div style="flex:1"><b>'+n.title+'</b><br>'+n.body+'<br><small>'+n.date+'</small></div><button class="red" onclick="delNotice(\\''+n.id+'\\')">মুছুন</button></div>').join('');
 if(tab=='gallery')h+='<label>ছবির লিংক (URL)</label><input id="gu"><label>ক্যাপশন</label><input id="gc"><button onclick="addGallery()">ছবি যোগ করুন</button>'+data.gallery.map(g=>'<div class="row"><img src="'+g.url+'"><div style="flex:1">'+g.caption+'</div><button class="red" onclick="delGallery(\\''+g.id+'\\')">মুছুন</button></div>').join('');
 if(tab=='settings')h+='<label>যোগাযোগের মোবাইল</label><input id="sp" value="'+(data.settings.phone||'')+'"><label>ফেসবুক লিংক</label><input id="sf" value="'+(data.settings.facebook||'')+'"><button onclick="saveSettings()">সেভ করুন</button><p>সদস্য ফর্মের লিংক: <b>'+location.origin+'/register</b></p>';
 app.innerHTML=h+'</div>';if(tab=='members')render2()}
 let q='';function render2(){const a=data.members.filter(m=>m.status=='approved'&&(!q||(m.name+m.blood+m.position).toLowerCase().includes(q.toLowerCase())));
 document.getElementById('mlist').innerHTML=a.length?a.map(m=>memberRow(m,'<button class="red" onclick="act(\\''+m.id+'\\',\\'delete\\')">মুছুন</button>')).join(''):'<p>সদস্য নেই।</p>'}
-function addForm(){return '<hr><h3>সরাসরি সদস্য যোগ করুন</h3><label>নাম</label><input id="an"><label>মোবাইল</label><input id="am"><label>পদ</label><input id="ap"><label>ব্লাড গ্রুপ</label><select id="ab">${BLOOD.map(b => `<option>${b}</option>`).join('')}</select><label>ঠিকানা</label><input id="aa"><button onclick="addMember()">যোগ করুন</button>'}
+let aphoto='';function pickPhoto(e){const file=e.target.files[0];if(!file)return;const img=new Image();img.onload=()=>{const c=document.createElement('canvas');const s=Math.min(1,400/img.width);c.width=img.width*s;c.height=img.height*s;c.getContext('2d').drawImage(img,0,0,c.width,c.height);aphoto=c.toDataURL('image/jpeg',.8)};img.src=URL.createObjectURL(file)}
+function addForm(){return '<hr><h3>সরাসরি সদস্য / উপদেষ্টা যোগ করুন</h3><p>উপদেষ্টা যোগ করতে পদের ঘরে <b>উপদেষ্টা</b> (বা প্রধান উপদেষ্টা) লিখুন — হোম পেজের উপদেষ্টা সেকশনে ছবি, নাম, পদবী ও ব্লাড গ্রুপসহ প্রোফাইল দেখাবে।</p><label>নাম</label><input id="an"><label>মোবাইল</label><input id="am"><label>পদ</label><input id="ap" placeholder="যেমন: সাধারণ সদস্য / সভাপতি / উপদেষ্টা"><label>ব্লাড গ্রুপ</label><select id="ab">${BLOOD.map(b => `<option>${b}</option>`).join('')}</select><label>ঠিকানা</label><input id="aa"><label>ছবি (ঐচ্ছিক, ছোট ছবি)</label><input type="file" accept="image/*" onchange="pickPhoto(event)"><button onclick="addMember()">যোগ করুন</button>'}
 async function act(id,a){if(a=='delete'&&!confirm('মুছে ফেলবেন?'))return;await api('/api/admin/member','POST',{id,action:a});load()}
-async function addMember(){await api('/api/admin/member','POST',{action:'add',name:an.value,mobile:am.value,position:ap.value,blood:ab.value,address:aa.value});load()}
+async function addMember(){await api('/api/admin/member','POST',{action:'add',name:an.value,mobile:am.value,position:ap.value,blood:ab.value,address:aa.value,photo:aphoto});aphoto='';load()}
 async function addNotice(){await api('/api/admin/notice','POST',{title:nt.value,body:nb.value});load()}
 async function delNotice(id){await api('/api/admin/notice','POST',{id,action:'delete'});load()}
 async function addGallery(){await api('/api/admin/gallery','POST',{url:gu.value,caption:gc.value});load()}
@@ -114,9 +116,13 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.jpg': 'image/jpeg', '.png'
 const server = http.createServer(async (req, res) => {
   const u = new URL(req.url, 'http://x'), p = u.pathname;
   try {
-    if (p === '/api/health') return json(res, 200, { ok: true, adminConfigured: !!(ADMIN_EMAIL && ADMIN_PASSWORD), durableData: !!(GH_TOKEN && GH_REPO), members: db.members.filter(m => m.status === 'approved').length });
-    if (p === '/api/stats') return json(res, 200, { ok: true, memberCount: db.members.filter(m => m.status === 'approved').length,
-      members: db.members.filter(m => m.status === 'approved').map(publicMember), notices: db.notices, gallery: db.gallery, settings: db.settings });
+    if (p === '/api/health') return json(res, 200, { ok: true, adminConfigured: !!(ADMIN_EMAIL && ADMIN_PASSWORD), durableData: !!(GH_TOKEN && GH_REPO),
+      members: db.members.filter(m => m.status === 'approved' && !isAdvisor(m)).length,
+      advisors: db.members.filter(m => m.status === 'approved' && isAdvisor(m)).length });
+    if (p === '/api/stats') { const approved = db.members.filter(m => m.status === 'approved');
+      return json(res, 200, { ok: true, memberCount: approved.filter(m => !isAdvisor(m)).length,
+        advisorCount: approved.filter(isAdvisor).length, advisors: approved.filter(isAdvisor).map(publicMember),
+        members: approved.map(publicMember), notices: db.notices, gallery: db.gallery, settings: db.settings }); }
     if (p === '/api/register' && req.method === 'POST') {
       if (!rate(req, 'reg', 10, 60)) return json(res, 429, { error: 'অনেকবার চেষ্টা হয়েছে, পরে আবার করুন' });
       const b = await body(req);
@@ -148,7 +154,9 @@ const server = http.createServer(async (req, res) => {
         if (b.action === 'add') { if (!String(b.name || '').trim()) return json(res, 400, { error: 'নাম দিতে হবে' });
           db.members.push({ id: id(), name: String(b.name).trim().slice(0, 80), mobile: String(b.mobile || '').slice(0, 20),
             position: String(b.position || 'সাধারণ সদস্য').slice(0, 60), blood: BLOOD.includes(b.blood) ? b.blood : 'জানি না',
-            address: String(b.address || '').slice(0, 200), photo: '', status: 'approved', created: new Date().toISOString() }); }
+            address: String(b.address || '').slice(0, 200),
+            photo: typeof b.photo === 'string' && b.photo.startsWith('data:image/') && b.photo.length < 400000 ? b.photo : '',
+            status: 'approved', created: new Date().toISOString() }); }
         else { const m = db.members.find(x => x.id === b.id); if (!m) return json(res, 404, { error: 'পাওয়া যায়নি' });
           if (b.action === 'approve') m.status = 'approved'; else if (b.action === 'reject') m.status = 'rejected';
           else if (b.action === 'delete') db.members = db.members.filter(x => x.id !== b.id); else return json(res, 400, { error: 'ভুল কাজ' }); }
