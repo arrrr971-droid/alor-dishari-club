@@ -4,6 +4,15 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
+<meta name="theme-color" content="#07301f" />
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="bn_BD" />
+<meta property="og:site_name" content="আলোর দিশারী ক্লাব" />
+<meta property="og:title" content="আলোর দিশারী ক্লাব — বাকখাইন, পটিয়া, চট্টগ্রাম" />
+<meta property="og:description" content="স্থাপিত ২০১২ ইংরেজি। অপসংস্কৃতিমুক্ত ও ভ্রাতৃত্ববোধ সম্পন্ন সমাজ প্রতিষ্ঠাই আমাদের লক্ষ্য।" />
+<meta property="og:image" content="assets/event-03.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"আলোর দিশারী ক্লাব","foundingDate":"2012","slogan":"অপসংস্কৃতিমুক্ত ও ভ্রাতৃত্ববোধ সম্পন্ন সমাজ প্রতিষ্ঠাই আমাদের লক্ষ্য","address":{"@type":"PostalAddress","addressLocality":"বাকখাইন, পটিয়া","addressRegion":"চট্টগ্রাম","addressCountry":"BD"}}</script>
 <meta name="description" content="আলোর দিশারী ক্লাব, বাকখাইন, পটিয়া, চট্টগ্রাম। স্থাপিত ২০১২ ইংরেজি। অপসংস্কৃতিমুক্ত ও ভ্রাতৃত্ববোধ সম্পন্ন সমাজ প্রতিষ্ঠাই আমাদের লক্ষ্য। নোটিশ বোর্ড, ফটোগ্যালারি ও সদস্য তথ্য।" />
 <link rel="icon" type="image/png" href="assets/img-a942ca12f581.png" />
 <link rel="apple-touch-icon" href="assets/img-a942ca12f581.png" />
@@ -486,9 +495,49 @@
     .stat .s-num.soon{font-size:1.18rem}
     .nav .btn{display:none}
   }
+
+  /* ---------- professional polish ---------- */
+  :focus-visible{outline:3px solid var(--amber); outline-offset:3px; border-radius:6px}
+  .skip{position:absolute; left:-9999px; top:0; background:var(--green-deep); color:#fff; padding:10px 18px; z-index:200; border-radius:0 0 12px 0}
+  .skip:focus{left:0}
+  .values{display:flex; flex-wrap:wrap; gap:9px; margin-top:22px}
+  .values span{background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.42); backdrop-filter:blur(5px); padding:6px 16px; border-radius:999px; font-weight:700; font-size:.96rem}
+  .g-filters{display:flex; flex-wrap:wrap; gap:9px; justify-content:center; margin:-14px 0 28px}
+  .g-filters button{border:1.5px solid var(--line); background:var(--card); color:var(--ink); border-radius:999px; padding:8px 20px; font-weight:700; min-height:44px}
+  .g-filters button[aria-pressed="true"]{background:#0c4a34; border-color:#0c4a34; color:#fff}
+  .g-item[hidden]{display:none}
+  .timeline{max-width:820px; margin:0 auto; display:grid; gap:0}
+  .tl{display:grid; grid-template-columns:150px 26px 1fr; gap:14px; position:relative; padding-bottom:30px}
+  .tl:last-child{padding-bottom:0}
+  .tl .when{font-weight:700; color:var(--green); text-align:right; padding-top:2px}
+  .tl .dot{width:16px; height:16px; border-radius:50%; background:var(--red); border:3px solid var(--bg); box-shadow:0 0 0 2px var(--line); margin:7px auto 0; z-index:1}
+  .tl::before{content:""; position:absolute; left:calc(150px + 14px + 12px); top:26px; bottom:-4px; width:2px; background:var(--line)}
+  .tl:last-child::before{display:none}
+  .tl h3{font-size:1.18rem; margin-bottom:4px}
+  .tl p{color:var(--muted)}
+  .committee{display:grid; grid-template-columns:repeat(4,1fr); gap:18px; margin-top:26px}
+  .c-card{background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.18); border-radius:20px; padding:26px 20px; text-align:center}
+  .c-ava{width:74px; height:74px; border-radius:50%; margin:0 auto 14px; display:grid; place-items:center; background:rgba(255,217,138,.15); border:1.5px dashed rgba(255,217,138,.6)}
+  .c-ava svg{width:34px; height:34px; stroke:var(--gold)}
+  .c-card b{display:block; font-family:"Noto Serif Bengali",serif; font-size:1.1rem; color:#fff}
+  .c-card span{color:#a9c6b5; font-size:.92rem}
+  .mobile-bar{display:none}
+  @media (max-width:860px){
+    .committee{grid-template-columns:repeat(2,1fr)}
+    .tl{grid-template-columns:92px 22px 1fr; gap:10px}
+    .tl::before{left:calc(92px + 10px + 10px)}
+    .tl .when{font-size:.92rem}
+    body{padding-bottom:calc(66px + env(safe-area-inset-bottom,0px))}
+    .mobile-bar{display:grid; grid-template-columns:repeat(4,1fr); position:fixed; left:0; right:0; bottom:0; z-index:80; background:color-mix(in srgb, var(--bg) 94%, transparent); backdrop-filter:blur(12px); border-top:1px solid var(--line); padding-bottom:env(safe-area-inset-bottom,0px)}
+    .mobile-bar a{display:flex; flex-direction:column; align-items:center; gap:2px; text-decoration:none; font-size:.8rem; font-weight:700; padding:8px 2px 7px; min-height:58px; justify-content:center}
+    .mobile-bar svg{width:22px; height:22px; stroke:var(--green)}
+    .to-top{bottom:calc(78px + env(safe-area-inset-bottom,0px))}
+  }
+  @media (max-width:480px){ .committee{gap:12px} .c-card{padding:20px 12px} }
 </style>
 </head>
 <body>
+<a class="skip" href="#porichiti">মূল অংশে যান</a>
 <!-- topbar -->
 <div class="topbar">
   <div class="wrap topbar-in">
@@ -523,6 +572,7 @@
       <a href="#lokkho">লক্ষ্য</a>
       <a href="#notice">নোটিশ বোর্ড</a>
       <a href="#gallery">ফটোগ্যালারি</a>
+      <a href="#karjokrom">কার্যক্রম</a>
       <a href="#members">সদস্য</a>
       <a href="#jogajog">যোগাযোগ</a>
     </nav>
@@ -540,6 +590,7 @@
       <a href="#lokkho">লক্ষ্য ও উদ্দেশ্য <span>›</span></a>
       <a href="#notice">নোটিশ বোর্ড <span>›</span></a>
       <a href="#gallery">ফটোগ্যালারি <span>›</span></a>
+      <a href="#karjokrom">কার্যক্রম <span>›</span></a>
       <a href="#members">সদস্য <span>›</span></a>
       <a href="#ongikar">আমাদের অঙ্গীকার <span>›</span></a>
       <a href="#jogajog">যোগাযোগ <span>›</span></a>
@@ -561,6 +612,7 @@
       <h1>আলোর দিশারী ক্লাব</h1>
       <p class="est">স্থাপিত: ২০১২ ইংরেজি</p>
       <p class="motto">“অপসংস্কৃতিমুক্ত ও ভ্রাতৃত্ববোধ সম্পন্ন সমাজ প্রতিষ্ঠাই আমাদের লক্ষ্য।”</p>
+      <div class="values" aria-label="ক্লাবের মূল্যবোধ"><span>শিক্ষা</span><span>সততা</span><span>শৃঙ্খলা</span><span>সহযোগিতা</span><span>উন্নয়ন</span></div>
       <div class="hero-cta">
         <a class="btn btn-gold" href="#notice">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11v3l13 5V5L4 11Z"/><path d="M7 14v4a2 2 0 0 0 4 0v-2.5"/></svg>
@@ -740,8 +792,8 @@
           </div>
 
           <div class="board-foot">
-            <p><b>নতুন নোটিশ দিতে চান?</b> ক্লাবের পক্ষ থেকে কোনো ঘোষণা প্রকাশের প্রয়োজন হলে ফেসবুক মেসেঞ্জারে জানান, বোর্ডে তুলে দেওয়া হবে।</p>
-            <a class="btn btn-green" href="https://www.facebook.com/share/1CQmRtoWJP/" target="_blank" rel="noopener">মেসেঞ্জারে জানান</a>
+            <p><b>ক্লাবের সদস্য হতে চান?</b> সদস্য ফর্ম পূরণ করে পাঠান — অ্যাডমিন অনুমোদন করলেই সদস্য তালিকায় যোগ হবেন এবং সদস্য সংখ্যা নিজে নিজে বাড়বে।</p>
+            <a class="btn btn-green" href="/register">সদস্য ফর্ম পূরণ করুন</a>
           </div>
         </div>
       </div>
@@ -757,64 +809,90 @@
         <p>যেকোনো ছবিতে চাপ দিলে বড় করে দেখা যাবে। তীর চিহ্ন দিয়ে আগের-পরের ছবিতে যাওয়া যাবে।</p>
       </div>
 
+      <div class="g-filters" role="group" aria-label="ছবি বাছাই">
+        <button type="button" data-filter="all" aria-pressed="true">সব ছবি</button>
+        <button type="button" data-filter="football" aria-pressed="false">ফুটবল</button>
+        <button type="button" data-filter="barshiki" aria-pressed="false">প্রতিষ্ঠাবার্ষিকী</button>
+        <button type="button" data-filter="milon" aria-pressed="false">মিলনমেলা</button>
+      </div>
       <div class="gallery" id="galleryGrid">
-        <button type="button" class="g-item reveal" data-title="Enjoy Time" data-sub="২০ ফেব্রুয়ারি ২০২৪ • সদস্যদের মিলন">
+        <button type="button" class="g-item reveal" data-cat="milon" data-title="Enjoy Time" data-sub="২০ ফেব্রুয়ারি ২০২৪ • সদস্যদের মিলন">
           <img src="assets/event-01.jpg" alt="Enjoy Time — ২০ ফেব্রুয়ারি ২০২৪ • সদস্যদের মিলন" loading="lazy" />
           <span class="g-cap"><span><b>Enjoy Time</b><span>২০ ফেব্রুয়ারি ২০২৪ • সদস্যদের মিলন</span></span>
           <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
         </button>
-        <button type="button" class="g-item reveal" data-title="Enjoy Time" data-sub="২০ ফেব্রুয়ারি ২০২৪ • সদস্যদের মিলন">
+        <button type="button" class="g-item reveal" data-cat="milon" data-title="Enjoy Time" data-sub="২০ ফেব্রুয়ারি ২০২৪ • সদস্যদের মিলন">
           <img src="assets/event-02.jpg" alt="Enjoy Time — ২০ ফেব্রুয়ারি ২০২৪ • সদস্যদের মিলন" loading="lazy" />
           <span class="g-cap"><span><b>Enjoy Time</b><span>২০ ফেব্রুয়ারি ২০২৪ • সদস্যদের মিলন</span></span>
           <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
         </button>
-        <button type="button" class="g-item reveal" data-title="১২তম প্রতিষ্ঠাবার্ষিকী" data-sub="২৮ জানুয়ারি ২০২৪ • কেক কাটা ও আলোচনা সভা">
+        <button type="button" class="g-item reveal" data-cat="barshiki" data-title="১২তম প্রতিষ্ঠাবার্ষিকী" data-sub="২৮ জানুয়ারি ২০২৪ • কেক কাটা ও আলোচনা সভা">
           <img src="assets/event-03.jpg" alt="১২তম প্রতিষ্ঠাবার্ষিকী — ২৮ জানুয়ারি ২০২৪ • কেক কাটা ও আলোচনা সভা" loading="lazy" />
           <span class="g-cap"><span><b>১২তম প্রতিষ্ঠাবার্ষিকী</b><span>২৮ জানুয়ারি ২০২৪ • কেক কাটা ও আলোচনা সভা</span></span>
           <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
         </button>
-        <button type="button" class="g-item reveal" data-title="প্রতিষ্ঠাবার্ষিকীর মিলনমেলা" data-sub="জানুয়ারি ২০২৪ • সদস্যদের একসাথে">
+        <button type="button" class="g-item reveal" data-cat="barshiki" data-title="প্রতিষ্ঠাবার্ষিকীর মিলনমেলা" data-sub="জানুয়ারি ২০২৪ • সদস্যদের একসাথে">
           <img src="assets/event-04.jpg" alt="প্রতিষ্ঠাবার্ষিকীর মিলনমেলা — জানুয়ারি ২০২৪ • সদস্যদের একসাথে" loading="lazy" />
           <span class="g-cap"><span><b>প্রতিষ্ঠাবার্ষিকীর মিলনমেলা</b><span>জানুয়ারি ২০২৪ • সদস্যদের একসাথে</span></span>
           <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
         </button>
-        <button type="button" class="g-item reveal" data-title="ক্লাবের আলোচনা সভা" data-sub="জানুয়ারি ২০২৪ • ট্রফিসহ সভার মুহূর্ত">
+        <button type="button" class="g-item reveal" data-cat="barshiki" data-title="ক্লাবের আলোচনা সভা" data-sub="জানুয়ারি ২০২৪ • ট্রফিসহ সভার মুহূর্ত">
           <img src="assets/event-05.jpg" alt="ক্লাবের আলোচনা সভা — জানুয়ারি ২০২৪ • ট্রফিসহ সভার মুহূর্ত" loading="lazy" />
           <span class="g-cap"><span><b>ক্লাবের আলোচনা সভা</b><span>জানুয়ারি ২০২৪ • ট্রফিসহ সভার মুহূর্ত</span></span>
           <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
         </button>
-        <button type="button" class="g-item reveal" data-title="সম্মাননা গ্রহণ" data-sub="২৮ ডিসেম্বর ২০২৩ • ক্লাবের গর্বের মুহূর্ত">
-          <img src="assets/event-06.jpg" alt="সম্মাননা গ্রহণ — ২৮ ডিসেম্বর ২০২৩ • ক্লাবের গর্বের মুহূর্ত" loading="lazy" />
-          <span class="g-cap"><span><b>সম্মাননা গ্রহণ</b><span>২৮ ডিসেম্বর ২০২৩ • ক্লাবের গর্বের মুহূর্ত</span></span>
+        <button type="button" class="g-item reveal" data-cat="milon" data-title="সদস্যদের একসাথে" data-sub="২৮ ডিসেম্বর ২০২৩ • ক্লাবের ক্রেস্টসহ গ্রুপ ছবি">
+          <img src="assets/event-06.jpg" alt="সদস্যদের একসাথে — ২৮ ডিসেম্বর ২০২৩ • ক্লাবের ক্রেস্টসহ গ্রুপ ছবি" loading="lazy" />
+          <span class="g-cap"><span><b>সদস্যদের একসাথে</b><span>২৮ ডিসেম্বর ২০২৩ • ক্লাবের ক্রেস্টসহ গ্রুপ ছবি</span></span>
           <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
         </button>
-        <button type="button" class="g-item reveal" data-title="ফুটবল টুর্নামেন্টে পুরস্কার" data-sub="১৬ ডিসেম্বর ২০২৩ • পুরস্কার বিতরণী">
+        <button type="button" class="g-item reveal" data-cat="football" data-title="ফুটবল টুর্নামেন্টে পুরস্কার" data-sub="১৬ ডিসেম্বর ২০২৩ • পুরস্কার বিতরণী">
           <img src="assets/event-07.jpg" alt="ফুটবল টুর্নামেন্টে পুরস্কার — ১৬ ডিসেম্বর ২০২৩ • পুরস্কার বিতরণী" loading="lazy" />
           <span class="g-cap"><span><b>ফুটবল টুর্নামেন্টে পুরস্কার</b><span>১৬ ডিসেম্বর ২০২৩ • পুরস্কার বিতরণী</span></span>
           <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
         </button>
-        <button type="button" class="g-item reveal" data-title="আমাদের ফুটবল দল" data-sub="১৫ ডিসেম্বর ২০২৩ • মাঠে দলের ছবি">
+        <button type="button" class="g-item reveal" data-cat="football" data-title="আমাদের ফুটবল দল" data-sub="১৫ ডিসেম্বর ২০২৩ • মাঠে দলের ছবি">
           <img src="assets/event-08.jpg" alt="আমাদের ফুটবল দল — ১৫ ডিসেম্বর ২০২৩ • মাঠে দলের ছবি" loading="lazy" />
           <span class="g-cap"><span><b>আমাদের ফুটবল দল</b><span>১৫ ডিসেম্বর ২০২৩ • মাঠে দলের ছবি</span></span>
           <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
         </button>
-        <button type="button" class="g-item reveal" data-title="আমাদের ফুটবল দল" data-sub="১৫ ডিসেম্বর ২০২৩ • মাঠে দলের ছবি">
+        <button type="button" class="g-item reveal" data-cat="football" data-title="আমাদের ফুটবল দল" data-sub="১৫ ডিসেম্বর ২০২৩ • মাঠে দলের ছবি">
           <img src="assets/event-09.jpg" alt="আমাদের ফুটবল দল — ১৫ ডিসেম্বর ২০২৩ • মাঠে দলের ছবি" loading="lazy" />
           <span class="g-cap"><span><b>আমাদের ফুটবল দল</b><span>১৫ ডিসেম্বর ২০২৩ • মাঠে দলের ছবি</span></span>
           <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
         </button>
-        <button type="button" class="g-item reveal" data-title="ঈদ মিলন" data-sub="২২ এপ্রিল ২০২৩ • ঈদের শুভেচ্ছা বিনিময়">
+        <button type="button" class="g-item reveal" data-cat="milon" data-title="ঈদ মিলন" data-sub="২২ এপ্রিল ২০২৩ • ঈদের শুভেচ্ছা বিনিময়">
           <img src="assets/event-10.jpg" alt="ঈদ মিলন — ২২ এপ্রিল ২০২৩ • ঈদের শুভেচ্ছা বিনিময়" loading="lazy" />
           <span class="g-cap"><span><b>ঈদ মিলন</b><span>২২ এপ্রিল ২০২৩ • ঈদের শুভেচ্ছা বিনিময়</span></span>
           <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
         </button>
-        <button type="button" class="g-item reveal" data-title="দিবারাত্রি অলিম্পিক ফুটবল টুর্নামেন্ট ২০২৩" data-sub="ফাইনাল: ১০ মার্চ ২০২৩ • বাকখাইন ব্রিজ সংলগ্ন মাঠ">
+        <button type="button" class="g-item reveal" data-cat="football" data-title="দিবারাত্রি অলিম্পিক ফুটবল টুর্নামেন্ট ২০২৩" data-sub="ফাইনাল: ১০ মার্চ ২০২৩ • বাকখাইন ব্রিজ সংলগ্ন মাঠ">
           <img src="assets/event-11.jpg" alt="দিবারাত্রি অলিম্পিক ফুটবল টুর্নামেন্ট ২০২৩ — ফাইনাল: ১০ মার্চ ২০২৩ • বাকখাইন ব্রিজ সংলগ্ন মাঠ" loading="lazy" />
           <span class="g-cap"><span><b>দিবারাত্রি অলিম্পিক ফুটবল টুর্নামেন্ট ২০২৩</b><span>ফাইনাল: ১০ মার্চ ২০২৩ • বাকখাইন ব্রিজ সংলগ্ন মাঠ</span></span>
           <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
         </button>
       </div>
-      <p class="gallery-note">ক্লাবের ফেসবুক পেজ থেকে সংগৃহীত আসল অনুষ্ঠানের ছবি।</p>
+      <p class="gallery-note">ক্লাবের ফেসবুক পেজ থেকে সংগৃহীত আসল অনুষ্ঠানের ছবি। জন্মদিনের ছবি এখানে রাখা হয়নি।</p>
+    </div>
+  </section>
+
+
+  <!-- কার্যক্রমের ঝলক -->
+  <section id="karjokrom">
+    <div class="wrap">
+      <div class="sec-head center reveal">
+        <p class="tag">কার্যক্রম</p>
+        <h2>আমাদের আয়োজনের ঝলক</h2>
+        <p>ফেসবুক পেজে প্রকাশিত আয়োজনগুলোর মধ্য থেকে কয়েকটি।</p>
+      </div>
+      <div class="timeline">
+        <div class="tl reveal"><span class="when">২০১২</span><span class="dot"></span><div><h3>ক্লাবের প্রতিষ্ঠা</h3><p>বাকখাইন, পটিয়া, চট্টগ্রামে আলোর দিশারী ক্লাবের যাত্রা শুরু।</p></div></div>
+        <div class="tl reveal"><span class="when">মার্চ ২০২৩</span><span class="dot"></span><div><h3>দিবারাত্রি অলিম্পিক ফুটবল টুর্নামেন্ট</h3><p>বাকখাইন ব্রিজ সংলগ্ন মাঠে টুর্নামেন্টের জমকালো ফাইনাল অনুষ্ঠিত হয় ১০ মার্চ ২০২৩।</p></div></div>
+        <div class="tl reveal"><span class="when">এপ্রিল ২০২৩</span><span class="dot"></span><div><h3>ঈদ মিলন</h3><p>ঈদ উপলক্ষে সদস্যদের শুভেচ্ছা বিনিময় ও মিলনমেলা।</p></div></div>
+        <div class="tl reveal"><span class="when">ডিসেম্বর ২০২৩</span><span class="dot"></span><div><h3>ফুটবল টুর্নামেন্ট ও পুরস্কার বিতরণী</h3><p>মাঠে দলগত ছবি ও বিজয়ীদের হাতে পুরস্কার তুলে দেওয়ার মুহূর্ত।</p></div></div>
+        <div class="tl reveal"><span class="when">জানুয়ারি ২০২৪</span><span class="dot"></span><div><h3>১২তম প্রতিষ্ঠাবার্ষিকী</h3><p>আলোচনা সভা ও কেক কাটার মধ্য দিয়ে প্রতিষ্ঠাবার্ষিকী উদ্‌যাপন।</p></div></div>
+        <div class="tl reveal"><span class="when">ফেব্রুয়ারি ২০২৪</span><span class="dot"></span><div><h3>সদস্যদের মিলন</h3><p>“Enjoy Time” — সদস্যদের একসাথে আনন্দঘন সময় কাটানোর ছবি।</p></div></div>
+      </div>
     </div>
   </section>
 
@@ -862,6 +940,17 @@
         <a class="btn btn-gold" href="/register">সদস্য ফর্ম পূরণ করুন</a>
       </div>
     </div>
+
+      <div class="reveal" style="margin-top:40px">
+        <h3 style="text-align:center; font-size:1.45rem; color:#fff">কার্যকরী কমিটি</h3>
+        <p style="text-align:center; color:#bcd6c6; margin-top:6px">কমিটির সদস্যদের নাম ও ছবি শীঘ্রই এখানে প্রকাশ করা হবে।</p>
+        <div class="committee">
+          <div class="c-card"><span class="c-ava"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="3.4"/><path d="M5.5 20c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5"/></svg></span><b>সভাপতি</b><span>নাম ও ছবি আসছে</span></div>
+          <div class="c-card"><span class="c-ava"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="3.4"/><path d="M5.5 20c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5"/></svg></span><b>সাধারণ সম্পাদক</b><span>নাম ও ছবি আসছে</span></div>
+          <div class="c-card"><span class="c-ava"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="3.4"/><path d="M5.5 20c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5"/></svg></span><b>অর্থ সম্পাদক</b><span>নাম ও ছবি আসছে</span></div>
+          <div class="c-card"><span class="c-ava"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="3.4"/><path d="M5.5 20c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5"/></svg></span><b>সমাজ কল্যাণ সম্পাদক</b><span>নাম ও ছবি আসছে</span></div>
+        </div>
+      </div>
   <div class="wrap" id="memberList" style="margin-top:26px"></div></section>
 
   <!-- অঙ্গীকার -->
@@ -970,6 +1059,13 @@
   </div>
 </footer>
 
+<nav class="mobile-bar" aria-label="মোবাইল মেনু">
+  <a href="#notice"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round"><rect x="4" y="3.5" width="16" height="17" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>নোটিশ</a>
+  <a href="#gallery"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="m5 17 4.5-4 3 2.6L16 12l3 3.2"/></svg>গ্যালারি</a>
+  <a href="/register"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round"><circle cx="10" cy="8.5" r="3.2"/><path d="M4.5 19.5c.6-3 2.8-4.5 5.5-4.5 1.5 0 2.9.5 3.9 1.5M17.5 15v6M14.5 18h6"/></svg>সদস্য ফর্ম</a>
+  <a href="https://www.facebook.com/share/1CQmRtoWJP/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5Z"/></svg>যোগাযোগ</a>
+</nav>
+
 <!-- lightbox -->
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="বড় ছবি">
   <div class="lb-top">
@@ -1034,9 +1130,25 @@
     });
   })();
 
+  // গ্যালারি বাছাই
+  (function () {
+    var btns = document.querySelectorAll("[data-filter]");
+    btns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        btns.forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+        var f = b.getAttribute("data-filter");
+        document.querySelectorAll(".g-item").forEach(function (it) {
+          it.hidden = f !== "all" && it.getAttribute("data-cat") !== f;
+          if (!it.hidden) it.classList.add("in");
+        });
+      });
+    });
+  })();
+
   // ফটোগ্যালারি লাইটবক্স
   (function () {
-    var items = Array.prototype.slice.call(document.querySelectorAll(".g-item"));
+    var allItems = Array.prototype.slice.call(document.querySelectorAll(".g-item"));
+    var items = allItems.slice();
     var lb = document.getElementById("lightbox");
     if (!items.length || !lb) return;
     var img = document.getElementById("lbImg");
@@ -1072,6 +1184,8 @@
       thumbBtns.forEach(function (b, j) { b.classList.toggle("active", j === idx); });
     }
     function open(i) {
+      items = allItems.filter(function (it) { return !it.hidden; });
+      i = items.indexOf(allItems[i]); if (i < 0) i = 0;
       lastFocus = document.activeElement;
       show(i);
       lb.classList.add("open");
