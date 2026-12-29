@@ -1,0 +1,1109 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="আলোর দিশারী ক্লাব, বাকখাইন, পটিয়া, চট্টগ্রাম। স্থাপিত ২০১২ ইংরেজি। অপসংস্কৃতিমুক্ত ও ভ্রাতৃত্ববোধ সম্পন্ন সমাজ প্রতিষ্ঠাই আমাদের লক্ষ্য। নোটিশ বোর্ড, ফটোগ্যালারি ও সদস্য তথ্য।" />
+<link rel="icon" type="image/png" href="assets/img-a942ca12f581.png" />
+<link rel="apple-touch-icon" href="assets/img-a942ca12f581.png" />
+<title>আলোর দিশারী ক্লাব — বাকখাইন, পটিয়া, চট্টগ্রাম</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --green:#0c4a34; --green-deep:#07301f; --green-soft:#e7f2ec;
+    --red:#c1272d; --amber:#e8a33d; --gold:#ffd98a;
+    --bg:#ffffff; --surface:#f4f7f5; --ink:#17231d; --muted:#52645a;
+    --line:#dce6df; --card:#ffffff; --board:#f3ead8; --paper:#fffdf6;
+    --shadow:0 18px 45px rgba(7,48,31,.14);
+    --shadow-sm:0 6px 24px rgba(7,48,31,.08);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --green:#7fc9a8; --green-deep:#0a2e20; --green-soft:#123527;
+      --bg:#0d1712; --surface:#122019; --ink:#edf5f0; --muted:#a9bcb1;
+      --line:#24382d; --card:#14241b; --board:#1c2a20; --paper:#182820;
+      --shadow:0 18px 45px rgba(0,0,0,.45);
+      --shadow-sm:0 6px 24px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth; scroll-padding-top:96px}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Hind Siliguri",system-ui,sans-serif;
+    font-size:17px; line-height:1.75;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  h1,h2,h3{font-family:"Noto Serif Bengali",serif; line-height:1.35; margin:0}
+  p{margin:0}
+  a{color:inherit}
+  img{display:block; max-width:100%}
+  button{font-family:inherit; cursor:pointer}
+  .wrap{width:min(1140px,100% - 40px); margin-inline:auto}
+
+  /* ---------- topbar ---------- */
+  .topbar{background:var(--green-deep); color:#cfe3d7; font-size:.92rem}
+  .topbar-in{display:flex; align-items:center; gap:16px; padding:7px 0; flex-wrap:wrap}
+  .topbar .tb-left{display:flex; gap:18px; flex-wrap:wrap; margin-right:auto}
+  .topbar .tb-item{display:inline-flex; align-items:center; gap:7px}
+  .topbar svg{width:15px; height:15px; stroke:var(--gold); flex:none}
+  .topbar a{color:var(--gold); text-decoration:none; font-weight:700; display:inline-flex; align-items:center; gap:7px; padding:4px 2px}
+  .topbar a svg{stroke:none; fill:var(--gold)}
+
+  /* ---------- nav ---------- */
+  .nav{
+    position:sticky; top:0; z-index:60;
+    background:color-mix(in srgb, var(--bg) 90%, transparent);
+    backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-in{display:flex; align-items:center; gap:14px; padding:10px 0}
+  .brand{display:flex; align-items:center; gap:11px; text-decoration:none; margin-right:auto; min-height:44px}
+  .brand-logo{
+    width:54px; height:54px; object-fit:contain; flex:none;
+    filter:drop-shadow(0 3px 8px rgba(7,48,31,.28));
+  }
+  .brand b{font-family:"Noto Serif Bengali",serif; font-size:1.14rem; line-height:1.25; display:block}
+  .brand small{color:var(--muted); font-size:.82rem; line-height:1.3; display:block}
+  .nav nav{display:flex; gap:2px}
+  .nav nav a{
+    text-decoration:none; font-weight:600; font-size:.99rem; white-space:nowrap;
+    padding:9px 12px; border-radius:999px; min-height:42px; display:inline-flex; align-items:center;
+  }
+  .nav nav a:hover{background:var(--green-soft); color:var(--green)}
+  .burger{
+    display:none; width:46px; height:46px; border-radius:12px; flex:none;
+    border:1.5px solid var(--line); background:var(--card); color:var(--ink);
+    align-items:center; justify-content:center;
+  }
+  .burger svg{width:24px; height:24px; stroke:currentColor}
+  .mobile-menu{display:none; border-top:1px solid var(--line); padding:10px 0 16px}
+  .mobile-menu.open{display:block}
+  .mobile-menu a{
+    display:flex; align-items:center; justify-content:space-between;
+    text-decoration:none; font-weight:600; font-size:1.05rem;
+    padding:13px 6px; border-bottom:1px solid var(--line); min-height:50px;
+  }
+  .mobile-menu a:last-child{border-bottom:none}
+  .mobile-menu a span{color:var(--muted)}
+
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:9px;
+    min-height:48px; padding:11px 24px; border-radius:999px;
+    font-weight:700; text-decoration:none; font-size:1rem; border:2px solid transparent;
+    transition:transform .15s ease, background .15s ease;
+  }
+  .btn:active{transform:scale(.98)}
+  .btn-fb{background:#1877f2; color:#fff}
+  .btn-fb:hover{background:#1466d4}
+  .btn-light{background:#fff; color:#07301f}
+  .btn-outline{border-color:rgba(255,255,255,.85); color:#fff}
+  .btn-outline:hover{background:rgba(255,255,255,.14)}
+  .btn-green{background:#0c4a34; color:#fff}
+  .btn-green:hover{background:#0a3d2b}
+  .btn-gold{background:var(--amber); color:#3a2403}
+  .btn-gold:hover{background:#d8942c}
+  .nav .btn{min-height:42px; padding:8px 18px}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative; isolation:isolate; color:#fff}
+  .hero-img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:-2}
+  .hero::after{
+    content:""; position:absolute; inset:0; z-index:-1;
+    background:linear-gradient(180deg, rgba(5,35,22,.38) 0%, rgba(5,35,22,.16) 36%, rgba(5,35,22,.86) 100%);
+  }
+  .hero-in{padding:54px 0 118px; max-width:780px}
+  .hero-logo{
+    width:clamp(132px,20vw,172px); height:auto; margin-bottom:24px;
+    filter:drop-shadow(0 14px 28px rgba(0,0,0,.5));
+  }
+  .hero .place{
+    display:inline-flex; align-items:center; gap:8px; flex-wrap:wrap;
+    background:rgba(7,48,31,.55); border:1px solid rgba(255,255,255,.35);
+    padding:6px 16px; border-radius:999px; font-weight:600; font-size:.95rem;
+    backdrop-filter:blur(6px);
+  }
+  .hero h1{font-size:clamp(2.6rem,7.5vw,4.5rem); font-weight:800; margin:22px 0 6px; text-shadow:0 3px 24px rgba(0,0,0,.45)}
+  .hero .est{font-size:1.1rem; font-weight:700; color:var(--gold); letter-spacing:.02em}
+  .hero .motto{
+    font-family:"Noto Serif Bengali",serif; font-size:clamp(1.25rem,3.4vw,1.7rem);
+    line-height:1.6; margin:18px 0 30px; max-width:650px; text-shadow:0 2px 14px rgba(0,0,0,.5);
+  }
+  .hero-cta{display:flex; gap:12px; flex-wrap:wrap}
+
+  /* ---------- notice ticker ---------- */
+  .ticker{background:var(--red); color:#fff; overflow:hidden; margin-top:40px}
+  .ticker-in{display:flex; align-items:stretch}
+  .ticker .t-label{
+    flex:none; display:flex; align-items:center; gap:8px;
+    background:rgba(0,0,0,.22); font-weight:700; padding:9px 18px; font-size:.98rem;
+  }
+  .ticker .t-label svg{width:18px; height:18px; stroke:#fff}
+  .ticker .t-track{overflow:hidden; display:flex; align-items:center; flex:1; min-width:0}
+  .ticker .t-move{
+    display:inline-flex; gap:56px; white-space:nowrap; padding-left:28px;
+    animation:ticker 34s linear infinite; font-weight:600;
+  }
+  .ticker:hover .t-move{animation-play-state:paused}
+  @keyframes ticker{from{transform:translateX(0)} to{transform:translateX(-50%)}}
+
+  /* ---------- quick cards ---------- */
+  .quick{position:relative; z-index:5; margin-top:-52px}
+  .quick-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:18px}
+  .qcard{
+    background:var(--card); border:1px solid var(--line); border-radius:20px;
+    padding:24px 22px; text-decoration:none; box-shadow:var(--shadow);
+    display:flex; flex-direction:column; gap:6px; min-height:148px;
+    transition:transform .18s ease, border-color .18s ease;
+  }
+  .qcard:hover{transform:translateY(-4px); border-color:var(--green)}
+  .qcard .q-ico{
+    width:50px; height:50px; border-radius:15px; display:grid; place-items:center;
+    background:var(--green-soft); margin-bottom:8px;
+  }
+  .qcard .q-ico svg{width:26px; height:26px; stroke:var(--green)}
+  .qcard b{font-family:"Noto Serif Bengali",serif; font-size:1.16rem; line-height:1.4}
+  .qcard span{color:var(--muted); font-size:.94rem; line-height:1.55}
+
+  /* ---------- sections ---------- */
+  section{padding:80px 0}
+  .sec-head{max-width:700px; margin-bottom:40px}
+  .sec-head.center{margin-inline:auto; text-align:center}
+  .sec-head .tag{
+    display:inline-flex; align-items:center; gap:9px;
+    color:var(--red); font-weight:700; font-size:.95rem; letter-spacing:.05em;
+  }
+  .sec-head .tag::before{content:""; width:26px; height:2.5px; background:var(--red); border-radius:2px}
+  .sec-head.center .tag::after{content:""; width:26px; height:2.5px; background:var(--red); border-radius:2px}
+  .sec-head h2{font-size:clamp(1.85rem,4.5vw,2.55rem); font-weight:800; margin:10px 0 12px}
+  .sec-head p{color:var(--muted)}
+
+  .about{display:grid; grid-template-columns:1.05fr .95fr; gap:52px; align-items:center}
+  .about figure{margin:0}
+  .about img{border-radius:22px; box-shadow:var(--shadow); aspect-ratio:4/3; object-fit:cover; width:100%}
+  .about figcaption{color:var(--muted); font-size:.9rem; margin-top:12px; text-align:center}
+  .about .body p + p{margin-top:16px}
+  .about .body > p{color:var(--muted)}
+  .about .body strong{color:var(--ink)}
+  .years{
+    margin-top:26px; display:flex; align-items:center; gap:18px;
+    background:var(--green-soft); border-radius:18px; padding:20px 24px;
+  }
+  .years .num{font-family:"Noto Serif Bengali",serif; font-size:2.6rem; font-weight:800; color:var(--green); line-height:1}
+  .years .lbl{font-weight:600; line-height:1.5}
+  .years .lbl small{display:block; color:var(--muted); font-weight:400}
+
+  /* ---------- pillars ---------- */
+  .pillars-sec{background:var(--surface)}
+  .quote{
+    font-family:"Noto Serif Bengali",serif; text-align:center;
+    font-size:clamp(1.5rem,4.2vw,2.3rem); font-weight:700; line-height:1.65;
+    max-width:860px; margin:0 auto 52px;
+  }
+  .quote .hl{color:var(--red)}
+  .quote .hl2{color:var(--green)}
+  .pillars{display:grid; grid-template-columns:repeat(3,1fr); gap:22px}
+  .pillar{
+    background:var(--card); border:1px solid var(--line); border-radius:22px;
+    padding:32px 28px; box-shadow:var(--shadow-sm);
+  }
+  .pillar .ico{
+    width:58px; height:58px; border-radius:18px; display:grid; place-items:center;
+    background:var(--green-soft); margin-bottom:18px;
+  }
+  .pillar .ico svg{width:30px; height:30px; stroke:var(--green)}
+  .pillar h3{font-size:1.32rem; font-weight:700; margin-bottom:10px}
+  .pillar p{color:var(--muted)}
+</style>
+<style>
+  /* ---------- notice board ---------- */
+  .board{
+    border-radius:26px; overflow:hidden; box-shadow:var(--shadow);
+    border:1px solid var(--line); background:var(--board);
+  }
+  .board-head{
+    background:linear-gradient(90deg,#07301f,#0c4a34); color:#eaf4ee;
+    display:flex; align-items:center; gap:16px; flex-wrap:wrap;
+    padding:20px 28px;
+  }
+  .board-head .board-logo{
+    width:58px; height:58px; object-fit:contain; flex:none;
+    background:#fff; border-radius:50%; padding:2px;
+    box-shadow:0 6px 18px rgba(0,0,0,.3);
+  }
+  .board-head h3{font-size:1.45rem; font-weight:800; line-height:1.35}
+  .board-head p{color:#bcd6c6; font-size:.95rem; line-height:1.5}
+  .board-head .b-live{
+    margin-left:auto; display:inline-flex; align-items:center; gap:8px;
+    background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.3);
+    padding:7px 15px; border-radius:999px; font-weight:700; font-size:.92rem;
+  }
+  .board-head .b-live i{width:9px; height:9px; border-radius:50%; background:#5ee08a; flex:none}
+  .board-body{padding:34px 30px 38px}
+  .notices{display:grid; grid-template-columns:repeat(2,1fr); gap:24px}
+  .notice{
+    position:relative; background:var(--paper); border:1px solid var(--line);
+    border-radius:8px; padding:28px 26px 24px; box-shadow:0 10px 26px rgba(7,48,31,.12);
+  }
+  .notice:nth-child(odd){transform:rotate(-.5deg)}
+  .notice:nth-child(even){transform:rotate(.5deg)}
+  .notice::before{
+    content:""; position:absolute; top:-11px; left:50%; transform:translateX(-50%);
+    width:22px; height:22px; border-radius:50%;
+    background:radial-gradient(circle at 35% 32%, #ff8a8a, var(--red) 62%, #8f1a1f);
+    box-shadow:0 3px 7px rgba(0,0,0,.3); border:2px solid rgba(255,255,255,.85);
+  }
+  .notice .n-meta{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:12px}
+  .chip{
+    display:inline-flex; align-items:center; padding:3px 13px; border-radius:999px;
+    font-size:.86rem; font-weight:700; line-height:1.6;
+  }
+  .chip-red{background:#fbe7e7; color:#a01e24}
+  .chip-green{background:var(--green-soft); color:var(--green)}
+  .chip-amber{background:#fdf0d8; color:#8a5a0d}
+  @media (prefers-color-scheme: dark){
+    .chip-red{background:#3d1a1c; color:#ff9d9d}
+    .chip-amber{background:#3a2c12; color:#ffd98a}
+  }
+  .notice .n-kind{color:var(--muted); font-size:.9rem; font-weight:600}
+  .notice h3{font-size:1.28rem; font-weight:700; margin-bottom:9px}
+  .notice p{color:var(--muted)}
+  .notice .n-link{
+    display:inline-flex; align-items:center; gap:7px; margin-top:16px;
+    color:var(--green); font-weight:700; text-decoration:none; padding:6px 2px; min-height:40px;
+  }
+  .notice .n-link:hover{text-decoration:underline}
+  .board-foot{
+    margin-top:28px; display:flex; align-items:center; gap:14px; flex-wrap:wrap;
+    background:var(--card); border:1px dashed var(--green); border-radius:16px; padding:18px 22px;
+  }
+  .board-foot p{color:var(--muted); margin-right:auto}
+  .board-foot b{color:var(--ink)}
+
+  /* ---------- gallery ---------- */
+  .gallery-sec{background:var(--surface)}
+  .gallery{display:grid; grid-template-columns:repeat(3,1fr); gap:20px}
+  .g-item{
+    position:relative; border:none; padding:0; border-radius:20px; overflow:hidden;
+    aspect-ratio:4/3; background:var(--green-deep); text-align:left; width:100%;
+    box-shadow:var(--shadow-sm);
+  }
+  .g-item img{width:100%; height:100%; object-fit:cover; transition:transform .45s ease}
+  .g-item:hover img,.g-item:focus-visible img{transform:scale(1.06)}
+  .g-item .g-cap{
+    position:absolute; inset:auto 0 0 0; color:#fff; padding:38px 20px 16px;
+    background:linear-gradient(180deg,transparent,rgba(4,28,17,.85));
+    display:flex; align-items:flex-end; justify-content:space-between; gap:12px;
+  }
+  .g-item .g-cap b{font-family:"Noto Serif Bengali",serif; font-size:1.12rem; line-height:1.4; display:block}
+  .g-item .g-cap span{font-size:.9rem; color:#cfe3d7; line-height:1.45; display:block}
+  .g-item .g-zoom{
+    flex:none; width:38px; height:38px; border-radius:50%;
+    background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.5);
+    display:grid; place-items:center; backdrop-filter:blur(4px);
+  }
+  .g-item .g-zoom svg{width:18px; height:18px; stroke:#fff}
+  .gallery-note{text-align:center; color:var(--muted); margin-top:26px; font-size:.96rem}
+
+  /* lightbox */
+  .lightbox{
+    position:fixed; inset:0; z-index:100; display:none;
+    background:rgba(3,18,11,.985); color:#fff;
+    padding:max(env(safe-area-inset-top,0px),16px) 16px max(env(safe-area-inset-bottom,0px),16px);
+  }
+  .lightbox.open{display:flex; flex-direction:column}
+  .lb-top{display:flex; align-items:center; gap:14px; padding:6px 2px 14px}
+  .lb-count{font-weight:700; background:rgba(255,255,255,.14); padding:4px 15px; border-radius:999px}
+  .lb-close{
+    margin-left:auto; width:48px; height:48px; border-radius:50%; flex:none;
+    border:1px solid rgba(255,255,255,.45); background:rgba(255,255,255,.1); color:#fff;
+    display:grid; place-items:center; font-size:1.35rem; line-height:1;
+  }
+  .lb-stage{flex:1; display:flex; align-items:center; justify-content:center; gap:12px; min-height:0}
+  .lb-stage figure{margin:0; max-width:min(980px,100%); text-align:center}
+  .lb-stage img{max-width:100%; max-height:calc(100dvh - 210px); width:auto; margin-inline:auto; border-radius:16px; object-fit:contain}
+  .lb-stage figcaption{margin-top:14px; font-family:"Noto Serif Bengali",serif; font-size:1.15rem}
+  .lb-stage figcaption span{display:block; font-family:"Hind Siliguri",sans-serif; font-size:.95rem; color:#bcd6c6}
+  .lb-arrow{
+    flex:none; width:52px; height:52px; border-radius:50%;
+    border:1px solid rgba(255,255,255,.45); background:rgba(255,255,255,.1); color:#fff;
+    display:grid; place-items:center;
+  }
+  .lb-arrow svg{width:24px; height:24px; stroke:#fff}
+  .lb-thumbs{display:flex; gap:10px; justify-content:center; padding-top:16px; flex-wrap:wrap}
+  .lb-thumbs button{
+    width:64px; height:48px; border-radius:10px; overflow:hidden; padding:0;
+    border:2.5px solid transparent; background:none; opacity:.55;
+  }
+  .lb-thumbs button.active{border-color:var(--gold); opacity:1}
+  .lb-thumbs img{width:100%; height:100%; object-fit:cover}
+
+  /* ---------- members ---------- */
+  .members-sec{background:var(--green-deep); color:#eaf4ee; position:relative; overflow:hidden}
+  .members-sec::before{
+    content:""; position:absolute; width:560px; height:560px; border-radius:50%;
+    background:radial-gradient(circle, rgba(232,163,61,.3), transparent 65%);
+    top:-260px; left:-160px; pointer-events:none;
+  }
+  .members-in{position:relative}
+  .members-sec .sec-head p{color:#bcd6c6}
+  .members-sec .sec-head .tag{color:var(--gold)}
+  .members-sec .sec-head .tag::before,.members-sec .sec-head .tag::after{background:var(--gold)}
+  .stat-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:20px}
+  .stat{
+    background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.18);
+    border-radius:20px; padding:28px 24px; backdrop-filter:blur(5px);
+  }
+  .stat .s-ico{
+    width:50px; height:50px; border-radius:15px; display:grid; place-items:center;
+    background:rgba(255,217,138,.15); border:1px solid rgba(255,217,138,.4); margin-bottom:16px;
+  }
+  .stat .s-ico svg{width:26px; height:26px; stroke:var(--gold)}
+  .stat .s-num{font-family:"Noto Serif Bengali",serif; font-size:2.15rem; font-weight:800; line-height:1.25; color:#fff}
+  .stat .s-num.soon{font-size:1.45rem; color:var(--gold); padding:7px 0 8px}
+  .stat .s-lbl{font-weight:700; margin-top:4px}
+  .stat .s-sub{color:#a9c6b5; font-size:.92rem; line-height:1.55}
+  .join-bar{
+    margin-top:26px; display:flex; align-items:center; gap:20px; flex-wrap:wrap;
+    background:rgba(255,255,255,.06); border:1px dashed rgba(255,217,138,.55);
+    border-radius:20px; padding:24px 28px;
+  }
+  .join-bar h3{font-size:1.3rem; font-weight:700}
+  .join-bar p{color:#bcd6c6; max-width:640px}
+  .join-bar .btn{margin-left:auto; flex:none}
+
+  /* ---------- pledge ---------- */
+  .pledge{display:grid; grid-template-columns:.9fr 1.1fr; gap:52px; align-items:start}
+  .pledge ul{list-style:none; margin:0; padding:0; display:grid; gap:14px}
+  .pledge li{
+    display:flex; gap:16px; align-items:flex-start;
+    background:var(--surface); border:1px solid var(--line);
+    border-radius:18px; padding:20px 22px;
+  }
+  .pledge .tick{
+    flex:none; width:34px; height:34px; border-radius:50%;
+    background:#0c4a34; display:grid; place-items:center; margin-top:2px;
+  }
+  .pledge .tick svg{width:17px; height:17px; stroke:#fff}
+  .pledge li b{display:block; font-size:1.06rem}
+  .pledge li span{color:var(--muted)}
+
+  /* ---------- contact ---------- */
+  .contact-sec{background:var(--surface)}
+  .contact-in{display:grid; grid-template-columns:1.1fr .9fr; gap:48px; align-items:center}
+  .contact-sec h2{font-size:clamp(1.9rem,4.5vw,2.6rem); font-weight:800; margin-bottom:14px}
+  .contact-sec .lead{color:var(--muted); max-width:540px}
+  .contact-card{
+    background:var(--card); border:1px solid var(--line); border-radius:22px;
+    padding:30px 28px; box-shadow:var(--shadow-sm);
+  }
+  .contact-card .row{display:flex; gap:14px; align-items:flex-start; padding:13px 0; border-bottom:1px solid var(--line)}
+  .contact-card .row:first-child{padding-top:0}
+  .contact-card .row:last-of-type{border-bottom:none}
+  .contact-card .row svg{width:24px; height:24px; stroke:var(--green); flex:none; margin-top:4px}
+  .contact-card .row b{display:block; line-height:1.5}
+  .contact-card .row span{color:var(--muted); font-size:.95rem}
+  .contact-card .btn{width:100%; margin-top:20px}
+
+  /* ---------- footer ---------- */
+  footer{background:var(--green-deep); color:#a9c6b5}
+  .foot-grid{display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:44px; padding:56px 0 40px}
+  footer .f-logo{
+    width:94px; height:94px; object-fit:contain; margin-bottom:16px;
+    filter:drop-shadow(0 8px 20px rgba(0,0,0,.4));
+  }
+  footer .f-brand b{color:#fff; font-family:"Noto Serif Bengali",serif; font-size:1.35rem; display:block; margin-bottom:10px}
+  footer .f-brand p{max-width:380px; line-height:1.7}
+  footer h3{color:#fff; font-size:1.12rem; font-weight:700; margin-bottom:16px}
+  footer ul{list-style:none; margin:0; padding:0; display:grid; gap:4px}
+  footer ul a{text-decoration:none; display:inline-block; padding:6px 2px; min-height:38px}
+  footer ul a:hover{color:var(--gold)}
+  footer .f-contact p{padding:5px 0}
+  footer .f-contact b{color:#eaf4ee}
+  .foot-bar{border-top:1px solid rgba(255,255,255,.15); padding:20px 0 26px; font-size:.94rem}
+  .foot-bar-in{display:flex; gap:12px; flex-wrap:wrap; align-items:center; justify-content:space-between}
+  .foot-bar a{color:var(--gold); text-decoration:none; font-weight:700; padding:6px 2px}
+
+  /* back to top */
+  .to-top{
+    position:fixed; right:18px; z-index:70;
+    bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 18px);
+    width:52px; height:52px; border-radius:50%; border:none;
+    background:#0c4a34; color:#fff; display:none; place-items:center;
+    box-shadow:0 12px 28px rgba(7,48,31,.35);
+  }
+  .to-top.show{display:grid}
+  .to-top svg{width:24px; height:24px; stroke:#fff}
+
+  .reveal{opacity:0; transform:translateY(18px); transition:opacity .6s ease, transform .6s ease}
+  .reveal.in{opacity:1; transform:none}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    .reveal{opacity:1; transform:none; transition:none}
+    .ticker .t-move{animation:none}
+    .g-item img{transition:none}
+  }
+
+  @media (max-width:1020px){
+    .nav nav{display:none}
+    .burger{display:inline-flex}
+    .stat-grid{grid-template-columns:repeat(2,1fr)}
+    .gallery{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (max-width:860px){
+    section{padding:58px 0}
+    .about,.pledge,.contact-in{grid-template-columns:1fr; gap:34px}
+    .pillars{grid-template-columns:1fr}
+    .notices{grid-template-columns:1fr}
+    .quick-grid{grid-template-columns:repeat(2,1fr); gap:14px}
+    .qcard{min-height:0; padding:20px 18px}
+    .hero-in{padding:42px 0 104px}
+    .hero-logo{width:124px; margin-bottom:20px}
+    .board-body{padding:30px 18px 30px}
+    .board-head{padding:18px 20px}
+    .board-head .b-live{margin-left:0}
+    .foot-grid{grid-template-columns:1fr; gap:32px; padding:46px 0 32px}
+    .join-bar .btn{margin-left:0; width:100%}
+    .topbar .tb-hide{display:none}
+    .lb-arrow{width:44px; height:44px; position:absolute; top:50%; transform:translateY(-50%); z-index:2; background:rgba(3,18,11,.55)}
+    #lbPrev{left:2px} #lbNext{right:2px}
+    .lb-stage{gap:0; position:relative}
+    .lb-stage figure{width:100%}
+  }
+  @media (max-width:480px){
+    .gallery{gap:12px}
+    .g-item{border-radius:14px}
+    .g-item .g-cap{padding:26px 13px 11px}
+    .g-item .g-cap b{font-size:.98rem}
+    .g-item .g-cap span span{display:none}
+    .g-item .g-zoom{display:none}
+    .stat-grid{grid-template-columns:1fr 1fr; gap:13px}
+    .stat{padding:20px 17px}
+    .stat .s-num{font-size:1.7rem}
+    .stat .s-num.soon{font-size:1.18rem}
+    .nav .btn{display:none}
+  }
+</style>
+</head>
+<body>
+<!-- topbar -->
+<div class="topbar">
+  <div class="wrap topbar-in">
+    <div class="tb-left">
+      <span class="tb-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
+        বাকখাইন, পটিয়া, চট্টগ্রাম
+      </span>
+      <span class="tb-item tb-hide">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+        স্থাপিত: ২০১২ ইংরেজি
+      </span>
+    </div>
+    <a href="https://www.facebook.com/share/1CQmRtoWJP/" target="_blank" rel="noopener">
+      <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5Z"/></svg>
+      ফেসবুক পেজ
+    </a>
+  </div>
+</div>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="আলোর দিশারী ক্লাব — হোম">
+      <img class="brand-logo" src="assets/img-a942ca12f581.png" alt="" width="512" height="512" />
+      <span>
+        <b>আলোর দিশারী ক্লাব</b>
+        <small>বাকখাইন, পটিয়া, চট্টগ্রাম</small>
+      </span>
+    </a>
+    <nav aria-label="মূল মেনু">
+      <a href="#porichiti">পরিচিতি</a>
+      <a href="#lokkho">লক্ষ্য</a>
+      <a href="#notice">নোটিশ বোর্ড</a>
+      <a href="#gallery">ফটোগ্যালারি</a>
+      <a href="#members">সদস্য</a>
+      <a href="#jogajog">যোগাযোগ</a>
+    </nav>
+    <a class="btn btn-fb" href="https://www.facebook.com/share/1CQmRtoWJP/" target="_blank" rel="noopener">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5Z"/></svg>
+      ফেসবুক
+    </a>
+    <button class="burger" id="burger" aria-label="মেনু খুলুন" aria-expanded="false" aria-controls="mobileMenu">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+  <div class="wrap">
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#porichiti">পরিচিতি <span>›</span></a>
+      <a href="#lokkho">লক্ষ্য ও উদ্দেশ্য <span>›</span></a>
+      <a href="#notice">নোটিশ বোর্ড <span>›</span></a>
+      <a href="#gallery">ফটোগ্যালারি <span>›</span></a>
+      <a href="#members">সদস্য <span>›</span></a>
+      <a href="#ongikar">আমাদের অঙ্গীকার <span>›</span></a>
+      <a href="#jogajog">যোগাযোগ <span>›</span></a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <div class="hero">
+    <img class="hero-img" src="assets/img-97e3b33702e3.jpg" alt="ভোরের আলোয় সবুজ গ্রাম, মেঠোপথ ধরে ক্লাবঘরের দিকে হেঁটে যাচ্ছে কয়েকজন তরুণ" />
+    <div class="wrap hero-in">
+      <img class="hero-logo" src="assets/img-a942ca12f581.png" alt="আলোর দিশারী ক্লাবের লোগো — শিক্ষা, সততা, শৃঙ্খলা, সহযোগিতা ও উন্নয়ন; স্থাপিত ২০১২ ইং, বাকখাইন, পটিয়া, চট্টগ্রাম" width="512" height="512" />
+      <span class="place">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
+        বাকখাইন &nbsp;•&nbsp; পটিয়া &nbsp;•&nbsp; চট্টগ্রাম
+      </span>
+      <h1>আলোর দিশারী ক্লাব</h1>
+      <p class="est">স্থাপিত: ২০১২ ইংরেজি</p>
+      <p class="motto">“অপসংস্কৃতিমুক্ত ও ভ্রাতৃত্ববোধ সম্পন্ন সমাজ প্রতিষ্ঠাই আমাদের লক্ষ্য।”</p>
+      <div class="hero-cta">
+        <a class="btn btn-gold" href="#notice">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11v3l13 5V5L4 11Z"/><path d="M7 14v4a2 2 0 0 0 4 0v-2.5"/></svg>
+          নোটিশ বোর্ড দেখুন
+        </a>
+        <a class="btn btn-outline" href="#gallery">ফটোগ্যালারি</a>
+        <a class="btn btn-fb" href="https://www.facebook.com/share/1CQmRtoWJP/" target="_blank" rel="noopener">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5Z"/></svg>
+          ফেসবুকে যুক্ত হোন
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- quick cards -->
+  <div class="wrap quick">
+    <div class="quick-grid">
+      <a class="qcard" href="#notice">
+        <span class="q-ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3.5" width="16" height="17" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span>
+        <b>নোটিশ বোর্ড</b>
+        <span>ক্লাবের ঘোষণা ও গুরুত্বপূর্ণ তথ্য এক জায়গায়</span>
+      </a>
+      <a class="qcard" href="#gallery">
+        <span class="q-ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="m5 17 4.5-4 3 2.6L16 12l3 3.2"/></svg></span>
+        <b>ফটোগ্যালারি</b>
+        <span>আমাদের গ্রাম ও মিলনমেলার ছবির সংগ্রহ</span>
+      </a>
+      <a class="qcard" href="#members">
+        <span class="q-ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19.5c.6-3 2.8-4.5 5.5-4.5s4.9 1.5 5.5 4.5"/><circle cx="17" cy="9.5" r="2.6"/><path d="M16.2 15.2c2.3.2 3.9 1.6 4.4 4.3"/></svg></span>
+        <b>সদস্য</b>
+        <span>সদস্য সংখ্যা ও কমিটির তথ্য</span>
+      </a>
+      <a class="qcard" href="#jogajog">
+        <span class="q-ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5Z"/></svg></span>
+        <b>যোগাযোগ</b>
+        <span>ঠিকানা ও ফেসবুক মেসেঞ্জারে যোগাযোগ</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- notice ticker -->
+  <div class="ticker" aria-label="সর্বশেষ ঘোষণা">
+    <div class="ticker-in">
+      <span class="t-label">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11v3l13 5V5L4 11Z"/><path d="M7 14v4a2 2 0 0 0 4 0v-2.5"/></svg>
+        ঘোষণা
+      </span>
+      <div class="t-track">
+        <div class="t-move" id="tickerMove">
+          <span>আলোর দিশারী ক্লাবের অফিসিয়াল ওয়েবসাইটে স্বাগতম</span>
+          <span>অপসংস্কৃতিমুক্ত ও ভ্রাতৃত্ববোধ সম্পন্ন সমাজ প্রতিষ্ঠাই আমাদের লক্ষ্য</span>
+          <span>ক্লাবের সকল খবর ও আপডেট পেতে ফেসবুক পেজে যুক্ত থাকুন</span>
+          <span>যেকোনো প্রয়োজনে ফেসবুক মেসেঞ্জারে আমাদের মেসেজ পাঠান</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- পরিচিতি -->
+  <section id="porichiti">
+    <div class="wrap about">
+      <div class="body reveal">
+        <div class="sec-head" style="margin-bottom:20px">
+          <p class="tag">পরিচিতি</p>
+          <h2>আলোর পথে একসাথে</h2>
+        </div>
+        <p><strong>আলোর দিশারী ক্লাব</strong> চট্টগ্রামের পটিয়া উপজেলার বাকখাইন গ্রামের একটি সামাজিক সংগঠন। <strong>২০১২ ইংরেজি সালে</strong> প্রতিষ্ঠার পর থেকে ক্লাবটি একটাই লক্ষ্য নিয়ে এগিয়ে চলেছে — অপসংস্কৃতিমুক্ত ও ভ্রাতৃত্ববোধ সম্পন্ন একটি সমাজ গড়ে তোলা।</p>
+        <p>নামের মধ্যেই ক্লাবের পরিচয় লুকিয়ে আছে। “আলোর দিশারী” মানে যে আলোর দিশা দেখায় — অন্ধকার থেকে আলোর পথে, বিভেদ থেকে ভ্রাতৃত্বের পথে। গ্রামের মানুষের মধ্যে সৌহার্দ্য, সম্মান আর একতার বন্ধন দৃঢ় করাই এই ক্লাবের প্রাণ।</p>
+        <div class="years">
+          <span class="num" data-years>১৪</span>
+          <span class="lbl">বছরের পথচলা
+            <small>২০১২ সাল থেকে আজ পর্যন্ত</small>
+          </span>
+        </div>
+      </div>
+      <figure class="reveal">
+        <img src="assets/img-44512378a807.jpg" alt="বটগাছের ছায়ায় বসে আড্ডা ও আলোচনায় গ্রামের প্রবীণ ও তরুণরা" loading="lazy" />
+        <figcaption>প্রবীণ আর তরুণের মিলনেই গড়ে ওঠে ভ্রাতৃত্বের বন্ধন</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- লক্ষ্য ও উদ্দেশ্য -->
+  <section id="lokkho" class="pillars-sec">
+    <div class="wrap">
+      <div class="sec-head center reveal">
+        <p class="tag">লক্ষ্য ও উদ্দেশ্য</p>
+        <h2>আমরা যে সমাজ গড়তে চাই</h2>
+      </div>
+      <p class="quote reveal">“<span class="hl">অপসংস্কৃতিমুক্ত</span> ও <span class="hl2">ভ্রাতৃত্ববোধ</span> সম্পন্ন সমাজ প্রতিষ্ঠাই আমাদের লক্ষ্য।”</p>
+      <div class="pillars">
+        <article class="pillar reveal">
+          <div class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.4"/></svg>
+          </div>
+          <h3>অপসংস্কৃতিমুক্ত সমাজ</h3>
+          <p>সমাজকে ক্ষতিকর ও অসুস্থ সংস্কৃতির প্রভাব থেকে মুক্ত রাখা এবং সুস্থ, সুন্দর মূল্যবোধের চর্চা গড়ে তোলাই আমাদের প্রথম লক্ষ্য।</p>
+        </article>
+        <article class="pillar reveal">
+          <div class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5S4 15.5 4 9.8A4.6 4.6 0 0 1 12 6.6a4.6 4.6 0 0 1 8 3.2c0 5.7-8 10.7-8 10.7Z"/></svg>
+          </div>
+          <h3>ভ্রাতৃত্ববোধ</h3>
+          <p>ধর্ম-বর্ণ, ধনী-গরিব নির্বিশেষে সবার মধ্যে ভাই-ভাই সম্পর্ক, পারস্পরিক সম্মান আর ভালোবাসার বন্ধন তৈরি করাই আমাদের অঙ্গীকার।</p>
+        </article>
+        <article class="pillar reveal">
+          <div class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21h6M10 17.5h4M12 3a6 6 0 0 1 3.5 10.9c-.6.4-1 1-1 1.6h-5c0-.6-.4-1.2-1-1.6A6 6 0 0 1 12 3Z"/></svg>
+          </div>
+          <h3>আলোর দিশা</h3>
+          <p>নামের মতোই আমরা হতে চাই আলোর দিশারী — বিশেষ করে তরুণ প্রজন্মকে সঠিক পথ, সঠিক চিন্তা আর সঠিক আদর্শের দিকে এগিয়ে নেওয়ার সঙ্গী।</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- নোটিশ বোর্ড -->
+  <section id="notice">
+    <div class="wrap">
+      <div class="sec-head center reveal">
+        <p class="tag">নোটিশ বোর্ড</p>
+        <h2>ঘোষণা ও গুরুত্বপূর্ণ তথ্য</h2>
+        <p>ক্লাবের সকল ঘোষণা, অনুরোধ ও জরুরি তথ্য এখানেই প্রকাশ করা হয়। নিয়মিত চোখ রাখুন এই বোর্ডে।</p>
+      </div>
+
+      <div class="board reveal">
+        <div class="board-head">
+          <img class="board-logo" src="assets/img-a942ca12f581.png" alt="" width="512" height="512" loading="lazy" />
+          <div>
+            <h3>আলোর দিশারী ক্লাব — নোটিশ বোর্ড</h3>
+            <p>বাকখাইন, পটিয়া, চট্টগ্রাম &nbsp;•&nbsp; স্থাপিত ২০১২ ইংরেজি</p>
+          </div>
+          <span class="b-live"><i aria-hidden="true"></i> বোর্ড চালু আছে</span>
+        </div>
+
+        <div class="board-body">
+          <div class="notices">
+            <article class="notice">
+              <div class="n-meta">
+                <span class="chip chip-red">ঘোষণা</span>
+                <span class="n-kind">স্থায়ী নোটিশ</span>
+              </div>
+              <h3>ক্লাবের সকল খবর ফেসবুক পেজে</h3>
+              <p>আলোর দিশারী ক্লাবের আয়োজন, খবর ও সকল আপডেট সবার আগে আমাদের ফেসবুক পেজে প্রকাশ করা হয়। কোনো খবর যাতে মিস না হয়, পেজটি ফলো করে যুক্ত থাকুন।</p>
+              <a class="n-link" href="https://www.facebook.com/share/1CQmRtoWJP/" target="_blank" rel="noopener">ফেসবুক পেজে যান →</a>
+            </article>
+
+            <article class="notice">
+              <div class="n-meta">
+                <span class="chip chip-green">আমাদের লক্ষ্য</span>
+                <span class="n-kind">স্থায়ী নোটিশ</span>
+              </div>
+              <h3>অপসংস্কৃতিমুক্ত, ভ্রাতৃত্ববোধ সম্পন্ন সমাজ</h3>
+              <p>“অপসংস্কৃতিমুক্ত ও ভ্রাতৃত্ববোধ সম্পন্ন সমাজ প্রতিষ্ঠাই আমাদের লক্ষ্য।” ২০১২ সাল থেকে এই একটাই লক্ষ্য নিয়ে আলোর দিশারী ক্লাব এগিয়ে চলেছে।</p>
+              <a class="n-link" href="#lokkho">লক্ষ্য ও উদ্দেশ্য পড়ুন →</a>
+            </article>
+
+            <article class="notice">
+              <div class="n-meta">
+                <span class="chip chip-amber">অনুরোধ</span>
+                <span class="n-kind">স্থায়ী নোটিশ</span>
+              </div>
+              <h3>যোগাযোগের মাধ্যম</h3>
+              <p>ক্লাব সংক্রান্ত যেকোনো প্রয়োজনে, মতামত বা পরামর্শ জানাতে ফেসবুক মেসেঞ্জারে আমাদের মেসেজ পাঠান। আপনার মেসেজের উত্তর দেওয়া হবে ইনশাআল্লাহ।</p>
+              <a class="n-link" href="https://www.facebook.com/share/1CQmRtoWJP/" target="_blank" rel="noopener">মেসেজ পাঠান →</a>
+            </article>
+
+            <article class="notice">
+              <div class="n-meta">
+                <span class="chip chip-green">তথ্য</span>
+                <span class="n-kind">স্থায়ী নোটিশ</span>
+              </div>
+              <h3>পরবর্তী নোটিশ এই বোর্ডেই আসবে</h3>
+              <p>ক্লাবের পরবর্তী সভা, আয়োজন ও যেকোনো নতুন ঘোষণা এই নোটিশ বোর্ডে প্রকাশ করা হবে। নতুন নোটিশ এলে এখানেই সবার আগে দেখতে পাবেন।</p>
+              <a class="n-link" href="#gallery">ফটোগ্যালারি দেখুন →</a>
+            </article>
+          </div>
+
+          <div class="board-foot">
+            <p><b>নতুন নোটিশ দিতে চান?</b> ক্লাবের পক্ষ থেকে কোনো ঘোষণা প্রকাশের প্রয়োজন হলে ফেসবুক মেসেঞ্জারে জানান, বোর্ডে তুলে দেওয়া হবে।</p>
+            <a class="btn btn-green" href="https://www.facebook.com/share/1CQmRtoWJP/" target="_blank" rel="noopener">মেসেঞ্জারে জানান</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ফটোগ্যালারি -->
+  <section id="gallery" class="gallery-sec">
+    <div class="wrap">
+      <div class="sec-head center reveal">
+        <p class="tag">ফটোগ্যালারি</p>
+        <h2>ছবিতে আমাদের গ্রাম ও মিলন</h2>
+        <p>যেকোনো ছবিতে চাপ দিলে বড় করে দেখা যাবে। তীর চিহ্ন দিয়ে আগের-পরের ছবিতে যাওয়া যাবে।</p>
+      </div>
+
+      <div class="gallery" id="galleryGrid">
+        <button type="button" class="g-item reveal" data-title="ক্লাবঘরের পথে" data-sub="ভোরের আলোয় আমাদের গ্রাম, বাকখাইন">
+          <img src="assets/img-97e3b33702e3.jpg" alt="ভোরের আলোয় সবুজ গ্রাম ও ক্লাবঘরের দিকে মেঠোপথ" loading="lazy" />
+          <span class="g-cap"><span><b>ক্লাবঘরের পথে</b><span>ভোরের আলোয় আমাদের গ্রাম</span></span>
+          <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
+        </button>
+        <button type="button" class="g-item reveal" data-title="বটতলার আড্ডা" data-sub="প্রবীণ আর তরুণের মিলন">
+          <img src="assets/img-44512378a807.jpg" alt="বটগাছের ছায়ায় প্রবীণ ও তরুণদের আড্ডা" loading="lazy" />
+          <span class="g-cap"><span><b>বটতলার আড্ডা</b><span>প্রবীণ আর তরুণের মিলন</span></span>
+          <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
+        </button>
+        <button type="button" class="g-item reveal" data-title="খেলার মাঠে তরুণরা" data-sub="বিকেলের ফুটবল, সবার আনন্দ">
+          <img src="assets/img-422afa57d20f.jpg" alt="গ্রামের মাঠে তরুণদের ফুটবল খেলা" loading="lazy" />
+          <span class="g-cap"><span><b>খেলার মাঠে তরুণরা</b><span>বিকেলের ফুটবল, সবার আনন্দ</span></span>
+          <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
+        </button>
+        <button type="button" class="g-item reveal" data-title="সবুজের যত্নে সবাই" data-sub="একসাথে গাছ লাগানো, একসাথে বেড়ে ওঠা">
+          <img src="assets/img-e11763b4b9a7.jpg" alt="গ্রামের পথে সবাই মিলে গাছের চারা লাগাচ্ছে" loading="lazy" />
+          <span class="g-cap"><span><b>সবুজের যত্নে সবাই</b><span>একসাথে গাছ লাগানো</span></span>
+          <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
+        </button>
+        <button type="button" class="g-item reveal" data-title="বইয়ের আলোয় শিশুরা" data-sub="জ্ঞানই আলো, বইই তার দিশা">
+          <img src="assets/img-5acb959eb6e1.jpg" alt="বটগাছের নিচে বসে বই পড়ছে শিশুরা" loading="lazy" />
+          <span class="g-cap"><span><b>বইয়ের আলোয় শিশুরা</b><span>জ্ঞানই আলো, বইই তার দিশা</span></span>
+          <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
+        </button>
+        <button type="button" class="g-item reveal" data-title="সন্ধ্যার মিলনমেলা" data-sub="হারিকেনের আলোয় সবার একসাথে বসা">
+          <img src="assets/img-9353c56de599.jpg" alt="সন্ধ্যায় ক্লাবঘরের সামনে হারিকেনের আলোয় মিলনমেলা" loading="lazy" />
+          <span class="g-cap"><span><b>সন্ধ্যার মিলনমেলা</b><span>হারিকেনের আলোয় একসাথে বসা</span></span>
+          <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></span></span>
+        </button>
+      </div>
+      <p class="gallery-note">ক্লাবের আসল ছবি পাঠালে সেগুলো এই গ্যালারিতেই যোগ করা হবে।</p>
+    </div>
+  </section>
+
+  <!-- সদস্য -->
+  <section id="members" class="members-sec">
+    <div class="wrap members-in">
+      <div class="sec-head center reveal">
+        <p class="tag">সদস্য</p>
+        <h2>আমাদের সদস্য ও পথচলা</h2>
+        <p>ক্লাবের সদস্য সংখ্যা ও কার্যকরী কমিটির তথ্য শীঘ্রই এখানে প্রকাশ করা হবে।</p>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat reveal">
+          <span class="s-ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19.5c.6-3 2.8-4.5 5.5-4.5s4.9 1.5 5.5 4.5"/><circle cx="17" cy="9.5" r="2.6"/><path d="M16.2 15.2c2.3.2 3.9 1.6 4.4 4.3"/></svg></span>
+          <p class="s-num soon">তথ্য আসছে</p>
+          <p class="s-lbl">মোট সদস্য</p>
+          <p class="s-sub">সদস্য সংখ্যা শীঘ্রই এখানে বসানো হবে</p>
+        </div>
+        <div class="stat reveal">
+          <span class="s-ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.4"/><path d="M5.5 20c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5"/></svg></span>
+          <p class="s-num soon">তথ্য আসছে</p>
+          <p class="s-lbl">কার্যকরী কমিটি</p>
+          <p class="s-sub">সভাপতি, সম্পাদকসহ কমিটির তালিকা আসছে</p>
+        </div>
+        <div class="stat reveal">
+          <span class="s-ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span>
+          <p class="s-num">২০১২</p>
+          <p class="s-lbl">প্রতিষ্ঠা সাল</p>
+          <p class="s-sub">ইংরেজি সালে ক্লাবটি প্রতিষ্ঠিত হয়</p>
+        </div>
+        <div class="stat reveal">
+          <span class="s-ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21h6M10 17.5h4M12 3a6 6 0 0 1 3.5 10.9c-.6.4-1 1-1 1.6h-5c0-.6-.4-1.2-1-1.6A6 6 0 0 1 12 3Z"/></svg></span>
+          <p class="s-num"><span data-years>১৪</span> বছর</p>
+          <p class="s-lbl">পথচলা</p>
+          <p class="s-sub">আলোর দিশা দেখিয়ে এগিয়ে চলা</p>
+        </div>
+      </div>
+
+      <div class="join-bar reveal">
+        <div>
+          <h3>ক্লাবের সদস্য হতে চান?</h3>
+          <p>আলোর দিশারী ক্লাবের সাথে যুক্ত হতে বা সদস্য হওয়ার বিষয়ে জানতে ফেসবুক মেসেঞ্জারে আমাদের মেসেজ পাঠান।</p>
+        </div>
+        <a class="btn btn-gold" href="https://www.facebook.com/share/1CQmRtoWJP/" target="_blank" rel="noopener">মেসেঞ্জারে যোগাযোগ করুন</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- অঙ্গীকার -->
+  <section id="ongikar">
+    <div class="wrap pledge">
+      <div class="sec-head reveal" style="margin-bottom:0">
+        <p class="tag">আমাদের অঙ্গীকার</p>
+        <h2>যে মূল্যবোধে আমরা বিশ্বাস করি</h2>
+        <p>ক্লাবের প্রতিটি কাজ আর প্রতিটি সিদ্ধান্তের পেছনে থাকে এই চারটি মূল্যবোধ। এগুলোই আলোর দিশারী ক্লাবের পরিচয়।</p>
+      </div>
+      <ul>
+        <li class="reveal">
+          <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>
+          <span><b>একতা ও সৌহার্দ্য</b><span>গ্রামের সবাইকে এক সুতোয় বাঁধা, মতভেদ ভুলে একসাথে এগিয়ে যাওয়া।</span></span>
+        </li>
+        <li class="reveal">
+          <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>
+          <span><b>পারস্পরিক সম্মান</b><span>প্রবীণদের শ্রদ্ধা, তরুণদের স্নেহ — বয়স যাই হোক, সম্মান সবার প্রাপ্য।</span></span>
+        </li>
+        <li class="reveal">
+          <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>
+          <span><b>সুস্থ সংস্কৃতির চর্চা</b><span>অপসংস্কৃতি থেকে দূরে থেকে নিজের শেকড় ও সুন্দর ঐতিহ্যকে ধারণ করা।</span></span>
+        </li>
+        <li class="reveal">
+          <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>
+          <span><b>সমাজের কল্যাণ</b><span>নিজের গ্রাম ও সমাজের ভালোর জন্য নিঃস্বার্থভাবে পাশে দাঁড়ানো।</span></span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- যোগাযোগ -->
+  <section id="jogajog" class="contact-sec">
+    <div class="wrap contact-in">
+      <div class="reveal">
+        <div class="sec-head" style="margin-bottom:0">
+          <p class="tag">যোগাযোগ</p>
+          <h2>আমাদের সাথে যুক্ত হোন</h2>
+        </div>
+        <p class="lead" style="margin-top:14px">ক্লাবের খবর, আয়োজন আর কার্যক্রমের আপডেট পেতে আমাদের ফেসবুক পেজে যুক্ত হোন। যেকোনো প্রয়োজনে ফেসবুক মেসেঞ্জারেই আমাদের মেসেজ পাঠাতে পারবেন।</p>
+        <div class="hero-cta" style="margin-top:28px">
+          <a class="btn btn-green" href="https://www.facebook.com/share/1CQmRtoWJP/" target="_blank" rel="noopener">ফেসবুক পেজ দেখুন</a>
+          <a class="btn btn-outline" style="border-color:var(--green); color:var(--green)" href="#notice">নোটিশ বোর্ড</a>
+        </div>
+      </div>
+      <div class="contact-card reveal">
+        <div class="row">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
+          <span><b>ঠিকানা</b><span>বাকখাইন, পটিয়া, চট্টগ্রাম</span></span>
+        </div>
+        <div class="row">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+          <span><b>প্রতিষ্ঠা</b><span>২০১২ ইংরেজি</span></span>
+        </div>
+        <div class="row">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19.5c.6-3 2.8-4.5 5.5-4.5s4.9 1.5 5.5 4.5"/><circle cx="17" cy="9.5" r="2.6"/><path d="M16.2 15.2c2.3.2 3.9 1.6 4.4 4.3"/></svg>
+          <span><b>সদস্য সংখ্যা</b><span>তথ্য শীঘ্রই প্রকাশ করা হবে</span></span>
+        </div>
+        <div class="row">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5Z"/></svg>
+          <span><b>যোগাযোগ</b><span>ফেসবুক মেসেঞ্জারের মাধ্যমে</span></span>
+        </div>
+        <a class="btn btn-fb" href="https://www.facebook.com/share/1CQmRtoWJP/" target="_blank" rel="noopener">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5Z"/></svg>
+          মেসেজ পাঠান
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="f-brand">
+        <img class="f-logo" src="assets/img-a942ca12f581.png" alt="আলোর দিশারী ক্লাবের লোগো" width="512" height="512" loading="lazy" />
+        <b>আলোর দিশারী ক্লাব</b>
+        <p>“অপসংস্কৃতিমুক্ত ও ভ্রাতৃত্ববোধ সম্পন্ন সমাজ প্রতিষ্ঠাই আমাদের লক্ষ্য।” ২০১২ সাল থেকে বাকখাইন গ্রামে আলোর দিশা দেখিয়ে এগিয়ে চলেছে এই ক্লাব।</p>
+      </div>
+      <div>
+        <h3>দ্রুত লিংক</h3>
+        <ul>
+          <li><a href="#porichiti">পরিচিতি</a></li>
+          <li><a href="#lokkho">লক্ষ্য ও উদ্দেশ্য</a></li>
+          <li><a href="#notice">নোটিশ বোর্ড</a></li>
+          <li><a href="#gallery">ফটোগ্যালারি</a></li>
+          <li><a href="#members">সদস্য</a></li>
+          <li><a href="#jogajog">যোগাযোগ</a></li>
+        </ul>
+      </div>
+      <div class="f-contact">
+        <h3>যোগাযোগ</h3>
+        <p><b>ঠিকানা:</b> বাকখাইন, পটিয়া, চট্টগ্রাম</p>
+        <p><b>প্রতিষ্ঠা:</b> ২০১২ ইংরেজি</p>
+        <p><b>মাধ্যম:</b> ফেসবুক মেসেঞ্জার</p>
+        <p><a href="https://www.facebook.com/share/1CQmRtoWJP/" target="_blank" rel="noopener" style="color:var(--gold); font-weight:700; text-decoration:none; display:inline-block; padding:6px 2px">ফেসবুকে আমরা →</a></p>
+      </div>
+    </div>
+    <div class="foot-bar">
+      <div class="foot-bar-in">
+        <p>© <span id="footYear">২০২৬</span> আলোর দিশারী ক্লাব, বাকখাইন, পটিয়া, চট্টগ্রাম। সর্বস্বত্ব সংরক্ষিত।</p>
+        <a href="#top">উপরে যান ↑</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- lightbox -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="বড় ছবি">
+  <div class="lb-top">
+    <span class="lb-count" id="lbCount">১ / ৬</span>
+    <button type="button" class="lb-close" id="lbClose" aria-label="বন্ধ করুন">✕</button>
+  </div>
+  <div class="lb-stage">
+    <button type="button" class="lb-arrow" id="lbPrev" aria-label="আগের ছবি">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 5-7 7 7 7"/></svg>
+    </button>
+    <figure>
+      <img id="lbImg" src="assets/img-97e3b33702e3.jpg" alt="ক্লাবঘরের পথে" />
+      <figcaption><span id="lbTitle" style="display:inline; font-family:inherit; font-size:inherit; color:#fff"></span><span id="lbSub"></span></figcaption>
+    </figure>
+    <button type="button" class="lb-arrow" id="lbNext" aria-label="পরের ছবি">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 5 7 7-7 7"/></svg>
+    </button>
+  </div>
+  <div class="lb-thumbs" id="lbThumbs"></div>
+</div>
+
+<button type="button" class="to-top" id="toTop" aria-label="উপরে যান">
+  <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V6M6 11.5 12 5.5l6 6"/></svg>
+</button>
+
+<script>
+  var BN = ["০","১","২","৩","৪","৫","৬","৭","৮","৯"];
+  function toBn(n) {
+    return String(n).split("").map(function (d) { return BN[+d] || d; }).join("");
+  }
+
+  // পথচলার বছর (২০১২ থেকে) ও ফুটারের সাল — বাংলায়
+  (function () {
+    var now = new Date().getFullYear();
+    var years = Math.max(1, now - 2012);
+    document.querySelectorAll("[data-years]").forEach(function (el) { el.textContent = toBn(years); });
+    var fy = document.getElementById("footYear");
+    if (fy) fy.textContent = toBn(now);
+  })();
+
+  // ঘোষণা টিকার: নির্বিঘ্ন ঘূর্ণনের জন্য লেখা দ্বিগুণ করা
+  (function () {
+    var move = document.getElementById("tickerMove");
+    if (move) move.innerHTML += move.innerHTML;
+  })();
+
+  // মোবাইল মেনু
+  (function () {
+    var burger = document.getElementById("burger");
+    var menu = document.getElementById("mobileMenu");
+    if (!burger || !menu) return;
+    burger.addEventListener("click", function () {
+      var open = menu.classList.toggle("open");
+      burger.setAttribute("aria-expanded", open ? "true" : "false");
+      burger.setAttribute("aria-label", open ? "মেনু বন্ধ করুন" : "মেনু খুলুন");
+    });
+    menu.querySelectorAll("a").forEach(function (a) {
+      a.addEventListener("click", function () {
+        menu.classList.remove("open");
+        burger.setAttribute("aria-expanded", "false");
+      });
+    });
+  })();
+
+  // ফটোগ্যালারি লাইটবক্স
+  (function () {
+    var items = Array.prototype.slice.call(document.querySelectorAll(".g-item"));
+    var lb = document.getElementById("lightbox");
+    if (!items.length || !lb) return;
+    var img = document.getElementById("lbImg");
+    var title = document.getElementById("lbTitle");
+    var sub = document.getElementById("lbSub");
+    var count = document.getElementById("lbCount");
+    var thumbs = document.getElementById("lbThumbs");
+    var idx = 0, lastFocus = null;
+
+    items.forEach(function (item, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.setAttribute("aria-label", item.getAttribute("data-title"));
+      var t = document.createElement("img");
+      t.src = item.querySelector("img").src;
+      t.alt = "";
+      b.appendChild(t);
+      b.addEventListener("click", function () { show(i); });
+      thumbs.appendChild(b);
+      item.addEventListener("click", function () { open(i); });
+    });
+    var thumbBtns = thumbs.querySelectorAll("button");
+
+    function show(i) {
+      idx = (i + items.length) % items.length;
+      var item = items[idx];
+      var src = item.querySelector("img");
+      img.src = src.src;
+      img.alt = src.alt;
+      title.textContent = item.getAttribute("data-title");
+      sub.textContent = item.getAttribute("data-sub");
+      count.textContent = toBn(idx + 1) + " / " + toBn(items.length);
+      thumbBtns.forEach(function (b, j) { b.classList.toggle("active", j === idx); });
+    }
+    function open(i) {
+      lastFocus = document.activeElement;
+      show(i);
+      lb.classList.add("open");
+      document.body.style.overflow = "hidden";
+      document.getElementById("lbClose").focus();
+    }
+    function close() {
+      lb.classList.remove("open");
+      document.body.style.overflow = "";
+      if (lastFocus) lastFocus.focus();
+    }
+    document.getElementById("lbClose").addEventListener("click", close);
+    document.getElementById("lbPrev").addEventListener("click", function () { show(idx - 1); });
+    document.getElementById("lbNext").addEventListener("click", function () { show(idx + 1); });
+    lb.addEventListener("click", function (e) { if (e.target === lb) close(); });
+    document.addEventListener("keydown", function (e) {
+      if (!lb.classList.contains("open")) return;
+      if (e.key === "Escape") close();
+      if (e.key === "ArrowLeft") show(idx - 1);
+      if (e.key === "ArrowRight") show(idx + 1);
+    });
+    var touchX = null;
+    lb.addEventListener("touchstart", function (e) { touchX = e.touches[0].clientX; }, { passive: true });
+    lb.addEventListener("touchend", function (e) {
+      if (touchX === null) return;
+      var dx = e.changedTouches[0].clientX - touchX;
+      if (Math.abs(dx) > 48) show(idx + (dx < 0 ? 1 : -1));
+      touchX = null;
+    }, { passive: true });
+  })();
+
+  // উপরে যাওয়ার বোতাম
+  (function () {
+    var btn = document.getElementById("toTop");
+    if (!btn) return;
+    window.addEventListener("scroll", function () {
+      btn.classList.toggle("show", window.scrollY > 700);
+    }, { passive: true });
+    btn.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  })();
+
+  // হালকা scroll reveal
+  (function () {
+    var items = document.querySelectorAll(".reveal");
+    if (!("IntersectionObserver" in window)) {
+      items.forEach(function (el) { el.classList.add("in"); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.1 });
+    items.forEach(function (el) { io.observe(el); });
+  })();
+</script>
+</body>
+</html>
