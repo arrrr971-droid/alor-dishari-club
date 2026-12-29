@@ -268,6 +268,69 @@ small{color:#6b7f73}
  .top h1{font-size:22px}
  .card{padding:18px 16px}
 }
+
+/* ===== professional mobile-first redesign ===== */
+:root{--ink:#0f1f17;--mut:#64766b;--line:#e3eae5;--grn:#0a6e45;--grn2:#084c31;--bg:#f4f7f5;--gold:#c9971c}
+body{background:var(--bg);color:var(--ink);font-size:15px;-webkit-font-smoothing:antialiased}
+button{border-radius:12px;padding:11px 18px;font-weight:650;box-shadow:none}
+button:hover{transform:none;background:var(--grn2)}
+button.grey{background:#eef2ef;color:#1d3327}button.grey:hover{background:#e2eae4}
+button.red{background:#b3261e}button.red:hover{background:#8f1d17}
+input,select,textarea{border:1px solid #d5ded8;border-radius:12px;padding:12px 14px;font-size:16px;background:#fff}
+input:focus,select:focus,textarea:focus{border-color:var(--grn);box-shadow:0 0 0 4px #0a6e4518}
+label{font-size:13px;color:#395144;margin:16px 0 6px;letter-spacing:.01em}
+.card{border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 1px 2px #0f1f1708,0 10px 30px -18px #0f1f1726}
+.card h3{font-size:16.5px;font-weight:750;color:var(--ink);display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.side{background:linear-gradient(180deg,#052e1d,#073d27 60%,#052e1d);width:260px;flex-basis:260px;padding:24px 14px}
+.brand img{width:64px;height:64px;border-radius:18px;padding:4px}
+.brand b{font-size:17px}.brand small{font-size:12px;color:#9fd3b8}
+.nav button{border-radius:12px;padding:11px 13px;font-size:14.5px;color:#cfe9da}
+.nav button.on{background:#ffffff;color:var(--grn2);box-shadow:0 6px 16px -6px #000a}
+.main{padding:28px 32px 70px;max-width:1120px}
+.top{margin-bottom:18px}.top h1{font-size:24px;font-weight:800;letter-spacing:-.01em}
+.top .sub{color:var(--mut);font-size:13px;margin-top:2px}
+.top button{padding:9px 14px;font-size:13.5px;border-radius:999px}
+.stats{grid-template-columns:repeat(3,1fr);gap:14px}
+.stat{border:1px solid var(--line);border-radius:18px;padding:16px 18px;box-shadow:0 1px 2px #0f1f1708}
+.stat:before{display:none}
+.stat .ic{width:38px;height:38px;border-radius:11px;background:#e7f3ec;display:grid;place-items:center;font-size:19px;margin-bottom:10px}
+.stat.alert .ic{background:#fbeae8}
+.stat .n{font-size:27px;font-weight:800}
+.stat .t{font-size:13px;color:var(--mut);font-weight:600}
+.quick{flex-direction:column;gap:0}
+.quick button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;color:var(--ink);border:0;border-bottom:1px solid var(--line);border-radius:0;padding:15px 6px;font-size:15px;font-weight:650}
+.quick button:last-child{border-bottom:0}
+.quick button:after{content:"›";margin-left:auto;color:#9db3a6;font-size:22px;line-height:1}
+.quick button:hover{background:#f7faf8}
+.row{border:1px solid var(--line);border-radius:16px;background:#fff;padding:14px}
+.row img,.avatar{width:50px;height:50px;flex-basis:50px}
+.msg{border-radius:14px;font-size:14px}
+.badge{font-size:12px;padding:2px 10px}
+.empty{color:var(--mut);padding:28px 12px}.empty .ic{font-size:30px;opacity:.7}
+.logincard{border-radius:26px;padding:36px 30px}
+.logincard img{width:84px;height:84px}
+@media(max-width:860px){
+ .shell{flex-direction:column}
+ .side{width:100%;flex:none;height:auto;position:sticky;top:0;z-index:50;padding:10px 14px;background:rgba(5,46,29,.96);backdrop-filter:blur(10px);box-shadow:0 8px 24px -14px #000c}
+ .brand{display:flex;align-items:center;gap:11px;text-align:left;padding:2px 0 8px;margin:0;border:0}
+ .brand img{width:42px;height:42px;border-radius:12px}
+ .brand b{margin:0;font-size:16px}.brand small{font-size:11.5px}
+ .nav{display:flex;overflow-x:auto;gap:6px;padding:2px 0 4px;scrollbar-width:none}
+ .nav::-webkit-scrollbar{display:none}
+ .nav button{width:auto;white-space:nowrap;padding:8px 14px;font-size:13.5px;border-radius:999px;background:#ffffff14}
+ .nav button.on{background:#fff}
+ .side .foot{display:none}
+ .main{padding:16px 14px calc(28px + env(safe-area-inset-bottom))}
+ .top h1{font-size:21px}.top{gap:8px}
+ .top .grey{padding:8px 12px}
+ .stats{grid-template-columns:1fr 1fr;gap:11px}
+ .stat{padding:14px}.stat .n{font-size:24px}
+ .card{padding:18px 16px;border-radius:18px}
+ .grid2,.formgrid{grid-template-columns:1fr}
+ .row{gap:11px}.row .grow{min-width:0;flex:1 1 200px}
+ .contact-edit input[type=tel]{width:100%}
+ .quick button{padding:14px 4px}
+}
 </style></head><body><div id="app"><p class="loading">লোড হচ্ছে…</p></div>
 <script>
 const app=document.getElementById('app');let tab='dashboard',data=null;
@@ -300,7 +363,7 @@ if(tab=='dashboard'){
  +'<div class="stat'+(p.length?' alert':'')+'"><div class="ic">📥</div><div class="n">'+p.length+'</div><div class="t">অপেক্ষমাণ আবেদন</div></div>'
  +'<div class="stat"><div class="ic">📅</div><div class="n">'+(data.events||[]).length+'</div><div class="t">অনুষ্ঠান</div></div>'
  +'<div class="stat"><div class="ic">📢</div><div class="n">'+data.notices.filter(n=>!n.archived).length+'</div><div class="t">চলমান নোটিশ</div></div>'
- +'<div class="stat"><div class="ic">🖼️</div><div class="n">'+data.gallery.length+'</div><div class="t">গ্যালারির ছবি (অ্যাডমিন যোগ করা)</div></div></div>'
+ +'<div class="stat"><div class="ic">🖼️</div><div class="n">'+data.gallery.length+'</div><div class="t">অ্যাডমিন যোগ করা ছবি</div></div></div>'
  +(p.length?'<div class="card"><h3>📥 নতুন আবেদন অপেক্ষা করছে ('+p.length+')</h3>'+p.slice(0,3).map(m=>memberRow(m,'<button onclick="act(\\''+m.id+'\\',\\'approve\\')">✅ অনুমোদন</button><button class="red" onclick="act(\\''+m.id+'\\',\\'reject\\')">বাতিল</button>')).join('')+(p.length>3?'<button class="grey" onclick="setTab(\\'pending\\')">সব আবেদন দেখুন →</button>':'')+'</div>':'')
  +'<div class="grid2"><div class="card"><h3>⚡ দ্রুত কাজ</h3><div class="quick"><button onclick="setTab(\\'members\\')">👥 সদস্য যোগ করুন</button><button onclick="setTab(\\'events\\')">📅 অনুষ্ঠান তৈরি</button><button onclick="setTab(\\'notices\\')">📢 নোটিশ দিন</button><button onclick="setTab(\\'gallery\\')">🖼️ ছবি যোগ</button><button onclick="setTab(\\'videos\\')">🎬 ভিডিও যোগ</button></div><p><small>সদস্য ফর্মের লিংক: <b>'+location.origin+'/register</b></small></p></div>'
  +'<div class="card"><h3>💾 ডেটা সংরক্ষণ</h3>'+(data.durable?'<p class="msg">✅ স্থায়ী database (TiDB) চালু আছে — ডেটা নিরাপদে সেভ হচ্ছে।</p>':'<p class="msg">⚠️ স্থায়ী সংরক্ষণ চালু নেই — সেটিংস থেকে দেখুন।</p>')+'<button class="grey" onclick="downloadBackup()">⬇ ব্যাকআপ ডাউনলোড</button></div></div>';
