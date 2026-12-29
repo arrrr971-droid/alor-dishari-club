@@ -384,6 +384,89 @@
   .join-bar p{color:#bcd6c6; max-width:640px}
   .join-bar .btn{margin-left:auto; flex:none}
 
+  /* ---------- member list + profile ---------- */
+  .member-list-head{text-align:center; margin-bottom:8px}
+  .member-list-head h3{font-size:1.45rem; color:#fff}
+  .member-list-head p{color:#bcd6c6; font-size:.95rem}
+  .member-grid{display:flex; flex-wrap:wrap; gap:14px; justify-content:center; margin-top:18px}
+  .member-card{
+    background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.2);
+    border-radius:18px; padding:20px 16px 16px; text-align:center; min-width:158px; max-width:200px; flex:1 1 158px;
+    color:#eaf4ee; transition:transform .15s ease, background .15s ease, border-color .15s ease;
+  }
+  .member-card:hover,.member-card:focus-visible{background:rgba(255,255,255,.13); border-color:rgba(255,217,138,.65); transform:translateY(-3px)}
+  .member-card:focus-visible{outline:3px solid var(--gold); outline-offset:3px}
+  .member-photo,.member-initial{
+    width:78px; height:78px; border-radius:50%; margin:0 auto 12px;
+    border:3px solid rgba(255,217,138,.75); box-shadow:0 8px 22px rgba(0,0,0,.28);
+  }
+  .member-photo{object-fit:cover; background:#fff}
+  .member-initial{
+    display:grid; place-items:center; background:linear-gradient(145deg,#0c4a34,#14684a);
+    color:var(--gold); font-family:"Noto Serif Bengali",serif; font-size:1.7rem; font-weight:800;
+  }
+  .member-card b{display:block; font-family:"Noto Serif Bengali",serif; font-size:1.08rem; line-height:1.45; color:#fff}
+  .member-card .m-pos{display:block; color:#bcd6c6; font-size:.94rem; line-height:1.5; margin:2px 0 9px}
+  .blood-badge{
+    display:inline-flex; align-items:center; gap:5px; background:#b3261e; color:#fff;
+    border-radius:999px; padding:2px 12px; font-weight:700; font-size:.9rem; line-height:1.6;
+  }
+  .member-card .m-open{display:block; margin-top:11px; color:var(--gold); font-size:.88rem; font-weight:700}
+
+  .profile-modal{
+    position:fixed; inset:0; z-index:110; display:none; place-items:center;
+    background:rgba(3,18,11,.78); backdrop-filter:blur(6px);
+    padding:max(env(safe-area-inset-top,0px),18px) 16px max(env(safe-area-inset-bottom,0px),18px);
+  }
+  .profile-modal.open{display:grid}
+  .profile-box{
+    position:relative; width:min(430px,100%); max-height:calc(100dvh - 36px); overflow:auto;
+    background:var(--card); color:var(--ink); border-radius:26px; box-shadow:0 28px 70px rgba(0,0,0,.4);
+    text-align:center; padding-bottom:28px;
+  }
+  .profile-top{
+    background:linear-gradient(150deg,var(--green-deep),#0c4a34 70%,#14684a);
+    padding:34px 24px 64px; color:#eaf4ee; position:relative; overflow:hidden;
+  }
+  .profile-top::after{
+    content:""; position:absolute; width:280px; height:280px; border-radius:50%;
+    background:radial-gradient(circle,rgba(232,163,61,.42),transparent 65%); top:-150px; right:-90px;
+  }
+  .profile-top small{position:relative; z-index:1; color:var(--gold); font-weight:700; letter-spacing:.04em}
+  .profile-close{
+    position:absolute; z-index:3; top:14px; right:14px; width:44px; height:44px; border-radius:50%;
+    border:1px solid rgba(255,255,255,.45); background:rgba(255,255,255,.12); color:#fff; font-size:1.05rem;
+  }
+  .profile-close:focus-visible,.profile-nav button:focus-visible{outline:3px solid var(--gold); outline-offset:3px}
+  .profile-photo,.profile-initial{
+    position:relative; z-index:2; width:138px; height:138px; border-radius:50%;
+    margin:-54px auto 14px; border:5px solid var(--card); box-shadow:0 14px 34px rgba(7,48,31,.3);
+  }
+  .profile-photo{object-fit:cover; background:#fff}
+  .profile-initial{
+    display:grid; place-items:center; background:linear-gradient(145deg,#0c4a34,#14684a);
+    color:var(--gold); font-family:"Noto Serif Bengali",serif; font-size:3rem; font-weight:800;
+  }
+  .profile-box h3{font-size:1.65rem; padding:0 24px}
+  .profile-pos{color:var(--muted); font-weight:600; padding:2px 24px 0}
+  .profile-rows{margin:22px 24px 0; border:1px solid var(--line); border-radius:18px; overflow:hidden; text-align:left}
+  .profile-row{display:flex; align-items:center; justify-content:space-between; gap:16px; padding:13px 18px; background:var(--surface)}
+  .profile-row + .profile-row{border-top:1px solid var(--line)}
+  .profile-row span{color:var(--muted); font-size:.94rem}
+  .profile-row b{text-align:right}
+  .profile-nav{display:flex; align-items:center; justify-content:space-between; gap:12px; margin:22px 24px 0}
+  .profile-nav button{
+    min-height:44px; padding:8px 18px; border-radius:999px; border:1.5px solid var(--line);
+    background:var(--card); color:var(--ink); font-weight:700;
+  }
+  .profile-nav button:hover{background:var(--green-soft)}
+  .profile-count{color:var(--muted); font-size:.92rem; font-weight:600}
+  @media (max-width:480px){
+    .member-card{min-width:138px; flex-basis:138px; padding:16px 10px 13px}
+    .member-photo,.member-initial{width:66px; height:66px}
+    .profile-photo,.profile-initial{width:118px; height:118px; margin-top:-48px}
+  }
+
   /* ---------- pledge ---------- */
   .pledge{display:grid; grid-template-columns:.9fr 1.1fr; gap:52px; align-items:start}
   .pledge ul{list-style:none; margin:0; padding:0; display:grid; gap:14px}
@@ -1067,6 +1150,27 @@
 </nav>
 
 <!-- lightbox -->
+<div class="profile-modal" id="profileModal" role="dialog" aria-modal="true" aria-labelledby="profileName" hidden>
+  <div class="profile-box">
+    <div class="profile-top">
+      <small>আলোর দিশারী ক্লাব • সদস্য প্রোফাইল</small>
+      <button type="button" class="profile-close" id="profileClose" aria-label="প্রোফাইল বন্ধ করুন">✕</button>
+    </div>
+    <div id="profilePhotoWrap"></div>
+    <h3 id="profileName"></h3>
+    <p class="profile-pos" id="profilePosition"></p>
+    <div class="profile-rows">
+      <div class="profile-row"><span>পদবী</span><b id="profilePositionRow"></b></div>
+      <div class="profile-row"><span>ব্লাড গ্রুপ</span><b id="profileBlood"></b></div>
+    </div>
+    <div class="profile-nav">
+      <button type="button" id="profilePrev">‹ আগের সদস্য</button>
+      <span class="profile-count" id="profileCount"></span>
+      <button type="button" id="profileNext">পরের সদস্য ›</button>
+    </div>
+  </div>
+</div>
+
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="বড় ছবি">
   <div class="lb-top">
     <span class="lb-count" id="lbCount">১ / ৬</span>
@@ -1251,10 +1355,53 @@ fetch('/api/stats').then(r=>r.json()).then(d=>{
  if(d.notices&&d.notices.length){document.getElementById('noticeList').innerHTML=d.notices.map(n=>
   '<article class="notice"><div class="n-meta"><span class="n-kind">'+n.date+'</span></div><h3></h3><p></p></article>').join('');
   [...document.querySelectorAll('#noticeList .notice')].forEach((el,i)=>{el.querySelector('h3').textContent=d.notices[i].title;el.querySelector('p').textContent=d.notices[i].body;});}
- if(d.members&&d.members.length){document.getElementById('memberList').innerHTML='<h3 style="text-align:center">অনুমোদিত সদস্য</h3><div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center">'+
-  d.members.map(m=>'<div style="background:#ffffff18;border-radius:14px;padding:14px 18px;text-align:center;min-width:140px">'+(m.photo?'<img src="'+m.photo+'" style="width:64px;height:64px;border-radius:50%;object-fit:cover">':'')+'<div><b></b></div><div class="mp"></div>'+(m.blood&&m.blood!=='জানি না'?'<span style="background:#b3261e;color:#fff;border-radius:20px;padding:1px 10px;font-weight:700">'+m.blood+'</span>':'')+'</div>').join('')+'</div>';
-  [...document.querySelectorAll('#memberList b')].forEach((el,i)=>el.textContent=d.members[i].name);
-  [...document.querySelectorAll('#memberList .mp')].forEach((el,i)=>el.textContent=d.members[i].position||'');}
+ if(d.members&&d.members.length){
+  const members=d.members, list=document.getElementById('memberList');
+  const safePhoto=p=>(typeof p==='string'&&(p.startsWith('data:image/')||p.startsWith('https://')))?p:'';
+  const initial=n=>{const t=String(n||'').trim();return t?[...t][0]:'স'};
+  const avatar=(m,cls,initCls)=>{const src=safePhoto(m.photo);
+   if(src){const img=document.createElement('img');img.className=cls;img.src=src;img.alt=(m.name||'সদস্য')+'-এর ছবি';img.loading='lazy';return img}
+   const s=document.createElement('span');s.className=initCls;s.textContent=initial(m.name);s.setAttribute('aria-hidden','true');return s};
+  const head=document.createElement('div');head.className='member-list-head';
+  head.innerHTML='<h3>অনুমোদিত সদস্য</h3><p>সদস্যের কার্ডে চাপ দিলে তাঁর প্রোফাইল দেখা যাবে</p>';list.appendChild(head);
+  const grid=document.createElement('div');grid.className='member-grid';list.appendChild(grid);
+  const modal=document.getElementById('profileModal');let cur=0,lastFocus=null;
+  function showProfile(i){
+   cur=(i+members.length)%members.length;const m=members[cur];
+   const wrap=document.getElementById('profilePhotoWrap');wrap.replaceChildren(avatar(m,'profile-photo','profile-initial'));
+   document.getElementById('profileName').textContent=m.name||'';
+   document.getElementById('profilePosition').textContent=m.position||'সাধারণ সদস্য';
+   document.getElementById('profilePositionRow').textContent=m.position||'সাধারণ সদস্য';
+   const blood=document.getElementById('profileBlood');blood.replaceChildren();
+   if(m.blood&&m.blood!=='জানি না'){const b=document.createElement('span');b.className='blood-badge';b.textContent='🩸 '+m.blood;blood.appendChild(b)}
+   else blood.textContent='জানা নেই';
+   document.getElementById('profileCount').textContent=bn(cur+1)+' / '+bn(members.length);
+   document.getElementById('profilePrev').style.visibility=members.length>1?'visible':'hidden';
+   document.getElementById('profileNext').style.visibility=members.length>1?'visible':'hidden';
+  }
+  function openProfile(i){lastFocus=document.activeElement;showProfile(i);modal.hidden=false;modal.classList.add('open');
+   document.body.style.overflow='hidden';document.getElementById('profileClose').focus()}
+  function closeProfile(){modal.classList.remove('open');modal.hidden=true;document.body.style.overflow='';
+   if(lastFocus)lastFocus.focus()}
+  members.forEach((m,i)=>{
+   const card=document.createElement('button');card.type='button';card.className='member-card';
+   card.setAttribute('aria-label',(m.name||'সদস্য')+'-এর প্রোফাইল দেখুন');
+   card.appendChild(avatar(m,'member-photo','member-initial'));
+   const name=document.createElement('b');name.textContent=m.name||'';card.appendChild(name);
+   const pos=document.createElement('span');pos.className='m-pos';pos.textContent=m.position||'সাধারণ সদস্য';card.appendChild(pos);
+   if(m.blood&&m.blood!=='জানি না'){const b=document.createElement('span');b.className='blood-badge';b.textContent='🩸 '+m.blood;card.appendChild(b)}
+   const open=document.createElement('span');open.className='m-open';open.textContent='প্রোফাইল দেখুন ›';card.appendChild(open);
+   card.addEventListener('click',()=>openProfile(i));grid.appendChild(card);
+  });
+  document.getElementById('profileClose').addEventListener('click',closeProfile);
+  document.getElementById('profilePrev').addEventListener('click',()=>showProfile(cur-1));
+  document.getElementById('profileNext').addEventListener('click',()=>showProfile(cur+1));
+  modal.addEventListener('click',e=>{if(e.target===modal)closeProfile()});
+  document.addEventListener('keydown',e=>{if(!modal.classList.contains('open'))return;
+   if(e.key==='Escape')closeProfile();
+   if(e.key==='ArrowLeft')showProfile(cur-1);
+   if(e.key==='ArrowRight')showProfile(cur+1);});
+ }
  if(d.gallery&&d.gallery.length){const g=document.getElementById('galleryGrid');
   d.gallery.forEach(x=>{const b=document.createElement('button');b.className='g-item';b.dataset.title=x.caption||'';b.dataset.sub='';
    b.innerHTML='<img loading="lazy"><span class="g-cap"><span><b></b></span></span>';b.querySelector('img').src=x.url;b.querySelector('b').textContent=x.caption||'';g.prepend(b);});}
